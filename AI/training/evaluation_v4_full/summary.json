@@ -1,0 +1,74 @@
+{
+  "test_sha256": "bd2962d1a14401e9e447f94f36a27b97894f9a942b9b84b8c1942378d26b3a0d",
+  "conversations": 199,
+  "history_mode": "generated assistant history",
+  "precision": "torch.bfloat16",
+  "max_new_tokens": 256,
+  "system": "Bạn là NetAI, trợ lý học tập và chẩn đoán mạng máy tính dành cho sinh viên. Trả lời bằng tiếng Việt, chính xác, rõ ràng và không suy đoán khi thiếu dữ liệu.",
+  "models": {
+    "base": {
+      "turns": 209,
+      "mean_seconds": 4.347,
+      "mean_tokens": 190.62,
+      "token_limit_count": 120,
+      "repetition_flag_count": 115,
+      "base_model": "Qwen2.5-0.5B-Instruct",
+      "adapter": null,
+      "quantization": "none",
+      "peak_allocated_gib": 0.965,
+      "peak_reserved_gib": 1.023
+    },
+    "v2": {
+      "turns": 209,
+      "mean_seconds": 1.709,
+      "mean_tokens": 55.18,
+      "token_limit_count": 4,
+      "repetition_flag_count": 2,
+      "base_model": "Qwen2.5-0.5B-Instruct",
+      "adapter": "NetAI-LoRA-v2",
+      "quantization": "none",
+      "peak_allocated_gib": 0.95,
+      "peak_reserved_gib": 1.0
+    },
+    "v3": {
+      "turns": 209,
+      "mean_seconds": 9.87,
+      "mean_tokens": 43.08,
+      "token_limit_count": 0,
+      "repetition_flag_count": 5,
+      "base_model": "Qwen2.5-0.5B-Instruct",
+      "adapter": "NetAI-LoRA-v3",
+      "quantization": "none",
+      "peak_allocated_gib": 0.954,
+      "peak_reserved_gib": 1.004
+    },
+    "base15_nf4": {
+      "turns": 209,
+      "mean_seconds": 7.204,
+      "mean_tokens": 173.45,
+      "token_limit_count": 61,
+      "repetition_flag_count": 56,
+      "base_model": "Qwen2.5-1.5B-Instruct",
+      "adapter": null,
+      "quantization": "nf4_double_quant",
+      "resumed_turns": 36,
+      "peak_allocated_gib_resume_segment": 1.132,
+      "peak_reserved_gib_resume_segment": 1.17,
+      "peak_allocated_gib": null,
+      "peak_reserved_gib": null
+    },
+    "v4": {
+      "turns": 209,
+      "mean_seconds": 2.908,
+      "mean_tokens": 44.91,
+      "token_limit_count": 1,
+      "repetition_flag_count": 4,
+      "base_model": "Qwen2.5-1.5B-Instruct",
+      "adapter": "NetAI-QLoRA-1.5B-v4",
+      "quantization": "nf4_double_quant",
+      "peak_allocated_gib": 1.139,
+      "peak_reserved_gib": 1.18,
+      "resumed_turns": 0
+    }
+  }
+}

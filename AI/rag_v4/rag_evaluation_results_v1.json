@@ -1,0 +1,3048 @@
+[
+    {
+        "id": "RAG001",
+        "question": "Laptop được cấp IPv4 169.254.85.12. Địa chỉ này có ý nghĩa gì?",
+        "reference": "Đây là địa chỉ liên kết cục bộ APIPA. Windows có thể tự cấp khi không nhận được cấu hình từ DHCP.",
+        "expected_ids": [
+            "NET002",
+            "NET046"
+        ],
+        "results": {
+            "lora": {
+                "mode": "lora",
+                "answer": "IPv4 169.254.85.12 là địa chỉ IPv4 của máy tính được cấp bởi DHCP. Địa chỉ này thường được sử dụng để xác định vị trí của máy tính khi không biết địa chỉ IPv4 chính thức. Bạn nên kiểm tra địa chỉ IPv4 chính thức của máy tính trước khi sử dụng địa chỉ này.",
+                "original_answer": "IPv4 169.254.85.12 là địa chỉ IPv4 của máy tính được cấp bởi DHCP. Địa chỉ này thường được sử dụng để xác định vị trí của máy tính khi không biết địa chỉ IPv4 chính thức. Bạn nên kiểm tra địa chỉ IPv4 chính thức của máy tính trước khi sử dụng địa chỉ này.",
+                "retrieved_ids": [],
+                "retrieved_knowledge": [],
+                "hit_at_1": null,
+                "hit_at_3": null,
+                "validation_passed": null,
+                "fallback_used": false,
+                "validation_issues": [],
+                "input_tokens": 347,
+                "generated_tokens": 76,
+                "retrieval_time": 0.0,
+                "generation_time": 2.2867,
+                "validation_time": 0.0,
+                "total_time": 2.2883,
+                "reached_token_limit": false,
+                "manual_score": null
+            },
+            "lora_rag": {
+                "mode": "lora_rag",
+                "answer": "Laptop được cấp địa chỉ IPv4 169.254.85.12 dựa trên dải địa chỉ 169.254.0.0/16. Đây là địa chỉ liên kết cục bộ được Windows cấp khi không nhận được cấu hình DHCP. Không cần thiết chuyển đổi địa chỉ IPv4.",
+                "original_answer": "Laptop được cấp địa chỉ IPv4 169.254.85.12 dựa trên dải địa chỉ 169.254.0.0/16. Đây là địa chỉ liên kết cục bộ được Windows cấp khi không nhận được cấu hình DHCP. Không cần thiết chuyển đổi địa chỉ IPv4.",
+                "retrieved_ids": [
+                    "NET002",
+                    "NET046",
+                    "NET001"
+                ],
+                "retrieved_knowledge": [
+                    {
+                        "id": "NET002",
+                        "category": "IP",
+                        "title": "Địa chỉ APIPA 169.254.x.x",
+                        "content": "APIPA sử dụng dải địa chỉ IPv4 169.254.0.0/16. Windows có thể tự cấp địa chỉ này khi không nhận được cấu hình IPv4 từ DHCP. Máy tính có thể giao tiếp trong liên kết cục bộ nhưng thông thường không thể sử dụng địa chỉ APIPA để truy cập Internet. Kiểm tra card mạng, trạng thái DHCP và khả năng cấp phát địa chỉ.",
+                        "commands": [
+                            "ipconfig /all",
+                            "ipconfig /renew"
+                        ],
+                        "score": 0.563,
+                        "tfidf_score": 0.3757,
+                        "keyword_score": 1.0
+                    },
+                    {
+                        "id": "NET046",
+                        "category": "DIAGNOSIS",
+                        "title": "Máy tính nhận APIPA sau khi kết nối Wi-Fi",
+                        "content": "Địa chỉ IPv4 thuộc dải 169.254.0.0/16 là địa chỉ liên kết cục bộ. Windows có thể tự cấp địa chỉ này khi không nhận được cấu hình từ DHCP. Kiểm tra DHCP Enabled, trạng thái card mạng và dịch vụ DHCP Client. Nếu DHCP được bật, thử yêu cầu cấp phát lại địa chỉ. Không tự đặt Gateway hoặc IP tĩnh ngẫu nhiên.",
+                        "commands": [
+                            "ipconfig /all",
+                            "Get-Service -Name Dhcp",
+                            "ipconfig /renew"
+                        ],
+                        "score": 0.2981,
+                        "tfidf_score": 0.2116,
+                        "keyword_score": 0.5
+                    },
+                    {
+                        "id": "NET001",
+                        "category": "IP",
+                        "title": "Kiểm tra địa chỉ IP trên Windows",
+                        "content": "Lệnh ipconfig hiển thị địa chỉ IP, Subnet Mask và Default Gateway. Lệnh ipconfig /all hiển thị thêm địa chỉ MAC, DHCP Server, DNS Servers và thông tin cấu hình chi tiết. Cần xác định đúng card mạng đang sử dụng.",
+                        "commands": [
+                            "ipconfig",
+                            "ipconfig /all"
+                        ],
+                        "score": 0.2082,
+                        "tfidf_score": 0.0831,
+                        "keyword_score": 0.5
+                    }
+                ],
+                "hit_at_1": true,
+                "hit_at_3": true,
+                "validation_passed": null,
+                "fallback_used": false,
+                "validation_issues": [],
+                "input_tokens": 716,
+                "generated_tokens": 75,
+                "retrieval_time": 0.0037,
+                "generation_time": 2.2154,
+                "validation_time": 0.0,
+                "total_time": 2.2211,
+                "reached_token_limit": false,
+                "manual_score": null
+            },
+            "lora_rag_validation": {
+                "mode": "lora_rag_validation",
+                "answer": "Laptop được cấp địa chỉ IPv4 169.254.85.12 dựa trên dải địa chỉ 169.254.0.0/16. Đây là địa chỉ liên kết cục bộ được Windows cấp khi không nhận được cấu hình DHCP. Không cần thiết chuyển đổi địa chỉ IPv4.",
+                "original_answer": "Laptop được cấp địa chỉ IPv4 169.254.85.12 dựa trên dải địa chỉ 169.254.0.0/16. Đây là địa chỉ liên kết cục bộ được Windows cấp khi không nhận được cấu hình DHCP. Không cần thiết chuyển đổi địa chỉ IPv4.",
+                "retrieved_ids": [
+                    "NET002",
+                    "NET046",
+                    "NET001"
+                ],
+                "retrieved_knowledge": [
+                    {
+                        "id": "NET002",
+                        "category": "IP",
+                        "title": "Địa chỉ APIPA 169.254.x.x",
+                        "content": "APIPA sử dụng dải địa chỉ IPv4 169.254.0.0/16. Windows có thể tự cấp địa chỉ này khi không nhận được cấu hình IPv4 từ DHCP. Máy tính có thể giao tiếp trong liên kết cục bộ nhưng thông thường không thể sử dụng địa chỉ APIPA để truy cập Internet. Kiểm tra card mạng, trạng thái DHCP và khả năng cấp phát địa chỉ.",
+                        "commands": [
+                            "ipconfig /all",
+                            "ipconfig /renew"
+                        ],
+                        "score": 0.563,
+                        "tfidf_score": 0.3757,
+                        "keyword_score": 1.0
+                    },
+                    {
+                        "id": "NET046",
+                        "category": "DIAGNOSIS",
+                        "title": "Máy tính nhận APIPA sau khi kết nối Wi-Fi",
+                        "content": "Địa chỉ IPv4 thuộc dải 169.254.0.0/16 là địa chỉ liên kết cục bộ. Windows có thể tự cấp địa chỉ này khi không nhận được cấu hình từ DHCP. Kiểm tra DHCP Enabled, trạng thái card mạng và dịch vụ DHCP Client. Nếu DHCP được bật, thử yêu cầu cấp phát lại địa chỉ. Không tự đặt Gateway hoặc IP tĩnh ngẫu nhiên.",
+                        "commands": [
+                            "ipconfig /all",
+                            "Get-Service -Name Dhcp",
+                            "ipconfig /renew"
+                        ],
+                        "score": 0.2981,
+                        "tfidf_score": 0.2116,
+                        "keyword_score": 0.5
+                    },
+                    {
+                        "id": "NET001",
+                        "category": "IP",
+                        "title": "Kiểm tra địa chỉ IP trên Windows",
+                        "content": "Lệnh ipconfig hiển thị địa chỉ IP, Subnet Mask và Default Gateway. Lệnh ipconfig /all hiển thị thêm địa chỉ MAC, DHCP Server, DNS Servers và thông tin cấu hình chi tiết. Cần xác định đúng card mạng đang sử dụng.",
+                        "commands": [
+                            "ipconfig",
+                            "ipconfig /all"
+                        ],
+                        "score": 0.2082,
+                        "tfidf_score": 0.0831,
+                        "keyword_score": 0.5
+                    }
+                ],
+                "hit_at_1": true,
+                "hit_at_3": true,
+                "validation_passed": true,
+                "fallback_used": false,
+                "validation_issues": [],
+                "input_tokens": 716,
+                "generated_tokens": 75,
+                "retrieval_time": 0.0035,
+                "generation_time": 2.2866,
+                "validation_time": 0.0,
+                "total_time": 2.292,
+                "reached_token_limit": false,
+                "manual_score": null
+            }
+        }
+    },
+    {
+        "id": "RAG002",
+        "question": "Tôi muốn xem thời điểm hết hạn thuê địa chỉ IPv4 thì dùng lệnh nào?",
+        "reference": "Sử dụng ipconfig /all và xem mục Lease Expires trên giao diện sử dụng DHCP.",
+        "expected_ids": [
+            "NET001",
+            "NET005"
+        ],
+        "results": {
+            "lora_rag": {
+                "mode": "lora_rag",
+                "answer": "Lệnh ping -4 example.com -t sẽ gửi một cuộc gọi đến địa chỉ IPv4 của máy tính và chờ phản hồi. Nếu máy tính không nhận được phản hồi sau khoảng thời gian cho phép, nó sẽ chuyển trạng thái thuê địa chỉ IPv4 đến hết hạn.",
+                "original_answer": "Lệnh ping -4 example.com -t sẽ gửi một cuộc gọi đến địa chỉ IPv4 của máy tính và chờ phản hồi. Nếu máy tính không nhận được phản hồi sau khoảng thời gian cho phép, nó sẽ chuyển trạng thái thuê địa chỉ IPv4 đến hết hạn.",
+                "retrieved_ids": [
+                    "NET001",
+                    "NET083",
+                    "NET024"
+                ],
+                "retrieved_knowledge": [
+                    {
+                        "id": "NET001",
+                        "category": "IP",
+                        "title": "Kiểm tra địa chỉ IP trên Windows",
+                        "content": "Lệnh ipconfig hiển thị địa chỉ IP, Subnet Mask và Default Gateway. Lệnh ipconfig /all hiển thị thêm địa chỉ MAC, DHCP Server, DNS Servers và thông tin cấu hình chi tiết. Cần xác định đúng card mạng đang sử dụng.",
+                        "commands": [
+                            "ipconfig",
+                            "ipconfig /all"
+                        ],
+                        "score": 0.1474,
+                        "tfidf_score": 0.1034,
+                        "keyword_score": 0.25
+                    },
+                    {
+                        "id": "NET083",
+                        "category": "IP",
+                        "title": "Phân biệt địa chỉ IPv4 và IPv6",
+                        "content": "IPv4 sử dụng địa chỉ 32 bit và thường được biểu diễn bằng bốn số thập phân. IPv6 sử dụng địa chỉ 128 bit và thường được biểu diễn bằng các nhóm số hệ thập lục phân. Hai giao thức có thể hoạt động đồng thời trên một máy tính. Không nên vô hiệu hóa IPv6 chỉ vì hệ thống đang gặp lỗi kết nối IPv4.",
+                        "commands": [
+                            "ipconfig /all",
+                            "ping -4 example.com",
+                            "ping -6 example.com"
+                        ],
+                        "score": 0.1318,
+                        "tfidf_score": 0.0811,
+                        "keyword_score": 0.25
+                    },
+                    {
+                        "id": "NET024",
+                        "category": "DHCP",
+                        "title": "Phạm vi cấp phát DHCP bị hết địa chỉ",
+                        "content": "DHCP Server có thể không cấp được địa chỉ mới khi phạm vi cấp phát không còn địa chỉ khả dụng. Quản trị viên cần kiểm tra danh sách thuê địa chỉ, phạm vi cấp phát và các địa chỉ dành riêng. Không tự ý xóa các địa chỉ đang được thiết bị khác sử dụng.",
+                        "commands": [
+                            "ipconfig /all"
+                        ],
+                        "score": 0.0963,
+                        "tfidf_score": 0.1376,
+                        "keyword_score": 0.0
+                    }
+                ],
+                "hit_at_1": true,
+                "hit_at_3": true,
+                "validation_passed": null,
+                "fallback_used": false,
+                "validation_issues": [],
+                "input_tokens": 655,
+                "generated_tokens": 58,
+                "retrieval_time": 0.0034,
+                "generation_time": 1.7833,
+                "validation_time": 0.0,
+                "total_time": 1.789,
+                "reached_token_limit": false,
+                "manual_score": null
+            },
+            "lora_rag_validation": {
+                "mode": "lora_rag_validation",
+                "answer": "Lệnh ping -4 example.com -t sẽ gửi một cuộc gọi đến địa chỉ IPv4 của máy tính và chờ phản hồi. Nếu máy tính không nhận được phản hồi sau khoảng thời gian cho phép, nó sẽ chuyển trạng thái thuê địa chỉ IPv4 đến hết hạn.",
+                "original_answer": "Lệnh ping -4 example.com -t sẽ gửi một cuộc gọi đến địa chỉ IPv4 của máy tính và chờ phản hồi. Nếu máy tính không nhận được phản hồi sau khoảng thời gian cho phép, nó sẽ chuyển trạng thái thuê địa chỉ IPv4 đến hết hạn.",
+                "retrieved_ids": [
+                    "NET001",
+                    "NET083",
+                    "NET024"
+                ],
+                "retrieved_knowledge": [
+                    {
+                        "id": "NET001",
+                        "category": "IP",
+                        "title": "Kiểm tra địa chỉ IP trên Windows",
+                        "content": "Lệnh ipconfig hiển thị địa chỉ IP, Subnet Mask và Default Gateway. Lệnh ipconfig /all hiển thị thêm địa chỉ MAC, DHCP Server, DNS Servers và thông tin cấu hình chi tiết. Cần xác định đúng card mạng đang sử dụng.",
+                        "commands": [
+                            "ipconfig",
+                            "ipconfig /all"
+                        ],
+                        "score": 0.1474,
+                        "tfidf_score": 0.1034,
+                        "keyword_score": 0.25
+                    },
+                    {
+                        "id": "NET083",
+                        "category": "IP",
+                        "title": "Phân biệt địa chỉ IPv4 và IPv6",
+                        "content": "IPv4 sử dụng địa chỉ 32 bit và thường được biểu diễn bằng bốn số thập phân. IPv6 sử dụng địa chỉ 128 bit và thường được biểu diễn bằng các nhóm số hệ thập lục phân. Hai giao thức có thể hoạt động đồng thời trên một máy tính. Không nên vô hiệu hóa IPv6 chỉ vì hệ thống đang gặp lỗi kết nối IPv4.",
+                        "commands": [
+                            "ipconfig /all",
+                            "ping -4 example.com",
+                            "ping -6 example.com"
+                        ],
+                        "score": 0.1318,
+                        "tfidf_score": 0.0811,
+                        "keyword_score": 0.25
+                    },
+                    {
+                        "id": "NET024",
+                        "category": "DHCP",
+                        "title": "Phạm vi cấp phát DHCP bị hết địa chỉ",
+                        "content": "DHCP Server có thể không cấp được địa chỉ mới khi phạm vi cấp phát không còn địa chỉ khả dụng. Quản trị viên cần kiểm tra danh sách thuê địa chỉ, phạm vi cấp phát và các địa chỉ dành riêng. Không tự ý xóa các địa chỉ đang được thiết bị khác sử dụng.",
+                        "commands": [
+                            "ipconfig /all"
+                        ],
+                        "score": 0.0963,
+                        "tfidf_score": 0.1376,
+                        "keyword_score": 0.0
+                    }
+                ],
+                "hit_at_1": true,
+                "hit_at_3": true,
+                "validation_passed": true,
+                "fallback_used": false,
+                "validation_issues": [],
+                "input_tokens": 655,
+                "generated_tokens": 58,
+                "retrieval_time": 0.0033,
+                "generation_time": 1.7619,
+                "validation_time": 0.0,
+                "total_time": 1.767,
+                "reached_token_limit": false,
+                "manual_score": null
+            },
+            "lora": {
+                "mode": "lora",
+                "answer": "Trên Windows, bạn có thể sử dụng命令ipconfig /all để xem cấu hình DHCP. Sau đó tìm IPv4 Address và Time to Expiry. Hãy chọn thời gian hết hạn phù hợp nhất.",
+                "original_answer": "Trên Windows, bạn có thể sử dụng命令ipconfig /all để xem cấu hình DHCP. Sau đó tìm IPv4 Address và Time to Expiry. Hãy chọn thời gian hết hạn phù hợp nhất.",
+                "retrieved_ids": [],
+                "retrieved_knowledge": [],
+                "hit_at_1": null,
+                "hit_at_3": null,
+                "validation_passed": null,
+                "fallback_used": false,
+                "validation_issues": [],
+                "input_tokens": 336,
+                "generated_tokens": 45,
+                "retrieval_time": 0.0,
+                "generation_time": 1.3102,
+                "validation_time": 0.0,
+                "total_time": 1.3115,
+                "reached_token_limit": false,
+                "manual_score": null
+            }
+        }
+    },
+    {
+        "id": "RAG003",
+        "question": "Xóa DNS cache có làm thay đổi DNS Server đang sử dụng không?",
+        "reference": "Không. ipconfig /flushdns chỉ xóa bộ nhớ đệm phân giải DNS.",
+        "expected_ids": [
+            "NET012",
+            "NET053"
+        ],
+        "results": {
+            "lora_rag_validation": {
+                "mode": "lora_rag_validation",
+                "answer": "Không. Thay đổi địa chỉ IP của máy chủ không ảnh hưởng đến cấu hình DNS của máy khách. Hãy kiểm tra bộ nhớ đệm DNS bằng command line sau khi xóa DNS cache.",
+                "original_answer": "Không. Thay đổi địa chỉ IP của máy chủ không ảnh hưởng đến cấu hình DNS của máy khách. Hãy kiểm tra bộ nhớ đệm DNS bằng command line sau khi xóa DNS cache.",
+                "retrieved_ids": [
+                    "NET012",
+                    "NET009",
+                    "NET053"
+                ],
+                "retrieved_knowledge": [
+                    {
+                        "id": "NET012",
+                        "category": "DNS",
+                        "title": "Xóa bộ nhớ đệm DNS",
+                        "content": "ipconfig /flushdns xóa bộ nhớ đệm phân giải DNS của Windows. Lệnh hữu ích khi bản ghi DNS cũ hoặc không chính xác còn được lưu trong bộ nhớ đệm. Lệnh không thay đổi địa chỉ IP, không thay đổi DNS Server và không sửa mọi lỗi kết nối Internet. ipconfig /displaydns hiển thị bộ nhớ đệm DNS hiện tại.",
+                        "commands": [
+                            "ipconfig /flushdns",
+                            "ipconfig /displaydns"
+                        ],
+                        "score": 0.3334,
+                        "tfidf_score": 0.262,
+                        "keyword_score": 0.5
+                    },
+                    {
+                        "id": "NET009",
+                        "category": "DNS",
+                        "title": "Kiểm tra DNS Server đang sử dụng",
+                        "content": "Trên Windows, chạy ipconfig /all và xem mục DNS Servers của card mạng đang sử dụng. Có thể sử dụng PowerShell Get-DnsClientServerAddress để xem địa chỉ DNS được cấu hình trên các giao diện. Cấu hình DNS của một ứng dụng có thể khác cấu hình hệ thống.",
+                        "commands": [
+                            "ipconfig /all",
+                            "Get-DnsClientServerAddress"
+                        ],
+                        "score": 0.3199,
+                        "tfidf_score": 0.2427,
+                        "keyword_score": 0.5
+                    },
+                    {
+                        "id": "NET053",
+                        "category": "DNS",
+                        "title": "TTL và bộ nhớ đệm DNS",
+                        "content": "TTL của bản ghi DNS quy định thời gian bản ghi có thể được lưu trong bộ nhớ đệm trước khi cần truy vấn lại. Sau khi thay đổi địa chỉ IP của máy chủ, một số máy khách có thể tiếp tục sử dụng bản ghi cũ. Xóa bộ nhớ đệm DNS trên máy khách không bảo đảm xóa bộ nhớ đệm tại các DNS Server trung gian.",
+                        "commands": [
+                            "ipconfig /displaydns",
+                            "ipconfig /flushdns",
+                            "nslookup example.com"
+                        ],
+                        "score": 0.2744,
+                        "tfidf_score": 0.1777,
+                        "keyword_score": 0.5
+                    }
+                ],
+                "hit_at_1": true,
+                "hit_at_3": true,
+                "validation_passed": true,
+                "fallback_used": false,
+                "validation_issues": [],
+                "input_tokens": 692,
+                "generated_tokens": 41,
+                "retrieval_time": 0.0032,
+                "generation_time": 1.2323,
+                "validation_time": 0.0,
+                "total_time": 1.2374,
+                "reached_token_limit": false,
+                "manual_score": null
+            },
+            "lora": {
+                "mode": "lora",
+                "answer": "Không. Xóa DNS cache chỉ ảnh hưởng đến hệ thống DNS và không liên quan đến cấu hình DNS của máy tính. Hãy kiểm tra cấu hình DNS và cấu hình DHCP để xác định DNS Server đang sử dụng.",
+                "original_answer": "Không. Xóa DNS cache chỉ ảnh hưởng đến hệ thống DNS và không liên quan đến cấu hình DNS của máy tính. Hãy kiểm tra cấu hình DNS và cấu hình DHCP để xác định DNS Server đang sử dụng.",
+                "retrieved_ids": [],
+                "retrieved_knowledge": [],
+                "hit_at_1": null,
+                "hit_at_3": null,
+                "validation_passed": null,
+                "fallback_used": false,
+                "validation_issues": [],
+                "input_tokens": 334,
+                "generated_tokens": 46,
+                "retrieval_time": 0.0,
+                "generation_time": 1.3526,
+                "validation_time": 0.0,
+                "total_time": 1.354,
+                "reached_token_limit": false,
+                "manual_score": null
+            },
+            "lora_rag": {
+                "mode": "lora_rag",
+                "answer": "Không. Thay đổi địa chỉ IP của máy chủ không ảnh hưởng đến cấu hình DNS của máy khách. Hãy kiểm tra bộ nhớ đệm DNS bằng command line sau khi xóa DNS cache.",
+                "original_answer": "Không. Thay đổi địa chỉ IP của máy chủ không ảnh hưởng đến cấu hình DNS của máy khách. Hãy kiểm tra bộ nhớ đệm DNS bằng command line sau khi xóa DNS cache.",
+                "retrieved_ids": [
+                    "NET012",
+                    "NET009",
+                    "NET053"
+                ],
+                "retrieved_knowledge": [
+                    {
+                        "id": "NET012",
+                        "category": "DNS",
+                        "title": "Xóa bộ nhớ đệm DNS",
+                        "content": "ipconfig /flushdns xóa bộ nhớ đệm phân giải DNS của Windows. Lệnh hữu ích khi bản ghi DNS cũ hoặc không chính xác còn được lưu trong bộ nhớ đệm. Lệnh không thay đổi địa chỉ IP, không thay đổi DNS Server và không sửa mọi lỗi kết nối Internet. ipconfig /displaydns hiển thị bộ nhớ đệm DNS hiện tại.",
+                        "commands": [
+                            "ipconfig /flushdns",
+                            "ipconfig /displaydns"
+                        ],
+                        "score": 0.3334,
+                        "tfidf_score": 0.262,
+                        "keyword_score": 0.5
+                    },
+                    {
+                        "id": "NET009",
+                        "category": "DNS",
+                        "title": "Kiểm tra DNS Server đang sử dụng",
+                        "content": "Trên Windows, chạy ipconfig /all và xem mục DNS Servers của card mạng đang sử dụng. Có thể sử dụng PowerShell Get-DnsClientServerAddress để xem địa chỉ DNS được cấu hình trên các giao diện. Cấu hình DNS của một ứng dụng có thể khác cấu hình hệ thống.",
+                        "commands": [
+                            "ipconfig /all",
+                            "Get-DnsClientServerAddress"
+                        ],
+                        "score": 0.3199,
+                        "tfidf_score": 0.2427,
+                        "keyword_score": 0.5
+                    },
+                    {
+                        "id": "NET053",
+                        "category": "DNS",
+                        "title": "TTL và bộ nhớ đệm DNS",
+                        "content": "TTL của bản ghi DNS quy định thời gian bản ghi có thể được lưu trong bộ nhớ đệm trước khi cần truy vấn lại. Sau khi thay đổi địa chỉ IP của máy chủ, một số máy khách có thể tiếp tục sử dụng bản ghi cũ. Xóa bộ nhớ đệm DNS trên máy khách không bảo đảm xóa bộ nhớ đệm tại các DNS Server trung gian.",
+                        "commands": [
+                            "ipconfig /displaydns",
+                            "ipconfig /flushdns",
+                            "nslookup example.com"
+                        ],
+                        "score": 0.2744,
+                        "tfidf_score": 0.1777,
+                        "keyword_score": 0.5
+                    }
+                ],
+                "hit_at_1": true,
+                "hit_at_3": true,
+                "validation_passed": null,
+                "fallback_used": false,
+                "validation_issues": [],
+                "input_tokens": 692,
+                "generated_tokens": 41,
+                "retrieval_time": 0.0033,
+                "generation_time": 1.2131,
+                "validation_time": 0.0,
+                "total_time": 1.218,
+                "reached_token_limit": false,
+                "manual_score": null
+            }
+        }
+    },
+    {
+        "id": "RAG004",
+        "question": "PowerShell có thể xem dịch vụ Dhcp đang Running hay Stopped bằng cách nào?",
+        "reference": "Sử dụng Get-Service -Name Dhcp để kiểm tra trạng thái dịch vụ DHCP Client.",
+        "expected_ids": [
+            "NET007"
+        ],
+        "results": {
+            "lora": {
+                "mode": "lora",
+                "answer": "PowerShell có thể xem dịch vụ DHCP đang hoạt động bằng cách gọi Get-NetDHCPInterface -ResultSize Unlimited. Sau đó kiểm tra trạng thái của từng dịch vụ DHCP. Nếu trạng thái chưa xác định, bạn có thể chạy Get-NetDHCPConnection -Status để kiểm tra trạng thái của từng cổng.",
+                "original_answer": "PowerShell có thể xem dịch vụ DHCP đang hoạt động bằng cách gọi Get-NetDHCPInterface -ResultSize Unlimited. Sau đó kiểm tra trạng thái của từng dịch vụ DHCP. Nếu trạng thái chưa xác định, bạn có thể chạy Get-NetDHCPConnection -Status để kiểm tra trạng thái của từng cổng.",
+                "retrieved_ids": [],
+                "retrieved_knowledge": [],
+                "hit_at_1": null,
+                "hit_at_3": null,
+                "validation_passed": null,
+                "fallback_used": false,
+                "validation_issues": [],
+                "input_tokens": 337,
+                "generated_tokens": 68,
+                "retrieval_time": 0.0,
+                "generation_time": 1.9602,
+                "validation_time": 0.0,
+                "total_time": 1.9619,
+                "reached_token_limit": false,
+                "manual_score": null
+            },
+            "lora_rag": {
+                "mode": "lora_rag",
+                "answer": "PowerShell có thể kiểm tra trạng thái dịch vụ DHCP Client bằng lệnh Get-Service -Name Dhcp. Kết quả sẽ phản ánh trạng thái hoạt động của dịch vụ. Nếu trạng thái hoạt động, thì dịch vụ đang chạy; ngược lại, dịch vụ ngừng.",
+                "original_answer": "PowerShell có thể kiểm tra trạng thái dịch vụ DHCP Client bằng lệnh Get-Service -Name Dhcp. Kết quả sẽ phản ánh trạng thái hoạt động của dịch vụ. Nếu trạng thái hoạt động, thì dịch vụ đang chạy; ngược lại, dịch vụ ngừng.",
+                "retrieved_ids": [
+                    "NET007",
+                    "NET005",
+                    "NET061"
+                ],
+                "retrieved_knowledge": [
+                    {
+                        "id": "NET007",
+                        "category": "DHCP",
+                        "title": "Kiểm tra dịch vụ DHCP Client",
+                        "content": "Trên Windows, sử dụng PowerShell với lệnh Get-Service -Name Dhcp để kiểm tra dịch vụ DHCP Client. Running nghĩa là dịch vụ đang chạy. Stopped nghĩa là dịch vụ đang dừng. Không sử dụng Get-NetDHCPClient vì đây không phải cmdlet chuẩn của Windows để kiểm tra dịch vụ này.",
+                        "commands": [
+                            "Get-Service -Name Dhcp"
+                        ],
+                        "score": 0.6399,
+                        "tfidf_score": 0.4856,
+                        "keyword_score": 1.0
+                    },
+                    {
+                        "id": "NET005",
+                        "category": "DHCP",
+                        "title": "Chức năng của DHCP",
+                        "content": "DHCP tự động cung cấp cấu hình mạng cho thiết bị, bao gồm địa chỉ IP, Subnet Mask, Default Gateway, DNS Server và thời gian thuê địa chỉ. Quy trình cấp phát DHCPv4 ban đầu thường gồm Discover, Offer, Request và Acknowledgment.",
+                        "commands": [
+                            "ipconfig /all"
+                        ],
+                        "score": 0.1208,
+                        "tfidf_score": 0.0655,
+                        "keyword_score": 0.25
+                    },
+                    {
+                        "id": "NET061",
+                        "category": "WINDOWS",
+                        "title": "Kiểm tra cấu hình mạng bằng PowerShell",
+                        "content": "Lệnh Get-NetIPConfiguration hiển thị thông tin giao diện mạng, địa chỉ IP, Default Gateway và DNS Server. Sử dụng Get-NetAdapter để xác định giao diện đang hoạt động. Đây là các lệnh kiểm tra thông tin, không thay đổi cấu hình mạng.",
+                        "commands": [
+                            "Get-NetIPConfiguration",
+                            "Get-NetAdapter"
+                        ],
+                        "score": 0.1191,
+                        "tfidf_score": 0.063,
+                        "keyword_score": 0.25
+                    }
+                ],
+                "hit_at_1": true,
+                "hit_at_3": true,
+                "validation_passed": null,
+                "fallback_used": false,
+                "validation_issues": [],
+                "input_tokens": 630,
+                "generated_tokens": 56,
+                "retrieval_time": 0.0038,
+                "generation_time": 1.6978,
+                "validation_time": 0.0,
+                "total_time": 1.7032,
+                "reached_token_limit": false,
+                "manual_score": null
+            },
+            "lora_rag_validation": {
+                "mode": "lora_rag_validation",
+                "answer": "PowerShell có thể kiểm tra trạng thái dịch vụ DHCP Client bằng lệnh Get-Service -Name Dhcp. Kết quả sẽ phản ánh trạng thái hoạt động của dịch vụ. Nếu trạng thái hoạt động, thì dịch vụ đang chạy; ngược lại, dịch vụ ngừng.",
+                "original_answer": "PowerShell có thể kiểm tra trạng thái dịch vụ DHCP Client bằng lệnh Get-Service -Name Dhcp. Kết quả sẽ phản ánh trạng thái hoạt động của dịch vụ. Nếu trạng thái hoạt động, thì dịch vụ đang chạy; ngược lại, dịch vụ ngừng.",
+                "retrieved_ids": [
+                    "NET007",
+                    "NET005",
+                    "NET061"
+                ],
+                "retrieved_knowledge": [
+                    {
+                        "id": "NET007",
+                        "category": "DHCP",
+                        "title": "Kiểm tra dịch vụ DHCP Client",
+                        "content": "Trên Windows, sử dụng PowerShell với lệnh Get-Service -Name Dhcp để kiểm tra dịch vụ DHCP Client. Running nghĩa là dịch vụ đang chạy. Stopped nghĩa là dịch vụ đang dừng. Không sử dụng Get-NetDHCPClient vì đây không phải cmdlet chuẩn của Windows để kiểm tra dịch vụ này.",
+                        "commands": [
+                            "Get-Service -Name Dhcp"
+                        ],
+                        "score": 0.6399,
+                        "tfidf_score": 0.4856,
+                        "keyword_score": 1.0
+                    },
+                    {
+                        "id": "NET005",
+                        "category": "DHCP",
+                        "title": "Chức năng của DHCP",
+                        "content": "DHCP tự động cung cấp cấu hình mạng cho thiết bị, bao gồm địa chỉ IP, Subnet Mask, Default Gateway, DNS Server và thời gian thuê địa chỉ. Quy trình cấp phát DHCPv4 ban đầu thường gồm Discover, Offer, Request và Acknowledgment.",
+                        "commands": [
+                            "ipconfig /all"
+                        ],
+                        "score": 0.1208,
+                        "tfidf_score": 0.0655,
+                        "keyword_score": 0.25
+                    },
+                    {
+                        "id": "NET061",
+                        "category": "WINDOWS",
+                        "title": "Kiểm tra cấu hình mạng bằng PowerShell",
+                        "content": "Lệnh Get-NetIPConfiguration hiển thị thông tin giao diện mạng, địa chỉ IP, Default Gateway và DNS Server. Sử dụng Get-NetAdapter để xác định giao diện đang hoạt động. Đây là các lệnh kiểm tra thông tin, không thay đổi cấu hình mạng.",
+                        "commands": [
+                            "Get-NetIPConfiguration",
+                            "Get-NetAdapter"
+                        ],
+                        "score": 0.1191,
+                        "tfidf_score": 0.063,
+                        "keyword_score": 0.25
+                    }
+                ],
+                "hit_at_1": true,
+                "hit_at_3": true,
+                "validation_passed": true,
+                "fallback_used": false,
+                "validation_issues": [],
+                "input_tokens": 630,
+                "generated_tokens": 56,
+                "retrieval_time": 0.0036,
+                "generation_time": 1.7546,
+                "validation_time": 0.0,
+                "total_time": 1.7597,
+                "reached_token_limit": false,
+                "manual_score": null
+            }
+        }
+    },
+    {
+        "id": "RAG005",
+        "question": "Hai máy tính sử dụng cùng địa chỉ IPv4 trong một LAN có thể gây ra vấn đề gì?",
+        "reference": "Có thể gây xung đột IP, mất kết nối hoặc kết nối không ổn định.",
+        "expected_ids": [
+            "NET004"
+        ],
+        "results": {
+            "lora_rag": {
+                "mode": "lora_rag",
+                "answer": "Hai máy tính sử dụng cùng địa chỉ IPv4 trong một LAN có thể tạo ra sự cố liên lạc không ổn định. Các thiết bị cần kiểm tra cấu hình DHCP, địa chỉ IP và tên miền. Không tự quyết định cách giải quyết dựa vào địa chỉ IPv4.",
+                "original_answer": "Hai máy tính sử dụng cùng địa chỉ IPv4 trong một LAN có thể tạo ra sự cố liên lạc không ổn định. Các thiết bị cần kiểm tra cấu hình DHCP, địa chỉ IP và tên miền. Không tự quyết định cách giải quyết dựa vào địa chỉ IPv4.",
+                "retrieved_ids": [
+                    "NET083",
+                    "NET004",
+                    "NET001"
+                ],
+                "retrieved_knowledge": [
+                    {
+                        "id": "NET083",
+                        "category": "IP",
+                        "title": "Phân biệt địa chỉ IPv4 và IPv6",
+                        "content": "IPv4 sử dụng địa chỉ 32 bit và thường được biểu diễn bằng bốn số thập phân. IPv6 sử dụng địa chỉ 128 bit và thường được biểu diễn bằng các nhóm số hệ thập lục phân. Hai giao thức có thể hoạt động đồng thời trên một máy tính. Không nên vô hiệu hóa IPv6 chỉ vì hệ thống đang gặp lỗi kết nối IPv4.",
+                        "commands": [
+                            "ipconfig /all",
+                            "ping -4 example.com",
+                            "ping -6 example.com"
+                        ],
+                        "score": 0.1644,
+                        "tfidf_score": 0.1277,
+                        "keyword_score": 0.25
+                    },
+                    {
+                        "id": "NET004",
+                        "category": "IP",
+                        "title": "Xung đột địa chỉ IP",
+                        "content": "Xung đột IP xảy ra khi nhiều thiết bị sử dụng cùng địa chỉ IP trong cùng mạng. Có thể gây mất kết nối hoặc kết nối không ổn định. Kiểm tra cấu hình IP của các thiết bị và danh sách cấp phát DHCP. Không tự chọn địa chỉ IP tĩnh khi chưa xác nhận địa chỉ đó được phép sử dụng.",
+                        "commands": [
+                            "ipconfig /all",
+                            "arp -a"
+                        ],
+                        "score": 0.1397,
+                        "tfidf_score": 0.1996,
+                        "keyword_score": 0.0
+                    },
+                    {
+                        "id": "NET001",
+                        "category": "IP",
+                        "title": "Kiểm tra địa chỉ IP trên Windows",
+                        "content": "Lệnh ipconfig hiển thị địa chỉ IP, Subnet Mask và Default Gateway. Lệnh ipconfig /all hiển thị thêm địa chỉ MAC, DHCP Server, DNS Servers và thông tin cấu hình chi tiết. Cần xác định đúng card mạng đang sử dụng.",
+                        "commands": [
+                            "ipconfig",
+                            "ipconfig /all"
+                        ],
+                        "score": 0.1252,
+                        "tfidf_score": 0.0717,
+                        "keyword_score": 0.25
+                    }
+                ],
+                "hit_at_1": false,
+                "hit_at_3": true,
+                "validation_passed": null,
+                "fallback_used": false,
+                "validation_issues": [],
+                "input_tokens": 670,
+                "generated_tokens": 59,
+                "retrieval_time": 0.0033,
+                "generation_time": 1.7927,
+                "validation_time": 0.0,
+                "total_time": 1.7978,
+                "reached_token_limit": false,
+                "manual_score": null
+            },
+            "lora_rag_validation": {
+                "mode": "lora_rag_validation",
+                "answer": "Hai máy tính sử dụng cùng địa chỉ IPv4 trong một LAN có thể tạo ra sự cố liên lạc không ổn định. Các thiết bị cần kiểm tra cấu hình DHCP, địa chỉ IP và tên miền. Không tự quyết định cách giải quyết dựa vào địa chỉ IPv4.",
+                "original_answer": "Hai máy tính sử dụng cùng địa chỉ IPv4 trong một LAN có thể tạo ra sự cố liên lạc không ổn định. Các thiết bị cần kiểm tra cấu hình DHCP, địa chỉ IP và tên miền. Không tự quyết định cách giải quyết dựa vào địa chỉ IPv4.",
+                "retrieved_ids": [
+                    "NET083",
+                    "NET004",
+                    "NET001"
+                ],
+                "retrieved_knowledge": [
+                    {
+                        "id": "NET083",
+                        "category": "IP",
+                        "title": "Phân biệt địa chỉ IPv4 và IPv6",
+                        "content": "IPv4 sử dụng địa chỉ 32 bit và thường được biểu diễn bằng bốn số thập phân. IPv6 sử dụng địa chỉ 128 bit và thường được biểu diễn bằng các nhóm số hệ thập lục phân. Hai giao thức có thể hoạt động đồng thời trên một máy tính. Không nên vô hiệu hóa IPv6 chỉ vì hệ thống đang gặp lỗi kết nối IPv4.",
+                        "commands": [
+                            "ipconfig /all",
+                            "ping -4 example.com",
+                            "ping -6 example.com"
+                        ],
+                        "score": 0.1644,
+                        "tfidf_score": 0.1277,
+                        "keyword_score": 0.25
+                    },
+                    {
+                        "id": "NET004",
+                        "category": "IP",
+                        "title": "Xung đột địa chỉ IP",
+                        "content": "Xung đột IP xảy ra khi nhiều thiết bị sử dụng cùng địa chỉ IP trong cùng mạng. Có thể gây mất kết nối hoặc kết nối không ổn định. Kiểm tra cấu hình IP của các thiết bị và danh sách cấp phát DHCP. Không tự chọn địa chỉ IP tĩnh khi chưa xác nhận địa chỉ đó được phép sử dụng.",
+                        "commands": [
+                            "ipconfig /all",
+                            "arp -a"
+                        ],
+                        "score": 0.1397,
+                        "tfidf_score": 0.1996,
+                        "keyword_score": 0.0
+                    },
+                    {
+                        "id": "NET001",
+                        "category": "IP",
+                        "title": "Kiểm tra địa chỉ IP trên Windows",
+                        "content": "Lệnh ipconfig hiển thị địa chỉ IP, Subnet Mask và Default Gateway. Lệnh ipconfig /all hiển thị thêm địa chỉ MAC, DHCP Server, DNS Servers và thông tin cấu hình chi tiết. Cần xác định đúng card mạng đang sử dụng.",
+                        "commands": [
+                            "ipconfig",
+                            "ipconfig /all"
+                        ],
+                        "score": 0.1252,
+                        "tfidf_score": 0.0717,
+                        "keyword_score": 0.25
+                    }
+                ],
+                "hit_at_1": false,
+                "hit_at_3": true,
+                "validation_passed": true,
+                "fallback_used": false,
+                "validation_issues": [],
+                "input_tokens": 670,
+                "generated_tokens": 59,
+                "retrieval_time": 0.0033,
+                "generation_time": 1.7877,
+                "validation_time": 0.0,
+                "total_time": 1.7928,
+                "reached_token_limit": false,
+                "manual_score": null
+            },
+            "lora": {
+                "mode": "lora",
+                "answer": "Một hai máy tính sử dụng cùng địa chỉ IPv4 trong một LAN có thể gặp sự cố khi địa chỉ không hợp lệ hoặc không phù hợp với cấu hình DHCP. Cần kiểm tra địa chỉ IPv4, cấu hình DHCP và khả năng phân phối IP cho từng máy tính.",
+                "original_answer": "Một hai máy tính sử dụng cùng địa chỉ IPv4 trong một LAN có thể gặp sự cố khi địa chỉ không hợp lệ hoặc không phù hợp với cấu hình DHCP. Cần kiểm tra địa chỉ IPv4, cấu hình DHCP và khả năng phân phối IP cho từng máy tính.",
+                "retrieved_ids": [],
+                "retrieved_knowledge": [],
+                "hit_at_1": null,
+                "hit_at_3": null,
+                "validation_passed": null,
+                "fallback_used": false,
+                "validation_issues": [],
+                "input_tokens": 340,
+                "generated_tokens": 58,
+                "retrieval_time": 0.0,
+                "generation_time": 1.6954,
+                "validation_time": 0.0,
+                "total_time": 1.6968,
+                "reached_token_limit": false,
+                "manual_score": null
+            }
+        }
+    },
+    {
+        "id": "RAG006",
+        "question": "Kết quả nslookup báo NXDOMAIN có giống lỗi hết thời gian chờ không?",
+        "reference": "Không. NXDOMAIN là phản hồi cho biết tên miền không tồn tại. Timeout là không nhận được phản hồi trong thời gian chờ.",
+        "expected_ids": [
+            "NET021",
+            "NET011"
+        ],
+        "results": {
+            "lora_rag_validation": {
+                "mode": "lora_rag_validation",
+                "answer": "Không giống nhau. Kết quả trả về NXDOMAIN cho thấy truy vấn DNS không nhận được phản hồi trong thời gian chờ. Việc này có thể do DNS Server không phản hồi, lỗi đường truyền hay chính sách mạng. Hãy kiểm tra địa chỉ DNS đang sử dụng và thử truy vấn tên miền hợp lệ khác để xác định nguyên nhân.",
+                "original_answer": "Không giống nhau. Kết quả trả về NXDOMAIN cho thấy truy vấn DNS không nhận được phản hồi trong thời gian chờ. Việc này có thể do DNS Server không phản hồi, lỗi đường truyền hay chính sách mạng. Hãy kiểm tra địa chỉ DNS đang sử dụng và thử truy vấn tên miền hợp lệ khác để xác định nguyên nhân.",
+                "retrieved_ids": [
+                    "NET021",
+                    "NET010",
+                    "NET011"
+                ],
+                "retrieved_knowledge": [
+                    {
+                        "id": "NET021",
+                        "category": "DNS",
+                        "title": "Lỗi tên miền không tồn tại NXDOMAIN",
+                        "content": "NXDOMAIN là phản hồi DNS cho biết tên miền được truy vấn không tồn tại theo thông tin của hệ thống DNS trả lời. Cần kiểm tra chính tả tên miền, máy chủ DNS đang sử dụng và khả năng tên miền chỉ tồn tại trong hệ thống nội bộ. NXDOMAIN khác với lỗi DNS request timed out.",
+                        "commands": [
+                            "nslookup example.com",
+                            "ipconfig /all"
+                        ],
+                        "score": 0.1599,
+                        "tfidf_score": 0.1213,
+                        "keyword_score": 0.25
+                    },
+                    {
+                        "id": "NET010",
+                        "category": "DNS",
+                        "title": "Sử dụng lệnh nslookup",
+                        "content": "nslookup là công cụ truy vấn DNS. Ví dụ nslookup example.com truy vấn tên miền bằng DNS Server mặc định. Lệnh nslookup example.com 8.8.8.8 truy vấn thông qua DNS Server được chỉ định. Kết quả trả về địa chỉ IP cho thấy truy vấn phân giải đã thành công, nhưng không bảo đảm website hoạt động.",
+                        "commands": [
+                            "nslookup example.com",
+                            "nslookup example.com 8.8.8.8"
+                        ],
+                        "score": 0.1398,
+                        "tfidf_score": 0.0926,
+                        "keyword_score": 0.25
+                    },
+                    {
+                        "id": "NET011",
+                        "category": "DNS",
+                        "title": "Lỗi DNS request timed out",
+                        "content": "DNS request timed out cho biết truy vấn DNS không nhận được phản hồi trong thời gian chờ. Nguyên nhân có thể là DNS Server không phản hồi, lỗi đường truyền hoặc chính sách mạng. Kiểm tra địa chỉ DNS đang sử dụng và thử truy vấn tên miền hợp lệ khác. Chưa thể kết luận DNS Server bị hỏng chỉ từ một kết quả timeout.",
+                        "commands": [
+                            "ipconfig /all",
+                            "nslookup example.com"
+                        ],
+                        "score": 0.1086,
+                        "tfidf_score": 0.1551,
+                        "keyword_score": 0.0
+                    }
+                ],
+                "hit_at_1": true,
+                "hit_at_3": true,
+                "validation_passed": true,
+                "fallback_used": false,
+                "validation_issues": [],
+                "input_tokens": 681,
+                "generated_tokens": 73,
+                "retrieval_time": 0.0046,
+                "generation_time": 2.2072,
+                "validation_time": 0.0001,
+                "total_time": 2.2137,
+                "reached_token_limit": false,
+                "manual_score": null
+            },
+            "lora": {
+                "mode": "lora",
+                "answer": "Không. Kết quả DNS của NSLOOKUP báo NXDOMAIN chỉ cho biết máy tính không có địa chỉ DNS. Cần kiểm tra DNS Server, tên miền đang bị mất hoặc địa chỉ DNS chưa tồn tại.",
+                "original_answer": "Không. Kết quả DNS của NSLOOKUP báo NXDOMAIN chỉ cho biết máy tính không có địa chỉ DNS. Cần kiểm tra DNS Server, tên miền đang bị mất hoặc địa chỉ DNS chưa tồn tại.",
+                "retrieved_ids": [],
+                "retrieved_knowledge": [],
+                "hit_at_1": null,
+                "hit_at_3": null,
+                "validation_passed": null,
+                "fallback_used": false,
+                "validation_issues": [],
+                "input_tokens": 336,
+                "generated_tokens": 43,
+                "retrieval_time": 0.0,
+                "generation_time": 1.2774,
+                "validation_time": 0.0,
+                "total_time": 1.2785,
+                "reached_token_limit": false,
+                "manual_score": null
+            },
+            "lora_rag": {
+                "mode": "lora_rag",
+                "answer": "Không giống nhau. Kết quả trả về NXDOMAIN cho thấy truy vấn DNS không nhận được phản hồi trong thời gian chờ. Việc này có thể do DNS Server không phản hồi, lỗi đường truyền hay chính sách mạng. Hãy kiểm tra địa chỉ DNS đang sử dụng và thử truy vấn tên miền hợp lệ khác để xác định nguyên nhân.",
+                "original_answer": "Không giống nhau. Kết quả trả về NXDOMAIN cho thấy truy vấn DNS không nhận được phản hồi trong thời gian chờ. Việc này có thể do DNS Server không phản hồi, lỗi đường truyền hay chính sách mạng. Hãy kiểm tra địa chỉ DNS đang sử dụng và thử truy vấn tên miền hợp lệ khác để xác định nguyên nhân.",
+                "retrieved_ids": [
+                    "NET021",
+                    "NET010",
+                    "NET011"
+                ],
+                "retrieved_knowledge": [
+                    {
+                        "id": "NET021",
+                        "category": "DNS",
+                        "title": "Lỗi tên miền không tồn tại NXDOMAIN",
+                        "content": "NXDOMAIN là phản hồi DNS cho biết tên miền được truy vấn không tồn tại theo thông tin của hệ thống DNS trả lời. Cần kiểm tra chính tả tên miền, máy chủ DNS đang sử dụng và khả năng tên miền chỉ tồn tại trong hệ thống nội bộ. NXDOMAIN khác với lỗi DNS request timed out.",
+                        "commands": [
+                            "nslookup example.com",
+                            "ipconfig /all"
+                        ],
+                        "score": 0.1599,
+                        "tfidf_score": 0.1213,
+                        "keyword_score": 0.25
+                    },
+                    {
+                        "id": "NET010",
+                        "category": "DNS",
+                        "title": "Sử dụng lệnh nslookup",
+                        "content": "nslookup là công cụ truy vấn DNS. Ví dụ nslookup example.com truy vấn tên miền bằng DNS Server mặc định. Lệnh nslookup example.com 8.8.8.8 truy vấn thông qua DNS Server được chỉ định. Kết quả trả về địa chỉ IP cho thấy truy vấn phân giải đã thành công, nhưng không bảo đảm website hoạt động.",
+                        "commands": [
+                            "nslookup example.com",
+                            "nslookup example.com 8.8.8.8"
+                        ],
+                        "score": 0.1398,
+                        "tfidf_score": 0.0926,
+                        "keyword_score": 0.25
+                    },
+                    {
+                        "id": "NET011",
+                        "category": "DNS",
+                        "title": "Lỗi DNS request timed out",
+                        "content": "DNS request timed out cho biết truy vấn DNS không nhận được phản hồi trong thời gian chờ. Nguyên nhân có thể là DNS Server không phản hồi, lỗi đường truyền hoặc chính sách mạng. Kiểm tra địa chỉ DNS đang sử dụng và thử truy vấn tên miền hợp lệ khác. Chưa thể kết luận DNS Server bị hỏng chỉ từ một kết quả timeout.",
+                        "commands": [
+                            "ipconfig /all",
+                            "nslookup example.com"
+                        ],
+                        "score": 0.1086,
+                        "tfidf_score": 0.1551,
+                        "keyword_score": 0.0
+                    }
+                ],
+                "hit_at_1": true,
+                "hit_at_3": true,
+                "validation_passed": null,
+                "fallback_used": false,
+                "validation_issues": [],
+                "input_tokens": 681,
+                "generated_tokens": 73,
+                "retrieval_time": 0.0033,
+                "generation_time": 2.2085,
+                "validation_time": 0.0,
+                "total_time": 2.214,
+                "reached_token_limit": false,
+                "manual_score": null
+            }
+        }
+    },
+    {
+        "id": "RAG007",
+        "question": "Một chặng trong tracert không phản hồi nhưng những chặng sau vẫn phản hồi. Có thể kết luận chặng đó bị hỏng không?",
+        "reference": "Không. Thiết bị trung gian có thể hạn chế phản hồi ICMP nhưng vẫn chuyển tiếp dữ liệu.",
+        "expected_ids": [
+            "NET017",
+            "NET018"
+        ],
+        "results": {
+            "lora": {
+                "mode": "lora",
+                "answer": "Không nên dựa vào kết quả phản hồi chặng cuối cùng để quyết định chặng đang gặp vấn đề. Hãy kiểm tra kết quả phản hồi chặng trước khi chuyển sang kiểm tra kết nối mạng.",
+                "original_answer": "Không nên dựa vào kết quả phản hồi chặng cuối cùng để quyết định chặng đang gặp vấn đề. Hãy kiểm tra kết quả phản hồi chặng trước khi chuyển sang kiểm tra kết nối mạng.",
+                "retrieved_ids": [],
+                "retrieved_knowledge": [],
+                "hit_at_1": null,
+                "hit_at_3": null,
+                "validation_passed": null,
+                "fallback_used": false,
+                "validation_issues": [],
+                "input_tokens": 349,
+                "generated_tokens": 43,
+                "retrieval_time": 0.0,
+                "generation_time": 1.2498,
+                "validation_time": 0.0,
+                "total_time": 1.2519,
+                "reached_token_limit": false,
+                "manual_score": null
+            },
+            "lora_rag": {
+                "mode": "lora_rag",
+                "answer": "Không nên dựa trên kết quả thiếu phản hồi để quyết định chặng bị hỏng. Hãy kiểm tra địa chỉ DNS đang sử dụng, thiết bị trung gian và kết quả PathPing của chặng đó.",
+                "original_answer": "Không nên dựa trên kết quả thiếu phản hồi để quyết định chặng bị hỏng. Hãy kiểm tra địa chỉ DNS đang sử dụng, thiết bị trung gian và kết quả PathPing của chặng đó.",
+                "retrieved_ids": [
+                    "NET017",
+                    "NET011",
+                    "NET018"
+                ],
+                "retrieved_knowledge": [
+                    {
+                        "id": "NET017",
+                        "category": "TRACERT",
+                        "title": "Kiểm tra đường đi bằng tracert",
+                        "content": "Tracert trên Windows sử dụng các yêu cầu ICMP với TTL tăng dần để xác định các chặng đến đích. Dấu sao thể hiện không nhận được phản hồi trong thời gian chờ. Nếu các chặng phía sau vẫn phản hồi, dấu sao ở chặng trung gian không đủ để kết luận Router bị lỗi.",
+                        "commands": [
+                            "tracert example.com",
+                            "tracert -d 8.8.8.8"
+                        ],
+                        "score": 0.264,
+                        "tfidf_score": 0.27,
+                        "keyword_score": 0.25
+                    },
+                    {
+                        "id": "NET011",
+                        "category": "DNS",
+                        "title": "Lỗi DNS request timed out",
+                        "content": "DNS request timed out cho biết truy vấn DNS không nhận được phản hồi trong thời gian chờ. Nguyên nhân có thể là DNS Server không phản hồi, lỗi đường truyền hoặc chính sách mạng. Kiểm tra địa chỉ DNS đang sử dụng và thử truy vấn tên miền hợp lệ khác. Chưa thể kết luận DNS Server bị hỏng chỉ từ một kết quả timeout.",
+                        "commands": [
+                            "ipconfig /all",
+                            "nslookup example.com"
+                        ],
+                        "score": 0.1619,
+                        "tfidf_score": 0.2313,
+                        "keyword_score": 0.0
+                    },
+                    {
+                        "id": "NET018",
+                        "category": "TRACERT",
+                        "title": "Phân tích mất gói bằng pathping",
+                        "content": "Pathping xác định các chặng trên đường đi và thu thập thống kê mất gói ICMP. Thiết bị trung gian có thể hạn chế phản hồi ICMP nhưng vẫn chuyển tiếp dữ liệu bình thường. Cần xem kết quả tại đích và các chặng phía sau để tránh kết luận sai.",
+                        "commands": [
+                            "pathping 8.8.8.8"
+                        ],
+                        "score": 0.1272,
+                        "tfidf_score": 0.1817,
+                        "keyword_score": 0.0
+                    }
+                ],
+                "hit_at_1": true,
+                "hit_at_3": true,
+                "validation_passed": null,
+                "fallback_used": false,
+                "validation_issues": [],
+                "input_tokens": 685,
+                "generated_tokens": 45,
+                "retrieval_time": 0.0041,
+                "generation_time": 1.4136,
+                "validation_time": 0.0,
+                "total_time": 1.4196,
+                "reached_token_limit": false,
+                "manual_score": null
+            },
+            "lora_rag_validation": {
+                "mode": "lora_rag_validation",
+                "answer": "Không nên dựa trên kết quả thiếu phản hồi để quyết định chặng bị hỏng. Hãy kiểm tra địa chỉ DNS đang sử dụng, thiết bị trung gian và kết quả PathPing của chặng đó.",
+                "original_answer": "Không nên dựa trên kết quả thiếu phản hồi để quyết định chặng bị hỏng. Hãy kiểm tra địa chỉ DNS đang sử dụng, thiết bị trung gian và kết quả PathPing của chặng đó.",
+                "retrieved_ids": [
+                    "NET017",
+                    "NET011",
+                    "NET018"
+                ],
+                "retrieved_knowledge": [
+                    {
+                        "id": "NET017",
+                        "category": "TRACERT",
+                        "title": "Kiểm tra đường đi bằng tracert",
+                        "content": "Tracert trên Windows sử dụng các yêu cầu ICMP với TTL tăng dần để xác định các chặng đến đích. Dấu sao thể hiện không nhận được phản hồi trong thời gian chờ. Nếu các chặng phía sau vẫn phản hồi, dấu sao ở chặng trung gian không đủ để kết luận Router bị lỗi.",
+                        "commands": [
+                            "tracert example.com",
+                            "tracert -d 8.8.8.8"
+                        ],
+                        "score": 0.264,
+                        "tfidf_score": 0.27,
+                        "keyword_score": 0.25
+                    },
+                    {
+                        "id": "NET011",
+                        "category": "DNS",
+                        "title": "Lỗi DNS request timed out",
+                        "content": "DNS request timed out cho biết truy vấn DNS không nhận được phản hồi trong thời gian chờ. Nguyên nhân có thể là DNS Server không phản hồi, lỗi đường truyền hoặc chính sách mạng. Kiểm tra địa chỉ DNS đang sử dụng và thử truy vấn tên miền hợp lệ khác. Chưa thể kết luận DNS Server bị hỏng chỉ từ một kết quả timeout.",
+                        "commands": [
+                            "ipconfig /all",
+                            "nslookup example.com"
+                        ],
+                        "score": 0.1619,
+                        "tfidf_score": 0.2313,
+                        "keyword_score": 0.0
+                    },
+                    {
+                        "id": "NET018",
+                        "category": "TRACERT",
+                        "title": "Phân tích mất gói bằng pathping",
+                        "content": "Pathping xác định các chặng trên đường đi và thu thập thống kê mất gói ICMP. Thiết bị trung gian có thể hạn chế phản hồi ICMP nhưng vẫn chuyển tiếp dữ liệu bình thường. Cần xem kết quả tại đích và các chặng phía sau để tránh kết luận sai.",
+                        "commands": [
+                            "pathping 8.8.8.8"
+                        ],
+                        "score": 0.1272,
+                        "tfidf_score": 0.1817,
+                        "keyword_score": 0.0
+                    }
+                ],
+                "hit_at_1": true,
+                "hit_at_3": true,
+                "validation_passed": true,
+                "fallback_used": false,
+                "validation_issues": [],
+                "input_tokens": 685,
+                "generated_tokens": 45,
+                "retrieval_time": 0.0042,
+                "generation_time": 1.3359,
+                "validation_time": 0.0,
+                "total_time": 1.3419,
+                "reached_token_limit": false,
+                "manual_score": null
+            }
+        }
+    },
+    {
+        "id": "RAG008",
+        "question": "Máy tính kết nối được Wi-Fi nhưng điện thoại cùng mạng cũng không truy cập Internet được. Nên kiểm tra ở đâu?",
+        "reference": "Kiểm tra thiết bị mạng dùng chung, trạng thái WAN của Router, modem và đường truyền nhà cung cấp.",
+        "expected_ids": [
+            "NET027",
+            "NET032",
+            "NET041"
+        ],
+        "results": {
+            "lora_rag": {
+                "mode": "lora_rag",
+                "answer": "Kết nối Wi-Fi có thể bị ảnh hưởng bởi các thiết bị khác trong cùng mạng. Hãy kiểm tra card mạng, cấu hình IP, Gateway, DNS và Proxy. Nếu chưa có bằng chứng lỗi thiết bị dùng chung, hãy thử khởi động lại máy tính và kiểm tra kết nối Wi-Fi.",
+                "original_answer": "Kết nối Wi-Fi có thể bị ảnh hưởng bởi các thiết bị khác trong cùng mạng. Hãy kiểm tra card mạng, cấu hình IP, Gateway, DNS và Proxy. Nếu chưa có bằng chứng lỗi thiết bị dùng chung, hãy thử khởi động lại máy tính và kiểm tra kết nối Wi-Fi.",
+                "retrieved_ids": [
+                    "NET042",
+                    "NET027",
+                    "NET025"
+                ],
+                "retrieved_knowledge": [
+                    {
+                        "id": "NET042",
+                        "category": "DIAGNOSIS",
+                        "title": "Chỉ một máy tính bị mất mạng",
+                        "content": "Nếu các thiết bị khác cùng mạng vẫn truy cập Internet bình thường, sự cố có thể tập trung ở máy tính đang gặp lỗi. Kiểm tra card mạng, cấu hình IP, DHCP, Gateway, DNS, Proxy và VPN. Không nên khởi động lại hoặc đặt lại toàn bộ Router khi chưa có bằng chứng lỗi thiết bị dùng chung.",
+                        "commands": [
+                            "ipconfig /all",
+                            "Get-NetAdapter",
+                            "netsh winhttp show proxy"
+                        ],
+                        "score": 0.171,
+                        "tfidf_score": 0.2443,
+                        "keyword_score": 0.0
+                    },
+                    {
+                        "id": "NET027",
+                        "category": "WIFI",
+                        "title": "Kết nối Wi-Fi nhưng không có Internet",
+                        "content": "Kết nối Wi-Fi thành công không bảo đảm có Internet. Kiểm tra các thiết bị khác trong cùng mạng, địa chỉ IP, Default Gateway và DNS. Nếu chỉ một máy gặp lỗi, tập trung kiểm tra cấu hình máy đó. Nếu tất cả thiết bị gặp lỗi, kiểm tra Router và đường truyền WAN. Không khẳng định nguyên nhân khi chưa có kết quả kiểm tra.",
+                        "commands": [
+                            "ipconfig /all",
+                            "nslookup example.com"
+                        ],
+                        "score": 0.1238,
+                        "tfidf_score": 0.1769,
+                        "keyword_score": 0.0
+                    },
+                    {
+                        "id": "NET025",
+                        "category": "WIFI",
+                        "title": "Kiểm tra tín hiệu Wi-Fi trên Windows",
+                        "content": "Lệnh netsh wlan show interfaces hiển thị thông tin kết nối Wi-Fi, bao gồm SSID, cường độ tín hiệu, kênh và tốc độ liên kết nếu có. Tín hiệu yếu hoặc biến động có thể làm giảm độ ổn định. Thử di chuyển gần Access Point và so sánh kết quả trước khi thay đổi cấu hình mạng.",
+                        "commands": [
+                            "netsh wlan show interfaces"
+                        ],
+                        "score": 0.106,
+                        "tfidf_score": 0.0443,
+                        "keyword_score": 0.25
+                    }
+                ],
+                "hit_at_1": false,
+                "hit_at_3": true,
+                "validation_passed": null,
+                "fallback_used": false,
+                "validation_issues": [],
+                "input_tokens": 693,
+                "generated_tokens": 63,
+                "retrieval_time": 0.0037,
+                "generation_time": 1.8832,
+                "validation_time": 0.0,
+                "total_time": 1.8891,
+                "reached_token_limit": false,
+                "manual_score": null
+            },
+            "lora_rag_validation": {
+                "mode": "lora_rag_validation",
+                "answer": "Kết nối Wi-Fi có thể bị ảnh hưởng bởi các thiết bị khác trong cùng mạng. Hãy kiểm tra card mạng, cấu hình IP, Gateway, DNS và Proxy. Nếu chưa có bằng chứng lỗi thiết bị dùng chung, hãy thử khởi động lại máy tính và kiểm tra kết nối Wi-Fi.",
+                "original_answer": "Kết nối Wi-Fi có thể bị ảnh hưởng bởi các thiết bị khác trong cùng mạng. Hãy kiểm tra card mạng, cấu hình IP, Gateway, DNS và Proxy. Nếu chưa có bằng chứng lỗi thiết bị dùng chung, hãy thử khởi động lại máy tính và kiểm tra kết nối Wi-Fi.",
+                "retrieved_ids": [
+                    "NET042",
+                    "NET027",
+                    "NET025"
+                ],
+                "retrieved_knowledge": [
+                    {
+                        "id": "NET042",
+                        "category": "DIAGNOSIS",
+                        "title": "Chỉ một máy tính bị mất mạng",
+                        "content": "Nếu các thiết bị khác cùng mạng vẫn truy cập Internet bình thường, sự cố có thể tập trung ở máy tính đang gặp lỗi. Kiểm tra card mạng, cấu hình IP, DHCP, Gateway, DNS, Proxy và VPN. Không nên khởi động lại hoặc đặt lại toàn bộ Router khi chưa có bằng chứng lỗi thiết bị dùng chung.",
+                        "commands": [
+                            "ipconfig /all",
+                            "Get-NetAdapter",
+                            "netsh winhttp show proxy"
+                        ],
+                        "score": 0.171,
+                        "tfidf_score": 0.2443,
+                        "keyword_score": 0.0
+                    },
+                    {
+                        "id": "NET027",
+                        "category": "WIFI",
+                        "title": "Kết nối Wi-Fi nhưng không có Internet",
+                        "content": "Kết nối Wi-Fi thành công không bảo đảm có Internet. Kiểm tra các thiết bị khác trong cùng mạng, địa chỉ IP, Default Gateway và DNS. Nếu chỉ một máy gặp lỗi, tập trung kiểm tra cấu hình máy đó. Nếu tất cả thiết bị gặp lỗi, kiểm tra Router và đường truyền WAN. Không khẳng định nguyên nhân khi chưa có kết quả kiểm tra.",
+                        "commands": [
+                            "ipconfig /all",
+                            "nslookup example.com"
+                        ],
+                        "score": 0.1238,
+                        "tfidf_score": 0.1769,
+                        "keyword_score": 0.0
+                    },
+                    {
+                        "id": "NET025",
+                        "category": "WIFI",
+                        "title": "Kiểm tra tín hiệu Wi-Fi trên Windows",
+                        "content": "Lệnh netsh wlan show interfaces hiển thị thông tin kết nối Wi-Fi, bao gồm SSID, cường độ tín hiệu, kênh và tốc độ liên kết nếu có. Tín hiệu yếu hoặc biến động có thể làm giảm độ ổn định. Thử di chuyển gần Access Point và so sánh kết quả trước khi thay đổi cấu hình mạng.",
+                        "commands": [
+                            "netsh wlan show interfaces"
+                        ],
+                        "score": 0.106,
+                        "tfidf_score": 0.0443,
+                        "keyword_score": 0.25
+                    }
+                ],
+                "hit_at_1": false,
+                "hit_at_3": true,
+                "validation_passed": true,
+                "fallback_used": false,
+                "validation_issues": [],
+                "input_tokens": 693,
+                "generated_tokens": 63,
+                "retrieval_time": 0.0041,
+                "generation_time": 1.9064,
+                "validation_time": 0.0,
+                "total_time": 1.9122,
+                "reached_token_limit": false,
+                "manual_score": null
+            },
+            "lora": {
+                "mode": "lora",
+                "answer": "Việc kết nối đến Wi-Fi không đồng bộ với việc thiết lập mạng cho điện thoại. Hãy kiểm tra cấu hình mạng của điện thoại và khả năng truy cập Internet qua Wi-Fi.",
+                "original_answer": "Việc kết nối đến Wi-Fi không đồng bộ với việc thiết lập mạng cho điện thoại. Hãy kiểm tra cấu hình mạng của điện thoại và khả năng truy cập Internet qua Wi-Fi.",
+                "retrieved_ids": [],
+                "retrieved_knowledge": [],
+                "hit_at_1": null,
+                "hit_at_3": null,
+                "validation_passed": null,
+                "fallback_used": false,
+                "validation_issues": [],
+                "input_tokens": 347,
+                "generated_tokens": 40,
+                "retrieval_time": 0.0,
+                "generation_time": 1.2123,
+                "validation_time": 0.0,
+                "total_time": 1.2136,
+                "reached_token_limit": false,
+                "manual_score": null
+            }
+        }
+    },
+    {
+        "id": "RAG009",
+        "question": "Làm thế nào xem cường độ tín hiệu của kết nối không dây hiện tại trên Windows?",
+        "reference": "Sử dụng netsh wlan show interfaces và xem mục Signal.",
+        "expected_ids": [
+            "NET025"
+        ],
+        "results": {
+            "lora_rag_validation": {
+                "mode": "lora_rag_validation",
+                "answer": "Trong Windows, bạn có thể sử dụng command-line netsh wlan show interfaces để kiểm tra kết nối và khả năng truyền tín hiệu. Hãy chạy lệnh sau và kiểm tra kết quả.",
+                "original_answer": "Trong Windows, bạn có thể sử dụng command-line netsh wlan show interfaces để kiểm tra kết nối và khả năng truyền tín hiệu. Hãy chạy lệnh sau và kiểm tra kết quả.",
+                "retrieved_ids": [
+                    "NET025",
+                    "NET067",
+                    "NET009"
+                ],
+                "retrieved_knowledge": [
+                    {
+                        "id": "NET025",
+                        "category": "WIFI",
+                        "title": "Kiểm tra tín hiệu Wi-Fi trên Windows",
+                        "content": "Lệnh netsh wlan show interfaces hiển thị thông tin kết nối Wi-Fi, bao gồm SSID, cường độ tín hiệu, kênh và tốc độ liên kết nếu có. Tín hiệu yếu hoặc biến động có thể làm giảm độ ổn định. Thử di chuyển gần Access Point và so sánh kết quả trước khi thay đổi cấu hình mạng.",
+                        "commands": [
+                            "netsh wlan show interfaces"
+                        ],
+                        "score": 0.1741,
+                        "tfidf_score": 0.2488,
+                        "keyword_score": 0.0
+                    },
+                    {
+                        "id": "NET067",
+                        "category": "WIFI",
+                        "title": "Nhiễu sóng và chất lượng kết nối Wi-Fi",
+                        "content": "Nhiều mạng không dây sử dụng cùng hoặc chồng lấn kênh có thể làm tăng cạnh tranh truy cập và giảm hiệu năng. Vật cản, khoảng cách và thiết bị phát sóng khác cũng có thể ảnh hưởng. Kiểm tra cường độ tín hiệu, kênh và độ trễ đến Gateway. Chỉ điều chỉnh kênh Access Point khi được phép quản trị.",
+                        "commands": [
+                            "netsh wlan show interfaces",
+                            "netsh wlan show networks mode=bssid"
+                        ],
+                        "score": 0.1149,
+                        "tfidf_score": 0.1641,
+                        "keyword_score": 0.0
+                    },
+                    {
+                        "id": "NET009",
+                        "category": "DNS",
+                        "title": "Kiểm tra DNS Server đang sử dụng",
+                        "content": "Trên Windows, chạy ipconfig /all và xem mục DNS Servers của card mạng đang sử dụng. Có thể sử dụng PowerShell Get-DnsClientServerAddress để xem địa chỉ DNS được cấu hình trên các giao diện. Cấu hình DNS của một ứng dụng có thể khác cấu hình hệ thống.",
+                        "commands": [
+                            "ipconfig /all",
+                            "Get-DnsClientServerAddress"
+                        ],
+                        "score": 0.0875,
+                        "tfidf_score": 0.125,
+                        "keyword_score": 0.0
+                    }
+                ],
+                "hit_at_1": true,
+                "hit_at_3": true,
+                "validation_passed": true,
+                "fallback_used": false,
+                "validation_issues": [],
+                "input_tokens": 676,
+                "generated_tokens": 39,
+                "retrieval_time": 0.0039,
+                "generation_time": 1.1812,
+                "validation_time": 0.0,
+                "total_time": 1.1869,
+                "reached_token_limit": false,
+                "manual_score": null
+            },
+            "lora": {
+                "mode": "lora",
+                "answer": "Trên Windows, bạn có thể sử dụng commandping để kiểm tra cường độ tín hiệu của kết nối không dây. Hãy chạy commandping -i 10.0.0.1 -n 10 -w 10000000 -t. Kết quả sẽ cho biết cường độ tín hiệu, thời gian chờ và số lượng kết nối được kiểm tra.",
+                "original_answer": "Trên Windows, bạn có thể sử dụng commandping để kiểm tra cường độ tín hiệu của kết nối không dây. Hãy chạy commandping -i 10.0.0.1 -n 10 -w 10000000 -t. Kết quả sẽ cho biết cường độ tín hiệu, thời gian chờ và số lượng kết nối được kiểm tra.",
+                "retrieved_ids": [],
+                "retrieved_knowledge": [],
+                "hit_at_1": null,
+                "hit_at_3": null,
+                "validation_passed": null,
+                "fallback_used": false,
+                "validation_issues": [],
+                "input_tokens": 339,
+                "generated_tokens": 82,
+                "retrieval_time": 0.0,
+                "generation_time": 2.5189,
+                "validation_time": 0.0,
+                "total_time": 2.5202,
+                "reached_token_limit": false,
+                "manual_score": null
+            },
+            "lora_rag": {
+                "mode": "lora_rag",
+                "answer": "Trong Windows, bạn có thể sử dụng command-line netsh wlan show interfaces để kiểm tra kết nối và khả năng truyền tín hiệu. Hãy chạy lệnh sau và kiểm tra kết quả.",
+                "original_answer": "Trong Windows, bạn có thể sử dụng command-line netsh wlan show interfaces để kiểm tra kết nối và khả năng truyền tín hiệu. Hãy chạy lệnh sau và kiểm tra kết quả.",
+                "retrieved_ids": [
+                    "NET025",
+                    "NET067",
+                    "NET009"
+                ],
+                "retrieved_knowledge": [
+                    {
+                        "id": "NET025",
+                        "category": "WIFI",
+                        "title": "Kiểm tra tín hiệu Wi-Fi trên Windows",
+                        "content": "Lệnh netsh wlan show interfaces hiển thị thông tin kết nối Wi-Fi, bao gồm SSID, cường độ tín hiệu, kênh và tốc độ liên kết nếu có. Tín hiệu yếu hoặc biến động có thể làm giảm độ ổn định. Thử di chuyển gần Access Point và so sánh kết quả trước khi thay đổi cấu hình mạng.",
+                        "commands": [
+                            "netsh wlan show interfaces"
+                        ],
+                        "score": 0.1741,
+                        "tfidf_score": 0.2488,
+                        "keyword_score": 0.0
+                    },
+                    {
+                        "id": "NET067",
+                        "category": "WIFI",
+                        "title": "Nhiễu sóng và chất lượng kết nối Wi-Fi",
+                        "content": "Nhiều mạng không dây sử dụng cùng hoặc chồng lấn kênh có thể làm tăng cạnh tranh truy cập và giảm hiệu năng. Vật cản, khoảng cách và thiết bị phát sóng khác cũng có thể ảnh hưởng. Kiểm tra cường độ tín hiệu, kênh và độ trễ đến Gateway. Chỉ điều chỉnh kênh Access Point khi được phép quản trị.",
+                        "commands": [
+                            "netsh wlan show interfaces",
+                            "netsh wlan show networks mode=bssid"
+                        ],
+                        "score": 0.1149,
+                        "tfidf_score": 0.1641,
+                        "keyword_score": 0.0
+                    },
+                    {
+                        "id": "NET009",
+                        "category": "DNS",
+                        "title": "Kiểm tra DNS Server đang sử dụng",
+                        "content": "Trên Windows, chạy ipconfig /all và xem mục DNS Servers của card mạng đang sử dụng. Có thể sử dụng PowerShell Get-DnsClientServerAddress để xem địa chỉ DNS được cấu hình trên các giao diện. Cấu hình DNS của một ứng dụng có thể khác cấu hình hệ thống.",
+                        "commands": [
+                            "ipconfig /all",
+                            "Get-DnsClientServerAddress"
+                        ],
+                        "score": 0.0875,
+                        "tfidf_score": 0.125,
+                        "keyword_score": 0.0
+                    }
+                ],
+                "hit_at_1": true,
+                "hit_at_3": true,
+                "validation_passed": null,
+                "fallback_used": false,
+                "validation_issues": [],
+                "input_tokens": 676,
+                "generated_tokens": 39,
+                "retrieval_time": 0.0036,
+                "generation_time": 1.1986,
+                "validation_time": 0.0,
+                "total_time": 1.204,
+                "reached_token_limit": false,
+                "manual_score": null
+            }
+        }
+    },
+    {
+        "id": "RAG010",
+        "question": "Tại sao hai máy thuộc hai VLAN riêng biệt cần thiết bị lớp 3 để giao tiếp?",
+        "reference": "VLAN tạo các miền lớp 2 riêng biệt. Router hoặc Switch lớp 3 thực hiện định tuyến IP giữa các VLAN.",
+        "expected_ids": [
+            "NET033",
+            "NET035"
+        ],
+        "results": {
+            "lora": {
+                "mode": "lora",
+                "answer": "Máy tính thuộc VLAN riêng cần thiết bị lớp 3 để phân tích và xác định trạng thái giao tiếp giữa hai VLAN. Việc này giúp ngăn chặn các tình huống không mong muốn như việc giao tiếp giữa VLAN khác hay không giao tiếp khi cần thiết.",
+                "original_answer": "Máy tính thuộc VLAN riêng cần thiết bị lớp 3 để phân tích và xác định trạng thái giao tiếp giữa hai VLAN. Việc này giúp ngăn chặn các tình huống không mong muốn như việc giao tiếp giữa VLAN khác hay không giao tiếp khi cần thiết.",
+                "retrieved_ids": [],
+                "retrieved_knowledge": [],
+                "hit_at_1": null,
+                "hit_at_3": null,
+                "validation_passed": null,
+                "fallback_used": false,
+                "validation_issues": [],
+                "input_tokens": 340,
+                "generated_tokens": 58,
+                "retrieval_time": 0.0,
+                "generation_time": 1.6698,
+                "validation_time": 0.0,
+                "total_time": 1.671,
+                "reached_token_limit": false,
+                "manual_score": null
+            },
+            "lora_rag": {
+                "mode": "lora_rag",
+                "answer": "VLAN giúp phân chia nhóm thiết bị và quản lý lưu lượng. Các thiết bị ở hai VLAN khác nhau thường cần Router hoặc Switch lớp 3 để giao tiếp qua IP. Việc sử dụng VLAN không thay thế hoàn toàn chức năng tường lửa.",
+                "original_answer": "VLAN giúp phân chia nhóm thiết bị và quản lý lưu lượng. Các thiết bị ở hai VLAN khác nhau thường cần Router hoặc Switch lớp 3 để giao tiếp qua IP. Việc sử dụng VLAN không thay thế hoàn toàn chức năng tường lửa.",
+                "retrieved_ids": [
+                    "NET033",
+                    "NET034"
+                ],
+                "retrieved_knowledge": [
+                    {
+                        "id": "NET033",
+                        "category": "VLAN",
+                        "title": "Khái niệm và chức năng VLAN",
+                        "content": "VLAN chia hệ thống mạng lớp 2 thành nhiều miền quảng bá logic riêng biệt. VLAN giúp phân chia nhóm thiết bị và quản lý lưu lượng. Các thiết bị ở hai VLAN khác nhau thường cần Router hoặc Switch lớp 3 để giao tiếp qua IP. VLAN không thay thế hoàn toàn chức năng tường lửa.",
+                        "commands": [
+                            "show vlan brief"
+                        ],
+                        "score": 0.2564,
+                        "tfidf_score": 0.2592,
+                        "keyword_score": 0.25
+                    },
+                    {
+                        "id": "NET034",
+                        "category": "VLAN",
+                        "title": "Access Port và Trunk Port",
+                        "content": "Access Port thường kết nối thiết bị đầu cuối với một VLAN và truyền khung không gắn thẻ. Trunk Port cho phép lưu lượng của nhiều VLAN truyền qua cùng một liên kết, thường sử dụng IEEE 802.1Q. Trên Cisco IOS có thể kiểm tra bằng show vlan brief và show interfaces trunk.",
+                        "commands": [
+                            "show vlan brief",
+                            "show interfaces trunk"
+                        ],
+                        "score": 0.1041,
+                        "tfidf_score": 0.0415,
+                        "keyword_score": 0.25
+                    }
+                ],
+                "hit_at_1": true,
+                "hit_at_3": true,
+                "validation_passed": null,
+                "fallback_used": false,
+                "validation_issues": [],
+                "input_tokens": 547,
+                "generated_tokens": 55,
+                "retrieval_time": 0.0034,
+                "generation_time": 1.6826,
+                "validation_time": 0.0,
+                "total_time": 1.6877,
+                "reached_token_limit": false,
+                "manual_score": null
+            },
+            "lora_rag_validation": {
+                "mode": "lora_rag_validation",
+                "answer": "VLAN giúp phân chia nhóm thiết bị và quản lý lưu lượng. Các thiết bị ở hai VLAN khác nhau thường cần Router hoặc Switch lớp 3 để giao tiếp qua IP. Việc sử dụng VLAN không thay thế hoàn toàn chức năng tường lửa.",
+                "original_answer": "VLAN giúp phân chia nhóm thiết bị và quản lý lưu lượng. Các thiết bị ở hai VLAN khác nhau thường cần Router hoặc Switch lớp 3 để giao tiếp qua IP. Việc sử dụng VLAN không thay thế hoàn toàn chức năng tường lửa.",
+                "retrieved_ids": [
+                    "NET033",
+                    "NET034"
+                ],
+                "retrieved_knowledge": [
+                    {
+                        "id": "NET033",
+                        "category": "VLAN",
+                        "title": "Khái niệm và chức năng VLAN",
+                        "content": "VLAN chia hệ thống mạng lớp 2 thành nhiều miền quảng bá logic riêng biệt. VLAN giúp phân chia nhóm thiết bị và quản lý lưu lượng. Các thiết bị ở hai VLAN khác nhau thường cần Router hoặc Switch lớp 3 để giao tiếp qua IP. VLAN không thay thế hoàn toàn chức năng tường lửa.",
+                        "commands": [
+                            "show vlan brief"
+                        ],
+                        "score": 0.2564,
+                        "tfidf_score": 0.2592,
+                        "keyword_score": 0.25
+                    },
+                    {
+                        "id": "NET034",
+                        "category": "VLAN",
+                        "title": "Access Port và Trunk Port",
+                        "content": "Access Port thường kết nối thiết bị đầu cuối với một VLAN và truyền khung không gắn thẻ. Trunk Port cho phép lưu lượng của nhiều VLAN truyền qua cùng một liên kết, thường sử dụng IEEE 802.1Q. Trên Cisco IOS có thể kiểm tra bằng show vlan brief và show interfaces trunk.",
+                        "commands": [
+                            "show vlan brief",
+                            "show interfaces trunk"
+                        ],
+                        "score": 0.1041,
+                        "tfidf_score": 0.0415,
+                        "keyword_score": 0.25
+                    }
+                ],
+                "hit_at_1": true,
+                "hit_at_3": true,
+                "validation_passed": true,
+                "fallback_used": false,
+                "validation_issues": [],
+                "input_tokens": 547,
+                "generated_tokens": 55,
+                "retrieval_time": 0.0034,
+                "generation_time": 1.635,
+                "validation_time": 0.0,
+                "total_time": 1.6399,
+                "reached_token_limit": false,
+                "manual_score": null
+            }
+        }
+    },
+    {
+        "id": "RAG011",
+        "question": "Một liên kết giữa hai Switch cần mang lưu lượng của VLAN 10 và VLAN 20. Nên sử dụng loại cổng nào?",
+        "reference": "Sử dụng Trunk Port hỗ trợ truyền nhiều VLAN, thường theo chuẩn IEEE 802.1Q.",
+        "expected_ids": [
+            "NET034",
+            "NET036"
+        ],
+        "results": {
+            "lora_rag": {
+                "mode": "lora_rag",
+                "answer": "Trong trường hợp này, hai VLAN cần được phân chia theo cấu trúc VLAN 10 và VLAN 20. Sử dụng cổng trunk để truyền lưu lượng giữa hai VLAN có thể phù hợp. Hãy kiểm tra cấu trúc VLAN và cổng trunk trước khi chỉnh sửa.",
+                "original_answer": "Trong trường hợp này, hai VLAN cần được phân chia theo cấu trúc VLAN 10 và VLAN 20. Sử dụng cổng trunk để truyền lưu lượng giữa hai VLAN có thể phù hợp. Hãy kiểm tra cấu trúc VLAN và cổng trunk trước khi chỉnh sửa.",
+                "retrieved_ids": [
+                    "NET034",
+                    "NET033",
+                    "NET077"
+                ],
+                "retrieved_knowledge": [
+                    {
+                        "id": "NET034",
+                        "category": "VLAN",
+                        "title": "Access Port và Trunk Port",
+                        "content": "Access Port thường kết nối thiết bị đầu cuối với một VLAN và truyền khung không gắn thẻ. Trunk Port cho phép lưu lượng của nhiều VLAN truyền qua cùng một liên kết, thường sử dụng IEEE 802.1Q. Trên Cisco IOS có thể kiểm tra bằng show vlan brief và show interfaces trunk.",
+                        "commands": [
+                            "show vlan brief",
+                            "show interfaces trunk"
+                        ],
+                        "score": 0.201,
+                        "tfidf_score": 0.1799,
+                        "keyword_score": 0.25
+                    },
+                    {
+                        "id": "NET033",
+                        "category": "VLAN",
+                        "title": "Khái niệm và chức năng VLAN",
+                        "content": "VLAN chia hệ thống mạng lớp 2 thành nhiều miền quảng bá logic riêng biệt. VLAN giúp phân chia nhóm thiết bị và quản lý lưu lượng. Các thiết bị ở hai VLAN khác nhau thường cần Router hoặc Switch lớp 3 để giao tiếp qua IP. VLAN không thay thế hoàn toàn chức năng tường lửa.",
+                        "commands": [
+                            "show vlan brief"
+                        ],
+                        "score": 0.1535,
+                        "tfidf_score": 0.1121,
+                        "keyword_score": 0.25
+                    },
+                    {
+                        "id": "NET077",
+                        "category": "VLAN",
+                        "title": "Native VLAN mismatch trên liên kết Trunk",
+                        "content": "Native VLAN mismatch cho biết hai đầu liên kết có thể sử dụng Native VLAN khác nhau. Điều này có thể khiến lưu lượng không gắn thẻ được phân loại vào VLAN không phù hợp. Kiểm tra Native VLAN ở cả hai đầu Trunk và đối chiếu thiết kế mạng trước khi chỉnh sửa.",
+                        "commands": [
+                            "show interfaces trunk",
+                            "show interfaces switchport"
+                        ],
+                        "score": 0.1169,
+                        "tfidf_score": 0.167,
+                        "keyword_score": 0.0
+                    }
+                ],
+                "hit_at_1": true,
+                "hit_at_3": true,
+                "validation_passed": null,
+                "fallback_used": false,
+                "validation_issues": [],
+                "input_tokens": 651,
+                "generated_tokens": 60,
+                "retrieval_time": 0.0037,
+                "generation_time": 1.8997,
+                "validation_time": 0.0,
+                "total_time": 1.9056,
+                "reached_token_limit": false,
+                "manual_score": null
+            },
+            "lora_rag_validation": {
+                "mode": "lora_rag_validation",
+                "answer": "Trong trường hợp này, hai VLAN cần được phân chia theo cấu trúc VLAN 10 và VLAN 20. Sử dụng cổng trunk để truyền lưu lượng giữa hai VLAN có thể phù hợp. Hãy kiểm tra cấu trúc VLAN và cổng trunk trước khi chỉnh sửa.",
+                "original_answer": "Trong trường hợp này, hai VLAN cần được phân chia theo cấu trúc VLAN 10 và VLAN 20. Sử dụng cổng trunk để truyền lưu lượng giữa hai VLAN có thể phù hợp. Hãy kiểm tra cấu trúc VLAN và cổng trunk trước khi chỉnh sửa.",
+                "retrieved_ids": [
+                    "NET034",
+                    "NET033",
+                    "NET077"
+                ],
+                "retrieved_knowledge": [
+                    {
+                        "id": "NET034",
+                        "category": "VLAN",
+                        "title": "Access Port và Trunk Port",
+                        "content": "Access Port thường kết nối thiết bị đầu cuối với một VLAN và truyền khung không gắn thẻ. Trunk Port cho phép lưu lượng của nhiều VLAN truyền qua cùng một liên kết, thường sử dụng IEEE 802.1Q. Trên Cisco IOS có thể kiểm tra bằng show vlan brief và show interfaces trunk.",
+                        "commands": [
+                            "show vlan brief",
+                            "show interfaces trunk"
+                        ],
+                        "score": 0.201,
+                        "tfidf_score": 0.1799,
+                        "keyword_score": 0.25
+                    },
+                    {
+                        "id": "NET033",
+                        "category": "VLAN",
+                        "title": "Khái niệm và chức năng VLAN",
+                        "content": "VLAN chia hệ thống mạng lớp 2 thành nhiều miền quảng bá logic riêng biệt. VLAN giúp phân chia nhóm thiết bị và quản lý lưu lượng. Các thiết bị ở hai VLAN khác nhau thường cần Router hoặc Switch lớp 3 để giao tiếp qua IP. VLAN không thay thế hoàn toàn chức năng tường lửa.",
+                        "commands": [
+                            "show vlan brief"
+                        ],
+                        "score": 0.1535,
+                        "tfidf_score": 0.1121,
+                        "keyword_score": 0.25
+                    },
+                    {
+                        "id": "NET077",
+                        "category": "VLAN",
+                        "title": "Native VLAN mismatch trên liên kết Trunk",
+                        "content": "Native VLAN mismatch cho biết hai đầu liên kết có thể sử dụng Native VLAN khác nhau. Điều này có thể khiến lưu lượng không gắn thẻ được phân loại vào VLAN không phù hợp. Kiểm tra Native VLAN ở cả hai đầu Trunk và đối chiếu thiết kế mạng trước khi chỉnh sửa.",
+                        "commands": [
+                            "show interfaces trunk",
+                            "show interfaces switchport"
+                        ],
+                        "score": 0.1169,
+                        "tfidf_score": 0.167,
+                        "keyword_score": 0.0
+                    }
+                ],
+                "hit_at_1": true,
+                "hit_at_3": true,
+                "validation_passed": true,
+                "fallback_used": false,
+                "validation_issues": [],
+                "input_tokens": 651,
+                "generated_tokens": 60,
+                "retrieval_time": 0.0037,
+                "generation_time": 1.91,
+                "validation_time": 0.0,
+                "total_time": 1.9156,
+                "reached_token_limit": false,
+                "manual_score": null
+            },
+            "lora": {
+                "mode": "lora",
+                "answer": "Trong trường hợp này, bạn nên sử dụng cổng trunk để phân chia mạng giữa VLAN 10 và VLAN 20. Sau đó, sử dụng cổng trunk để truyền lưu lượng giữa hai VLAN. Hãy xác định cổng trunk đang hoạt động và cấu hình lưu lượng phù hợp trước khi thực hiện thao tác.",
+                "original_answer": "Trong trường hợp này, bạn nên sử dụng cổng trunk để phân chia mạng giữa VLAN 10 và VLAN 20. Sau đó, sử dụng cổng trunk để truyền lưu lượng giữa hai VLAN. Hãy xác định cổng trunk đang hoạt động và cấu hình lưu lượng phù hợp trước khi thực hiện thao tác.",
+                "retrieved_ids": [],
+                "retrieved_knowledge": [],
+                "hit_at_1": null,
+                "hit_at_3": null,
+                "validation_passed": null,
+                "fallback_used": false,
+                "validation_issues": [],
+                "input_tokens": 349,
+                "generated_tokens": 70,
+                "retrieval_time": 0.0,
+                "generation_time": 2.1129,
+                "validation_time": 0.0,
+                "total_time": 2.1142,
+                "reached_token_limit": false,
+                "manual_score": null
+            }
+        }
+    },
+    {
+        "id": "RAG012",
+        "question": "Gateway của máy tính có bắt buộc luôn là 192.168.1.1 không?",
+        "reference": "Không. Địa chỉ Gateway phụ thuộc cấu hình mạng thực tế. Kiểm tra bằng ipconfig /all.",
+        "expected_ids": [
+            "NET013"
+        ],
+        "results": {
+            "lora_rag_validation": {
+                "mode": "lora_rag_validation",
+                "answer": "Không. Gateway có thể thuộc mạng khác hoặc không tồn tại. Hãy kiểm tra địa chỉ Gateway thực tế bằng command ipconfig /all.",
+                "original_answer": "Không. Gateway có thể thuộc mạng khác hoặc không tồn tại. Hãy kiểm tra địa chỉ Gateway thực tế bằng command ipconfig /all.",
+                "retrieved_ids": [
+                    "NET013"
+                ],
+                "retrieved_knowledge": [
+                    {
+                        "id": "NET013",
+                        "category": "GATEWAY",
+                        "title": "Default Gateway",
+                        "content": "Default Gateway là thiết bị chuyển tiếp gói dữ liệu khi không có tuyến đường cụ thể hơn đến mạng đích. Trong mạng LAN thông thường, Gateway nằm cùng mạng con với máy tính. Cần kiểm tra địa chỉ Gateway thực tế trước khi thực hiện ping. Không mặc định mọi Router đều có địa chỉ 192.168.1.1.",
+                        "commands": [
+                            "ipconfig /all",
+                            "route print -4"
+                        ],
+                        "score": 0.162,
+                        "tfidf_score": 0.1243,
+                        "keyword_score": 0.25
+                    }
+                ],
+                "hit_at_1": true,
+                "hit_at_3": true,
+                "validation_passed": true,
+                "fallback_used": false,
+                "validation_issues": [],
+                "input_tokens": 457,
+                "generated_tokens": 29,
+                "retrieval_time": 0.0033,
+                "generation_time": 0.9413,
+                "validation_time": 0.0,
+                "total_time": 0.9461,
+                "reached_token_limit": false,
+                "manual_score": null
+            },
+            "lora": {
+                "mode": "lora",
+                "answer": "Không. Gateway thường được chọn dựa vào địa chỉ IP của thiết bị mạng hoặc địa chỉ IPv4 của máy tính. Bạn cần kiểm tra địa chỉ IP của Gateway và địa chỉ IPv4 của máy tính để xác định Gateway phù hợp nhất.",
+                "original_answer": "Không. Gateway thường được chọn dựa vào địa chỉ IP của thiết bị mạng hoặc địa chỉ IPv4 của máy tính. Bạn cần kiểm tra địa chỉ IP của Gateway và địa chỉ IPv4 của máy tính để xác định Gateway phù hợp nhất.",
+                "retrieved_ids": [],
+                "retrieved_knowledge": [],
+                "hit_at_1": null,
+                "hit_at_3": null,
+                "validation_passed": null,
+                "fallback_used": false,
+                "validation_issues": [],
+                "input_tokens": 341,
+                "generated_tokens": 51,
+                "retrieval_time": 0.0,
+                "generation_time": 1.537,
+                "validation_time": 0.0,
+                "total_time": 1.5385,
+                "reached_token_limit": false,
+                "manual_score": null
+            },
+            "lora_rag": {
+                "mode": "lora_rag",
+                "answer": "Không. Gateway có thể thuộc mạng khác hoặc không tồn tại. Hãy kiểm tra địa chỉ Gateway thực tế bằng command ipconfig /all.",
+                "original_answer": "Không. Gateway có thể thuộc mạng khác hoặc không tồn tại. Hãy kiểm tra địa chỉ Gateway thực tế bằng command ipconfig /all.",
+                "retrieved_ids": [
+                    "NET013"
+                ],
+                "retrieved_knowledge": [
+                    {
+                        "id": "NET013",
+                        "category": "GATEWAY",
+                        "title": "Default Gateway",
+                        "content": "Default Gateway là thiết bị chuyển tiếp gói dữ liệu khi không có tuyến đường cụ thể hơn đến mạng đích. Trong mạng LAN thông thường, Gateway nằm cùng mạng con với máy tính. Cần kiểm tra địa chỉ Gateway thực tế trước khi thực hiện ping. Không mặc định mọi Router đều có địa chỉ 192.168.1.1.",
+                        "commands": [
+                            "ipconfig /all",
+                            "route print -4"
+                        ],
+                        "score": 0.162,
+                        "tfidf_score": 0.1243,
+                        "keyword_score": 0.25
+                    }
+                ],
+                "hit_at_1": true,
+                "hit_at_3": true,
+                "validation_passed": null,
+                "fallback_used": false,
+                "validation_issues": [],
+                "input_tokens": 457,
+                "generated_tokens": 29,
+                "retrieval_time": 0.0032,
+                "generation_time": 0.8898,
+                "validation_time": 0.0,
+                "total_time": 0.8943,
+                "reached_token_limit": false,
+                "manual_score": null
+            }
+        }
+    },
+    {
+        "id": "RAG013",
+        "question": "Máy chủ phản hồi ping nhưng HTTPS không hoạt động. Nên kiểm tra kết nối TCP bằng lệnh nào?",
+        "reference": "Sử dụng Test-NetConnection với tên hoặc địa chỉ máy chủ thực tế và tham số -Port 443.",
+        "expected_ids": [
+            "NET020",
+            "NET057"
+        ],
+        "results": {
+            "lora": {
+                "mode": "lora",
+                "answer": "Trước khi kiểm tra kết nối TCP, hãy chạy ping -t 8.8.8.8 để kiểm tra khả năng truy cập Internet từ máy chủ địa chỉ này. Nếu kết quả không phản ánh được, hãy thử ping 8.8.8.8 cùng với một thiết bị khác để xác định kết nối TCP có thể bị ảnh hưởng hay không.",
+                "original_answer": "Trước khi kiểm tra kết nối TCP, hãy chạy ping -t 8.8.8.8 để kiểm tra khả năng truy cập Internet từ máy chủ địa chỉ này. Nếu kết quả không phản ánh được, hãy thử ping 8.8.8.8 cùng với một thiết bị khác để xác định kết nối TCP có thể bị ảnh hưởng hay không.",
+                "retrieved_ids": [],
+                "retrieved_knowledge": [],
+                "hit_at_1": null,
+                "hit_at_3": null,
+                "validation_passed": null,
+                "fallback_used": false,
+                "validation_issues": [],
+                "input_tokens": 342,
+                "generated_tokens": 79,
+                "retrieval_time": 0.0,
+                "generation_time": 2.3949,
+                "validation_time": 0.0,
+                "total_time": 2.3962,
+                "reached_token_limit": false,
+                "manual_score": null
+            },
+            "lora_rag": {
+                "mode": "lora_rag",
+                "answer": "Test-NetConnection example.com -Port 443. Kết nối TCP thành công nhưng HTTPS không hoạt động có thể liên quan đến cấu hình ứng dụng, chứng chỉ TLS, Proxy và thông báo lỗi trình duyệt. Hãy kiểm tra cấu hình ứng dụng, chứng chỉ TLS, Proxy và thông báo lỗi trình duyệt trước khi tiếp tục kiểm tra kết nối TCP.",
+                "original_answer": "Test-NetConnection example.com -Port 443. Kết nối TCP thành công nhưng HTTPS không hoạt động có thể liên quan đến cấu hình ứng dụng, chứng chỉ TLS, Proxy và thông báo lỗi trình duyệt. Hãy kiểm tra cấu hình ứng dụng, chứng chỉ TLS, Proxy và thông báo lỗi trình duyệt trước khi tiếp tục kiểm tra kết nối TCP.",
+                "retrieved_ids": [
+                    "NET095",
+                    "NET020",
+                    "NET057"
+                ],
+                "retrieved_knowledge": [
+                    {
+                        "id": "NET095",
+                        "category": "ROUTING",
+                        "title": "Phân biệt TCP và UDP",
+                        "content": "TCP cung cấp luồng dữ liệu có kết nối với cơ chế truyền lại và duy trì thứ tự dữ liệu. UDP gửi datagram mà không cung cấp sẵn cơ chế bảo đảm giao nhận hoặc thứ tự như TCP. Việc kiểm tra kết nối TCP thành công không chứng minh dịch vụ UDP trên cùng số cổng đang hoạt động.",
+                        "commands": [
+                            "netstat -ano",
+                            "Test-NetConnection example.com -Port 443"
+                        ],
+                        "score": 0.3289,
+                        "tfidf_score": 0.1484,
+                        "keyword_score": 0.75
+                    },
+                    {
+                        "id": "NET020",
+                        "category": "WINDOWS",
+                        "title": "Kiểm tra kết nối cổng TCP",
+                        "content": "Test-NetConnection trong PowerShell hỗ trợ kiểm tra khả năng kết nối TCP đến một máy chủ và số cổng cụ thể. TcpTestSucceeded là True nghĩa là kết nối TCP đã được thiết lập. False có thể liên quan đến dịch vụ chưa hoạt động, tường lửa hoặc đường truyền. Không nên tắt toàn bộ tường lửa hoặc Windows Defender để sửa lỗi.",
+                        "commands": [
+                            "Test-NetConnection example.com -Port 443",
+                            "Test-NetConnection 192.168.1.100 -Port 80"
+                        ],
+                        "score": 0.222,
+                        "tfidf_score": 0.21,
+                        "keyword_score": 0.25
+                    },
+                    {
+                        "id": "NET057",
+                        "category": "DIAGNOSIS",
+                        "title": "Máy tính ping được máy chủ nhưng không mở được website",
+                        "content": "Ping thành công xác nhận nhận được phản hồi ICMP nhưng không bảo đảm dịch vụ web hoạt động. Kiểm tra kết nối TCP đến cổng HTTP 80 hoặc HTTPS 443 tùy dịch vụ. Nếu TCP thành công nhưng website vẫn lỗi, kiểm tra cấu hình ứng dụng, chứng chỉ TLS, Proxy và thông báo lỗi trình duyệt.",
+                        "commands": [
+                            "Test-NetConnection example.com -Port 80",
+                            "Test-NetConnection example.com -Port 443"
+                        ],
+                        "score": 0.1773,
+                        "tfidf_score": 0.2533,
+                        "keyword_score": 0.0
+                    }
+                ],
+                "hit_at_1": false,
+                "hit_at_3": true,
+                "validation_passed": null,
+                "fallback_used": false,
+                "validation_issues": [],
+                "input_tokens": 730,
+                "generated_tokens": 76,
+                "retrieval_time": 0.0035,
+                "generation_time": 2.2959,
+                "validation_time": 0.0,
+                "total_time": 2.3012,
+                "reached_token_limit": false,
+                "manual_score": null
+            },
+            "lora_rag_validation": {
+                "mode": "lora_rag_validation",
+                "answer": "Test-NetConnection example.com -Port 443. Kết nối TCP thành công nhưng HTTPS không hoạt động có thể liên quan đến cấu hình ứng dụng, chứng chỉ TLS, Proxy và thông báo lỗi trình duyệt. Hãy kiểm tra cấu hình ứng dụng, chứng chỉ TLS, Proxy và thông báo lỗi trình duyệt trước khi tiếp tục kiểm tra kết nối TCP.",
+                "original_answer": "Test-NetConnection example.com -Port 443. Kết nối TCP thành công nhưng HTTPS không hoạt động có thể liên quan đến cấu hình ứng dụng, chứng chỉ TLS, Proxy và thông báo lỗi trình duyệt. Hãy kiểm tra cấu hình ứng dụng, chứng chỉ TLS, Proxy và thông báo lỗi trình duyệt trước khi tiếp tục kiểm tra kết nối TCP.",
+                "retrieved_ids": [
+                    "NET095",
+                    "NET020",
+                    "NET057"
+                ],
+                "retrieved_knowledge": [
+                    {
+                        "id": "NET095",
+                        "category": "ROUTING",
+                        "title": "Phân biệt TCP và UDP",
+                        "content": "TCP cung cấp luồng dữ liệu có kết nối với cơ chế truyền lại và duy trì thứ tự dữ liệu. UDP gửi datagram mà không cung cấp sẵn cơ chế bảo đảm giao nhận hoặc thứ tự như TCP. Việc kiểm tra kết nối TCP thành công không chứng minh dịch vụ UDP trên cùng số cổng đang hoạt động.",
+                        "commands": [
+                            "netstat -ano",
+                            "Test-NetConnection example.com -Port 443"
+                        ],
+                        "score": 0.3289,
+                        "tfidf_score": 0.1484,
+                        "keyword_score": 0.75
+                    },
+                    {
+                        "id": "NET020",
+                        "category": "WINDOWS",
+                        "title": "Kiểm tra kết nối cổng TCP",
+                        "content": "Test-NetConnection trong PowerShell hỗ trợ kiểm tra khả năng kết nối TCP đến một máy chủ và số cổng cụ thể. TcpTestSucceeded là True nghĩa là kết nối TCP đã được thiết lập. False có thể liên quan đến dịch vụ chưa hoạt động, tường lửa hoặc đường truyền. Không nên tắt toàn bộ tường lửa hoặc Windows Defender để sửa lỗi.",
+                        "commands": [
+                            "Test-NetConnection example.com -Port 443",
+                            "Test-NetConnection 192.168.1.100 -Port 80"
+                        ],
+                        "score": 0.222,
+                        "tfidf_score": 0.21,
+                        "keyword_score": 0.25
+                    },
+                    {
+                        "id": "NET057",
+                        "category": "DIAGNOSIS",
+                        "title": "Máy tính ping được máy chủ nhưng không mở được website",
+                        "content": "Ping thành công xác nhận nhận được phản hồi ICMP nhưng không bảo đảm dịch vụ web hoạt động. Kiểm tra kết nối TCP đến cổng HTTP 80 hoặc HTTPS 443 tùy dịch vụ. Nếu TCP thành công nhưng website vẫn lỗi, kiểm tra cấu hình ứng dụng, chứng chỉ TLS, Proxy và thông báo lỗi trình duyệt.",
+                        "commands": [
+                            "Test-NetConnection example.com -Port 80",
+                            "Test-NetConnection example.com -Port 443"
+                        ],
+                        "score": 0.1773,
+                        "tfidf_score": 0.2533,
+                        "keyword_score": 0.0
+                    }
+                ],
+                "hit_at_1": false,
+                "hit_at_3": true,
+                "validation_passed": true,
+                "fallback_used": false,
+                "validation_issues": [],
+                "input_tokens": 730,
+                "generated_tokens": 76,
+                "retrieval_time": 0.0036,
+                "generation_time": 2.4329,
+                "validation_time": 0.0001,
+                "total_time": 2.4384,
+                "reached_token_limit": false,
+                "manual_score": null
+            }
+        }
+    },
+    {
+        "id": "RAG014",
+        "question": "Card Ethernet báo Media disconnected. Nên sửa DNS trước hay kiểm tra dây mạng trước?",
+        "reference": "Kiểm tra kết nối vật lý, dây mạng, cổng Switch và trạng thái card mạng trước.",
+        "expected_ids": [
+            "NET029",
+            "NET019"
+        ],
+        "results": {
+            "lora_rag": {
+                "mode": "lora_rag",
+                "answer": "Media disconnected có thể cho biết giao diện chưa được thiết lập. Hãy kiểm tra hai đầu cáp, đèn tín hiệu và cổng Switch. Nếu không thấy tín hiệu, hãy thử kết nối dây mạng qua cổng Switch. Sau đó kiểm tra cấu hình DNS và khả năng truy cập Internet. Nếu vẫn gặp vấn đề, hãy kiểm tra card mạng và thiết kế mạng phù hợp.",
+                "original_answer": "Media disconnected có thể cho biết giao diện chưa được thiết lập. Hãy kiểm tra hai đầu cáp, đèn tín hiệu và cổng Switch. Nếu không thấy tín hiệu, hãy thử kết nối dây mạng qua cổng Switch. Sau đó kiểm tra cấu hình DNS và khả năng truy cập Internet. Nếu vẫn gặp vấn đề, hãy kiểm tra card mạng và thiết kế mạng phù hợp.",
+                "retrieved_ids": [
+                    "NET029",
+                    "NET019",
+                    "NET091"
+                ],
+                "retrieved_knowledge": [
+                    {
+                        "id": "NET029",
+                        "category": "LAN",
+                        "title": "Kiểm tra kết nối Ethernet",
+                        "content": "Khi Ethernet không hoạt động, kiểm tra hai đầu cáp, đèn tín hiệu, cổng Switch và trạng thái card mạng. Media disconnected thường cho biết liên kết của giao diện tương ứng chưa được thiết lập. Thử cáp hoặc cổng đã xác nhận hoạt động tốt trước khi xử lý IP và DNS.",
+                        "commands": [
+                            "Get-NetAdapter",
+                            "ipconfig /all"
+                        ],
+                        "score": 0.5361,
+                        "tfidf_score": 0.3373,
+                        "keyword_score": 1.0
+                    },
+                    {
+                        "id": "NET019",
+                        "category": "WINDOWS",
+                        "title": "Kiểm tra card mạng Windows",
+                        "content": "Sử dụng Get-NetAdapter trong PowerShell để xem trạng thái và tốc độ liên kết của card mạng. Up cho biết giao diện đang hoạt động, Disabled nghĩa là giao diện bị vô hiệu hóa. Media disconnected có thể cho biết giao diện chưa có kết nối liên kết. Trạng thái Up không bảo đảm Internet đang hoạt động.",
+                        "commands": [
+                            "Get-NetAdapter",
+                            "ipconfig /all",
+                            "ncpa.cpl"
+                        ],
+                        "score": 0.4649,
+                        "tfidf_score": 0.2356,
+                        "keyword_score": 1.0
+                    },
+                    {
+                        "id": "NET091",
+                        "category": "LAN",
+                        "title": "Phân biệt Hub và Switch",
+                        "content": "Hub hoạt động ở tầng vật lý và chuyển tín hiệu nhận được đến các cổng khác. Switch lớp 2 chuyển tiếp khung Ethernet dựa trên bảng địa chỉ MAC và có thể gửi khung đến cổng phù hợp. Switch giúp tách miền va chạm theo từng cổng trong mô hình Ethernet thông thường. Switch không mặc nhiên thực hiện định tuyến giữa các mạng IP.",
+                        "commands": [
+                            "show mac address-table"
+                        ],
+                        "score": 0.112,
+                        "tfidf_score": 0.0529,
+                        "keyword_score": 0.25
+                    }
+                ],
+                "hit_at_1": true,
+                "hit_at_3": true,
+                "validation_passed": null,
+                "fallback_used": false,
+                "validation_issues": [],
+                "input_tokens": 667,
+                "generated_tokens": 81,
+                "retrieval_time": 0.0042,
+                "generation_time": 2.505,
+                "validation_time": 0.0,
+                "total_time": 2.5112,
+                "reached_token_limit": false,
+                "manual_score": null
+            },
+            "lora_rag_validation": {
+                "mode": "lora_rag_validation",
+                "answer": "Media disconnected có thể cho biết giao diện chưa được thiết lập. Hãy kiểm tra hai đầu cáp, đèn tín hiệu và cổng Switch. Nếu không thấy tín hiệu, hãy thử kết nối dây mạng qua cổng Switch. Sau đó kiểm tra cấu hình DNS và khả năng truy cập Internet. Nếu vẫn gặp vấn đề, hãy kiểm tra card mạng và thiết kế mạng phù hợp.",
+                "original_answer": "Media disconnected có thể cho biết giao diện chưa được thiết lập. Hãy kiểm tra hai đầu cáp, đèn tín hiệu và cổng Switch. Nếu không thấy tín hiệu, hãy thử kết nối dây mạng qua cổng Switch. Sau đó kiểm tra cấu hình DNS và khả năng truy cập Internet. Nếu vẫn gặp vấn đề, hãy kiểm tra card mạng và thiết kế mạng phù hợp.",
+                "retrieved_ids": [
+                    "NET029",
+                    "NET019",
+                    "NET091"
+                ],
+                "retrieved_knowledge": [
+                    {
+                        "id": "NET029",
+                        "category": "LAN",
+                        "title": "Kiểm tra kết nối Ethernet",
+                        "content": "Khi Ethernet không hoạt động, kiểm tra hai đầu cáp, đèn tín hiệu, cổng Switch và trạng thái card mạng. Media disconnected thường cho biết liên kết của giao diện tương ứng chưa được thiết lập. Thử cáp hoặc cổng đã xác nhận hoạt động tốt trước khi xử lý IP và DNS.",
+                        "commands": [
+                            "Get-NetAdapter",
+                            "ipconfig /all"
+                        ],
+                        "score": 0.5361,
+                        "tfidf_score": 0.3373,
+                        "keyword_score": 1.0
+                    },
+                    {
+                        "id": "NET019",
+                        "category": "WINDOWS",
+                        "title": "Kiểm tra card mạng Windows",
+                        "content": "Sử dụng Get-NetAdapter trong PowerShell để xem trạng thái và tốc độ liên kết của card mạng. Up cho biết giao diện đang hoạt động, Disabled nghĩa là giao diện bị vô hiệu hóa. Media disconnected có thể cho biết giao diện chưa có kết nối liên kết. Trạng thái Up không bảo đảm Internet đang hoạt động.",
+                        "commands": [
+                            "Get-NetAdapter",
+                            "ipconfig /all",
+                            "ncpa.cpl"
+                        ],
+                        "score": 0.4649,
+                        "tfidf_score": 0.2356,
+                        "keyword_score": 1.0
+                    },
+                    {
+                        "id": "NET091",
+                        "category": "LAN",
+                        "title": "Phân biệt Hub và Switch",
+                        "content": "Hub hoạt động ở tầng vật lý và chuyển tín hiệu nhận được đến các cổng khác. Switch lớp 2 chuyển tiếp khung Ethernet dựa trên bảng địa chỉ MAC và có thể gửi khung đến cổng phù hợp. Switch giúp tách miền va chạm theo từng cổng trong mô hình Ethernet thông thường. Switch không mặc nhiên thực hiện định tuyến giữa các mạng IP.",
+                        "commands": [
+                            "show mac address-table"
+                        ],
+                        "score": 0.112,
+                        "tfidf_score": 0.0529,
+                        "keyword_score": 0.25
+                    }
+                ],
+                "hit_at_1": true,
+                "hit_at_3": true,
+                "validation_passed": true,
+                "fallback_used": false,
+                "validation_issues": [],
+                "input_tokens": 667,
+                "generated_tokens": 81,
+                "retrieval_time": 0.0045,
+                "generation_time": 2.4839,
+                "validation_time": 0.0001,
+                "total_time": 2.4903,
+                "reached_token_limit": false,
+                "manual_score": null
+            },
+            "lora": {
+                "mode": "lora",
+                "answer": "Media disconnected thường xảy ra khi cổng Ethernet bị hỏng hoặc không hoạt động. Cần kiểm tra thiết bị mạng và dây mạng để xác định nguyên nhân. Sau đó kiểm tra DNS và thử kết nối đến một địa chỉ DNS khác để xác nhận kết nối.",
+                "original_answer": "Media disconnected thường xảy ra khi cổng Ethernet bị hỏng hoặc không hoạt động. Cần kiểm tra thiết bị mạng và dây mạng để xác định nguyên nhân. Sau đó kiểm tra DNS và thử kết nối đến một địa chỉ DNS khác để xác nhận kết nối.",
+                "retrieved_ids": [],
+                "retrieved_knowledge": [],
+                "hit_at_1": null,
+                "hit_at_3": null,
+                "validation_passed": null,
+                "fallback_used": false,
+                "validation_issues": [],
+                "input_tokens": 336,
+                "generated_tokens": 53,
+                "retrieval_time": 0.0,
+                "generation_time": 1.5945,
+                "validation_time": 0.0,
+                "total_time": 1.5959,
+                "reached_token_limit": false,
+                "manual_score": null
+            }
+        }
+    },
+    {
+        "id": "RAG015",
+        "question": "Địa chỉ 172.20.5.10 có thuộc phạm vi IPv4 riêng không?",
+        "reference": "Có. Địa chỉ này thuộc dải IPv4 riêng 172.16.0.0/12.",
+        "expected_ids": [
+            "NET048"
+        ],
+        "results": {
+            "lora_rag_validation": {
+                "mode": "lora_rag_validation",
+                "answer": "Lệnh ipconfig /all cho thấy địa chỉ 172.20.5.10 thuộc phạm vi DHCP. Không nên xóa địa chỉ này vì nó có thể được thiết bị khác sử dụng.",
+                "original_answer": "Lệnh ipconfig /all cho thấy địa chỉ 172.20.5.10 thuộc phạm vi DHCP. Không nên xóa địa chỉ này vì nó có thể được thiết bị khác sử dụng.",
+                "retrieved_ids": [
+                    "NET024",
+                    "NET083",
+                    "NET001"
+                ],
+                "retrieved_knowledge": [
+                    {
+                        "id": "NET024",
+                        "category": "DHCP",
+                        "title": "Phạm vi cấp phát DHCP bị hết địa chỉ",
+                        "content": "DHCP Server có thể không cấp được địa chỉ mới khi phạm vi cấp phát không còn địa chỉ khả dụng. Quản trị viên cần kiểm tra danh sách thuê địa chỉ, phạm vi cấp phát và các địa chỉ dành riêng. Không tự ý xóa các địa chỉ đang được thiết bị khác sử dụng.",
+                        "commands": [
+                            "ipconfig /all"
+                        ],
+                        "score": 0.1695,
+                        "tfidf_score": 0.2422,
+                        "keyword_score": 0.0
+                    },
+                    {
+                        "id": "NET083",
+                        "category": "IP",
+                        "title": "Phân biệt địa chỉ IPv4 và IPv6",
+                        "content": "IPv4 sử dụng địa chỉ 32 bit và thường được biểu diễn bằng bốn số thập phân. IPv6 sử dụng địa chỉ 128 bit và thường được biểu diễn bằng các nhóm số hệ thập lục phân. Hai giao thức có thể hoạt động đồng thời trên một máy tính. Không nên vô hiệu hóa IPv6 chỉ vì hệ thống đang gặp lỗi kết nối IPv4.",
+                        "commands": [
+                            "ipconfig /all",
+                            "ping -4 example.com",
+                            "ping -6 example.com"
+                        ],
+                        "score": 0.1298,
+                        "tfidf_score": 0.0783,
+                        "keyword_score": 0.25
+                    },
+                    {
+                        "id": "NET001",
+                        "category": "IP",
+                        "title": "Kiểm tra địa chỉ IP trên Windows",
+                        "content": "Lệnh ipconfig hiển thị địa chỉ IP, Subnet Mask và Default Gateway. Lệnh ipconfig /all hiển thị thêm địa chỉ MAC, DHCP Server, DNS Servers và thông tin cấu hình chi tiết. Cần xác định đúng card mạng đang sử dụng.",
+                        "commands": [
+                            "ipconfig",
+                            "ipconfig /all"
+                        ],
+                        "score": 0.1295,
+                        "tfidf_score": 0.0778,
+                        "keyword_score": 0.25
+                    }
+                ],
+                "hit_at_1": false,
+                "hit_at_3": false,
+                "validation_passed": true,
+                "fallback_used": false,
+                "validation_issues": [],
+                "input_tokens": 661,
+                "generated_tokens": 46,
+                "retrieval_time": 0.0032,
+                "generation_time": 1.4474,
+                "validation_time": 0.0,
+                "total_time": 1.4526,
+                "reached_token_limit": false,
+                "manual_score": null
+            },
+            "lora": {
+                "mode": "lora",
+                "answer": "Trong trường hợp này, địa chỉ 172.20.5.10 thuộc phạm vi IPv4 riêng. Bạn nên kiểm tra địa chỉ khác có thuộc phạm vi cùng mạng hay không.",
+                "original_answer": "Trong trường hợp này, địa chỉ 172.20.5.10 thuộc phạm vi IPv4 riêng. Bạn nên kiểm tra địa chỉ khác có thuộc phạm vi cùng mạng hay không.",
+                "retrieved_ids": [],
+                "retrieved_knowledge": [],
+                "hit_at_1": null,
+                "hit_at_3": null,
+                "validation_passed": null,
+                "fallback_used": false,
+                "validation_issues": [],
+                "input_tokens": 342,
+                "generated_tokens": 44,
+                "retrieval_time": 0.0,
+                "generation_time": 1.3601,
+                "validation_time": 0.0,
+                "total_time": 1.3614,
+                "reached_token_limit": false,
+                "manual_score": null
+            },
+            "lora_rag": {
+                "mode": "lora_rag",
+                "answer": "Lệnh ipconfig /all cho thấy địa chỉ 172.20.5.10 thuộc phạm vi DHCP. Không nên xóa địa chỉ này vì nó có thể được thiết bị khác sử dụng.",
+                "original_answer": "Lệnh ipconfig /all cho thấy địa chỉ 172.20.5.10 thuộc phạm vi DHCP. Không nên xóa địa chỉ này vì nó có thể được thiết bị khác sử dụng.",
+                "retrieved_ids": [
+                    "NET024",
+                    "NET083",
+                    "NET001"
+                ],
+                "retrieved_knowledge": [
+                    {
+                        "id": "NET024",
+                        "category": "DHCP",
+                        "title": "Phạm vi cấp phát DHCP bị hết địa chỉ",
+                        "content": "DHCP Server có thể không cấp được địa chỉ mới khi phạm vi cấp phát không còn địa chỉ khả dụng. Quản trị viên cần kiểm tra danh sách thuê địa chỉ, phạm vi cấp phát và các địa chỉ dành riêng. Không tự ý xóa các địa chỉ đang được thiết bị khác sử dụng.",
+                        "commands": [
+                            "ipconfig /all"
+                        ],
+                        "score": 0.1695,
+                        "tfidf_score": 0.2422,
+                        "keyword_score": 0.0
+                    },
+                    {
+                        "id": "NET083",
+                        "category": "IP",
+                        "title": "Phân biệt địa chỉ IPv4 và IPv6",
+                        "content": "IPv4 sử dụng địa chỉ 32 bit và thường được biểu diễn bằng bốn số thập phân. IPv6 sử dụng địa chỉ 128 bit và thường được biểu diễn bằng các nhóm số hệ thập lục phân. Hai giao thức có thể hoạt động đồng thời trên một máy tính. Không nên vô hiệu hóa IPv6 chỉ vì hệ thống đang gặp lỗi kết nối IPv4.",
+                        "commands": [
+                            "ipconfig /all",
+                            "ping -4 example.com",
+                            "ping -6 example.com"
+                        ],
+                        "score": 0.1298,
+                        "tfidf_score": 0.0783,
+                        "keyword_score": 0.25
+                    },
+                    {
+                        "id": "NET001",
+                        "category": "IP",
+                        "title": "Kiểm tra địa chỉ IP trên Windows",
+                        "content": "Lệnh ipconfig hiển thị địa chỉ IP, Subnet Mask và Default Gateway. Lệnh ipconfig /all hiển thị thêm địa chỉ MAC, DHCP Server, DNS Servers và thông tin cấu hình chi tiết. Cần xác định đúng card mạng đang sử dụng.",
+                        "commands": [
+                            "ipconfig",
+                            "ipconfig /all"
+                        ],
+                        "score": 0.1295,
+                        "tfidf_score": 0.0778,
+                        "keyword_score": 0.25
+                    }
+                ],
+                "hit_at_1": false,
+                "hit_at_3": false,
+                "validation_passed": null,
+                "fallback_used": false,
+                "validation_issues": [],
+                "input_tokens": 661,
+                "generated_tokens": 46,
+                "retrieval_time": 0.0033,
+                "generation_time": 1.4861,
+                "validation_time": 0.0,
+                "total_time": 1.4911,
+                "reached_token_limit": false,
+                "manual_score": null
+            }
+        }
+    },
+    {
+        "id": "RAG016",
+        "question": "Windows xuất hiện IPv6 bắt đầu bằng fe80. Đây có nhất thiết là sự cố không?",
+        "reference": "Không. Đây là địa chỉ IPv6 liên kết cục bộ, một thành phần bình thường của IPv6.",
+        "expected_ids": [
+            "NET082"
+        ],
+        "results": {
+            "lora": {
+                "mode": "lora",
+                "answer": "Fe80.0/16 là địa chỉ IPv6 được phân phối bởi Windows để gửi thông báo đến các thiết bị khác khi có vấn đề. Cần kiểm tra địa chỉ IPv4 và cấu hình DHCP của máy tính trước khi chuyển sang địa chỉ IPv6.",
+                "original_answer": "Fe80.0/16 là địa chỉ IPv6 được phân phối bởi Windows để gửi thông báo đến các thiết bị khác khi có vấn đề. Cần kiểm tra địa chỉ IPv4 và cấu hình DHCP của máy tính trước khi chuyển sang địa chỉ IPv6.",
+                "retrieved_ids": [],
+                "retrieved_knowledge": [],
+                "hit_at_1": null,
+                "hit_at_3": null,
+                "validation_passed": null,
+                "fallback_used": false,
+                "validation_issues": [],
+                "input_tokens": 339,
+                "generated_tokens": 56,
+                "retrieval_time": 0.0,
+                "generation_time": 1.7145,
+                "validation_time": 0.0,
+                "total_time": 1.7158,
+                "reached_token_limit": false,
+                "manual_score": null
+            },
+            "lora_rag": {
+                "mode": "lora_rag",
+                "answer": "Fe80::/10 là địa chỉ IPv6 liên kết cục bộ được sử dụng để giao tiếp trên cùng liên kết mạng. Không phải là lỗi. Bạn có thể kiểm tra địa chỉ IPv6 liên kết cục bộ bằng ipconfig /all và chạy ping -6 example.com để xác nhận kết nối.",
+                "original_answer": "Fe80::/10 là địa chỉ IPv6 liên kết cục bộ được sử dụng để giao tiếp trên cùng liên kết mạng. Không phải là lỗi. Bạn có thể kiểm tra địa chỉ IPv6 liên kết cục bộ bằng ipconfig /all và chạy ping -6 example.com để xác nhận kết nối.",
+                "retrieved_ids": [
+                    "NET082",
+                    "NET083",
+                    "NET098"
+                ],
+                "retrieved_knowledge": [
+                    {
+                        "id": "NET082",
+                        "category": "IP",
+                        "title": "Địa chỉ IPv6 liên kết cục bộ",
+                        "content": "Địa chỉ IPv6 liên kết cục bộ thuộc dải fe80::/10 và được sử dụng để giao tiếp trên cùng liên kết mạng. Việc xuất hiện địa chỉ fe80 không nhất thiết là lỗi. Khác với APIPA trong IPv4, địa chỉ IPv6 liên kết cục bộ là thành phần bình thường của hoạt động IPv6. Cần kiểm tra thêm địa chỉ IPv6 khác và tuyến mặc định khi chẩn đoán Internet IPv6.",
+                        "commands": [
+                            "ipconfig /all",
+                            "route print -6",
+                            "Get-NetIPAddress -AddressFamily IPv6"
+                        ],
+                        "score": 0.3064,
+                        "tfidf_score": 0.2234,
+                        "keyword_score": 0.5
+                    },
+                    {
+                        "id": "NET083",
+                        "category": "IP",
+                        "title": "Phân biệt địa chỉ IPv4 và IPv6",
+                        "content": "IPv4 sử dụng địa chỉ 32 bit và thường được biểu diễn bằng bốn số thập phân. IPv6 sử dụng địa chỉ 128 bit và thường được biểu diễn bằng các nhóm số hệ thập lục phân. Hai giao thức có thể hoạt động đồng thời trên một máy tính. Không nên vô hiệu hóa IPv6 chỉ vì hệ thống đang gặp lỗi kết nối IPv4.",
+                        "commands": [
+                            "ipconfig /all",
+                            "ping -4 example.com",
+                            "ping -6 example.com"
+                        ],
+                        "score": 0.1177,
+                        "tfidf_score": 0.061,
+                        "keyword_score": 0.25
+                    },
+                    {
+                        "id": "NET098",
+                        "category": "DIAGNOSIS",
+                        "title": "Thu thập thông tin trước khi chẩn đoán sự cố",
+                        "content": "Khi người dùng chỉ thông báo mạng bị lỗi mà chưa có thông tin chi tiết, cần hỏi loại kết nối Wi-Fi hay Ethernet, phạm vi thiết bị bị ảnh hưởng, thông báo lỗi và thời điểm phát sinh. Ưu tiên một hoặc hai bước kiểm tra phù hợp. Không yêu cầu người dùng cung cấp mật khẩu Wi-Fi, thông tin đăng nhập hoặc dữ liệu bí mật.",
+                        "commands": [
+                            "ipconfig /all",
+                            "Get-NetAdapter"
+                        ],
+                        "score": 0.082,
+                        "tfidf_score": 0.1171,
+                        "keyword_score": 0.0
+                    }
+                ],
+                "hit_at_1": true,
+                "hit_at_3": true,
+                "validation_passed": null,
+                "fallback_used": false,
+                "validation_issues": [],
+                "input_tokens": 739,
+                "generated_tokens": 66,
+                "retrieval_time": 0.0041,
+                "generation_time": 2.1096,
+                "validation_time": 0.0,
+                "total_time": 2.1157,
+                "reached_token_limit": false,
+                "manual_score": null
+            },
+            "lora_rag_validation": {
+                "mode": "lora_rag_validation",
+                "answer": "Fe80::/10 là địa chỉ IPv6 liên kết cục bộ được sử dụng để giao tiếp trên cùng liên kết mạng. Không phải là lỗi. Bạn có thể kiểm tra địa chỉ IPv6 liên kết cục bộ bằng ipconfig /all và chạy ping -6 example.com để xác nhận kết nối.",
+                "original_answer": "Fe80::/10 là địa chỉ IPv6 liên kết cục bộ được sử dụng để giao tiếp trên cùng liên kết mạng. Không phải là lỗi. Bạn có thể kiểm tra địa chỉ IPv6 liên kết cục bộ bằng ipconfig /all và chạy ping -6 example.com để xác nhận kết nối.",
+                "retrieved_ids": [
+                    "NET082",
+                    "NET083",
+                    "NET098"
+                ],
+                "retrieved_knowledge": [
+                    {
+                        "id": "NET082",
+                        "category": "IP",
+                        "title": "Địa chỉ IPv6 liên kết cục bộ",
+                        "content": "Địa chỉ IPv6 liên kết cục bộ thuộc dải fe80::/10 và được sử dụng để giao tiếp trên cùng liên kết mạng. Việc xuất hiện địa chỉ fe80 không nhất thiết là lỗi. Khác với APIPA trong IPv4, địa chỉ IPv6 liên kết cục bộ là thành phần bình thường của hoạt động IPv6. Cần kiểm tra thêm địa chỉ IPv6 khác và tuyến mặc định khi chẩn đoán Internet IPv6.",
+                        "commands": [
+                            "ipconfig /all",
+                            "route print -6",
+                            "Get-NetIPAddress -AddressFamily IPv6"
+                        ],
+                        "score": 0.3064,
+                        "tfidf_score": 0.2234,
+                        "keyword_score": 0.5
+                    },
+                    {
+                        "id": "NET083",
+                        "category": "IP",
+                        "title": "Phân biệt địa chỉ IPv4 và IPv6",
+                        "content": "IPv4 sử dụng địa chỉ 32 bit và thường được biểu diễn bằng bốn số thập phân. IPv6 sử dụng địa chỉ 128 bit và thường được biểu diễn bằng các nhóm số hệ thập lục phân. Hai giao thức có thể hoạt động đồng thời trên một máy tính. Không nên vô hiệu hóa IPv6 chỉ vì hệ thống đang gặp lỗi kết nối IPv4.",
+                        "commands": [
+                            "ipconfig /all",
+                            "ping -4 example.com",
+                            "ping -6 example.com"
+                        ],
+                        "score": 0.1177,
+                        "tfidf_score": 0.061,
+                        "keyword_score": 0.25
+                    },
+                    {
+                        "id": "NET098",
+                        "category": "DIAGNOSIS",
+                        "title": "Thu thập thông tin trước khi chẩn đoán sự cố",
+                        "content": "Khi người dùng chỉ thông báo mạng bị lỗi mà chưa có thông tin chi tiết, cần hỏi loại kết nối Wi-Fi hay Ethernet, phạm vi thiết bị bị ảnh hưởng, thông báo lỗi và thời điểm phát sinh. Ưu tiên một hoặc hai bước kiểm tra phù hợp. Không yêu cầu người dùng cung cấp mật khẩu Wi-Fi, thông tin đăng nhập hoặc dữ liệu bí mật.",
+                        "commands": [
+                            "ipconfig /all",
+                            "Get-NetAdapter"
+                        ],
+                        "score": 0.082,
+                        "tfidf_score": 0.1171,
+                        "keyword_score": 0.0
+                    }
+                ],
+                "hit_at_1": true,
+                "hit_at_3": true,
+                "validation_passed": true,
+                "fallback_used": false,
+                "validation_issues": [],
+                "input_tokens": 739,
+                "generated_tokens": 66,
+                "retrieval_time": 0.0034,
+                "generation_time": 2.0255,
+                "validation_time": 0.0,
+                "total_time": 2.0307,
+                "reached_token_limit": false,
+                "manual_score": null
+            }
+        }
+    },
+    {
+        "id": "RAG017",
+        "question": "NSLookup hiển thị Server Unknown nhưng vẫn trả về IP của tên miền. DNS có chắc chắn bị lỗi không?",
+        "reference": "Không. Có thể chỉ không phân giải được tên của DNS Server từ địa chỉ IP.",
+        "expected_ids": [
+            "NET085"
+        ],
+        "results": {
+            "lora_rag": {
+                "mode": "lora_rag",
+                "answer": "DNS Server được truy cập bằng tên miền, nên khả năng lỗi DNS có thể ảnh hưởng đến việc truy vấn tên miền. Hãy kiểm tra kết quả truy vấn tên miền và địa chỉ IP thực tế.",
+                "original_answer": "DNS Server được truy cập bằng tên miền, nên khả năng lỗi DNS có thể ảnh hưởng đến việc truy vấn tên miền. Hãy kiểm tra kết quả truy vấn tên miền và địa chỉ IP thực tế.",
+                "retrieved_ids": [
+                    "NET085",
+                    "NET008",
+                    "NET010"
+                ],
+                "retrieved_knowledge": [
+                    {
+                        "id": "NET085",
+                        "category": "DNS",
+                        "title": "Truy vấn DNS trả về Server Unknown",
+                        "content": "Khi nslookup hiển thị Server Unknown, nguyên nhân có thể là công cụ không phân giải được tên của DNS Server từ địa chỉ IP. Điều này không nhất thiết cho thấy DNS Server bị lỗi. Cần xem kết quả truy vấn tên miền thực tế và địa chỉ DNS Server đang sử dụng trước khi kết luận.",
+                        "commands": [
+                            "nslookup example.com",
+                            "ipconfig /all"
+                        ],
+                        "score": 0.4306,
+                        "tfidf_score": 0.4009,
+                        "keyword_score": 0.5
+                    },
+                    {
+                        "id": "NET008",
+                        "category": "DNS",
+                        "title": "Chức năng của DNS",
+                        "content": "DNS là hệ thống phân giải tên miền và truy vấn các bản ghi DNS. Bản ghi A ánh xạ tên miền đến IPv4, AAAA ánh xạ đến IPv6. DNS truyền thống sử dụng cổng 53 trên UDP hoặc TCP. DNS không thực hiện chức năng định tuyến giữa các mạng.",
+                        "commands": [
+                            "nslookup example.com"
+                        ],
+                        "score": 0.3344,
+                        "tfidf_score": 0.1563,
+                        "keyword_score": 0.75
+                    },
+                    {
+                        "id": "NET010",
+                        "category": "DNS",
+                        "title": "Sử dụng lệnh nslookup",
+                        "content": "nslookup là công cụ truy vấn DNS. Ví dụ nslookup example.com truy vấn tên miền bằng DNS Server mặc định. Lệnh nslookup example.com 8.8.8.8 truy vấn thông qua DNS Server được chỉ định. Kết quả trả về địa chỉ IP cho thấy truy vấn phân giải đã thành công, nhưng không bảo đảm website hoạt động.",
+                        "commands": [
+                            "nslookup example.com",
+                            "nslookup example.com 8.8.8.8"
+                        ],
+                        "score": 0.2,
+                        "tfidf_score": 0.1786,
+                        "keyword_score": 0.25
+                    }
+                ],
+                "hit_at_1": true,
+                "hit_at_3": true,
+                "validation_passed": null,
+                "fallback_used": false,
+                "validation_issues": [],
+                "input_tokens": 672,
+                "generated_tokens": 45,
+                "retrieval_time": 0.004,
+                "generation_time": 1.3877,
+                "validation_time": 0.0,
+                "total_time": 1.3934,
+                "reached_token_limit": false,
+                "manual_score": null
+            },
+            "lora_rag_validation": {
+                "mode": "lora_rag_validation",
+                "answer": "DNS Server được truy cập bằng tên miền, nên khả năng lỗi DNS có thể ảnh hưởng đến việc truy vấn tên miền. Hãy kiểm tra kết quả truy vấn tên miền và địa chỉ IP thực tế.",
+                "original_answer": "DNS Server được truy cập bằng tên miền, nên khả năng lỗi DNS có thể ảnh hưởng đến việc truy vấn tên miền. Hãy kiểm tra kết quả truy vấn tên miền và địa chỉ IP thực tế.",
+                "retrieved_ids": [
+                    "NET085",
+                    "NET008",
+                    "NET010"
+                ],
+                "retrieved_knowledge": [
+                    {
+                        "id": "NET085",
+                        "category": "DNS",
+                        "title": "Truy vấn DNS trả về Server Unknown",
+                        "content": "Khi nslookup hiển thị Server Unknown, nguyên nhân có thể là công cụ không phân giải được tên của DNS Server từ địa chỉ IP. Điều này không nhất thiết cho thấy DNS Server bị lỗi. Cần xem kết quả truy vấn tên miền thực tế và địa chỉ DNS Server đang sử dụng trước khi kết luận.",
+                        "commands": [
+                            "nslookup example.com",
+                            "ipconfig /all"
+                        ],
+                        "score": 0.4306,
+                        "tfidf_score": 0.4009,
+                        "keyword_score": 0.5
+                    },
+                    {
+                        "id": "NET008",
+                        "category": "DNS",
+                        "title": "Chức năng của DNS",
+                        "content": "DNS là hệ thống phân giải tên miền và truy vấn các bản ghi DNS. Bản ghi A ánh xạ tên miền đến IPv4, AAAA ánh xạ đến IPv6. DNS truyền thống sử dụng cổng 53 trên UDP hoặc TCP. DNS không thực hiện chức năng định tuyến giữa các mạng.",
+                        "commands": [
+                            "nslookup example.com"
+                        ],
+                        "score": 0.3344,
+                        "tfidf_score": 0.1563,
+                        "keyword_score": 0.75
+                    },
+                    {
+                        "id": "NET010",
+                        "category": "DNS",
+                        "title": "Sử dụng lệnh nslookup",
+                        "content": "nslookup là công cụ truy vấn DNS. Ví dụ nslookup example.com truy vấn tên miền bằng DNS Server mặc định. Lệnh nslookup example.com 8.8.8.8 truy vấn thông qua DNS Server được chỉ định. Kết quả trả về địa chỉ IP cho thấy truy vấn phân giải đã thành công, nhưng không bảo đảm website hoạt động.",
+                        "commands": [
+                            "nslookup example.com",
+                            "nslookup example.com 8.8.8.8"
+                        ],
+                        "score": 0.2,
+                        "tfidf_score": 0.1786,
+                        "keyword_score": 0.25
+                    }
+                ],
+                "hit_at_1": true,
+                "hit_at_3": true,
+                "validation_passed": true,
+                "fallback_used": false,
+                "validation_issues": [],
+                "input_tokens": 672,
+                "generated_tokens": 45,
+                "retrieval_time": 0.0037,
+                "generation_time": 1.3959,
+                "validation_time": 0.0,
+                "total_time": 1.4016,
+                "reached_token_limit": false,
+                "manual_score": null
+            },
+            "lora": {
+                "mode": "lora",
+                "answer": "Server Unknown cho thấy máy tính chưa biết địa chỉ DNS của tên miền. Cần kiểm tra cấu hình DNS và khả năng truy cập đến tên miền. Hãy thử ping tên miền để kiểm tra kết nối.",
+                "original_answer": "Server Unknown cho thấy máy tính chưa biết địa chỉ DNS của tên miền. Cần kiểm tra cấu hình DNS và khả năng truy cập đến tên miền. Hãy thử ping tên miền để kiểm tra kết nối.",
+                "retrieved_ids": [],
+                "retrieved_knowledge": [],
+                "hit_at_1": null,
+                "hit_at_3": null,
+                "validation_passed": null,
+                "fallback_used": false,
+                "validation_issues": [],
+                "input_tokens": 341,
+                "generated_tokens": 43,
+                "retrieval_time": 0.0,
+                "generation_time": 1.3197,
+                "validation_time": 0.0,
+                "total_time": 1.321,
+                "reached_token_limit": false,
+                "manual_score": null
+            }
+        }
+    },
+    {
+        "id": "RAG018",
+        "question": "Có nên vô hiệu hóa toàn bộ Windows Firewall ngay khi một website không truy cập được không?",
+        "reference": "Không. Cần kiểm tra dịch vụ, cổng kết nối, trình duyệt và quy tắc tường lửa liên quan trước.",
+        "expected_ids": [
+            "NET038",
+            "NET099"
+        ],
+        "results": {
+            "lora_rag_validation": {
+                "mode": "lora_rag_validation",
+                "answer": "Không nên vô hiệu hóa toàn bộ Windows Firewall ngay khi một website không truy cập được. Hãy kiểm tra trạng thái profile, cổng và cấu hình mạng trước khi quyết định vô hiệu hóa toàn bộ Firewall.",
+                "original_answer": "Không nên vô hiệu hóa toàn bộ Windows Firewall ngay khi một website không truy cập được. Hãy kiểm tra trạng thái profile, cổng và cấu hình mạng trước khi quyết định vô hiệu hóa toàn bộ Firewall.",
+                "retrieved_ids": [
+                    "NET038",
+                    "NET079",
+                    "NET096"
+                ],
+                "retrieved_knowledge": [
+                    {
+                        "id": "NET038",
+                        "category": "WINDOWS",
+                        "title": "Kiểm tra Windows Firewall",
+                        "content": "Windows Firewall có thể giới hạn kết nối theo ứng dụng, giao thức, cổng và cấu hình mạng. Sử dụng Get-NetFirewallProfile để kiểm tra trạng thái các profile. Nếu một dịch vụ không kết nối được, kiểm tra cổng TCP và quy tắc liên quan. Không tắt toàn bộ tường lửa hoặc Windows Defender để xử lý lỗi mạng thông thường.",
+                        "commands": [
+                            "Get-NetFirewallProfile",
+                            "Test-NetConnection example.com -Port 443",
+                            "wf.msc"
+                        ],
+                        "score": 0.1981,
+                        "tfidf_score": 0.1759,
+                        "keyword_score": 0.25
+                    },
+                    {
+                        "id": "NET079",
+                        "category": "DIAGNOSIS",
+                        "title": "Website XAMPP hoạt động localhost nhưng máy khác không truy cập được",
+                        "content": "Nếu website hoạt động trên localhost nhưng máy khách không truy cập được, kiểm tra địa chỉ IP nội bộ của máy chủ, cổng Apache đang lắng nghe, cấu hình truy cập Apache và quy tắc tường lửa. Từ máy khách được phép truy cập, sử dụng Test-NetConnection với địa chỉ IP thực tế của máy chủ và cổng Apache. Không cần cài lại XAMPP hoặc tắt toàn bộ tường lửa ngay.",
+                        "commands": [
+                            "ipconfig",
+                            "netstat -ano",
+                            "Test-NetConnection 192.168.1.100 -Port 80"
+                        ],
+                        "score": 0.1172,
+                        "tfidf_score": 0.1674,
+                        "keyword_score": 0.0
+                    },
+                    {
+                        "id": "NET096",
+                        "category": "WINDOWS",
+                        "title": "Kiểm tra lỗi chỉ xảy ra trên một trình duyệt",
+                        "content": "Nếu một trình duyệt không truy cập được website trong khi trình duyệt khác hoạt động, cần kiểm tra tiện ích mở rộng, Proxy, DNS bảo mật, dữ liệu trình duyệt và thông báo lỗi. Có thể thử cửa sổ riêng tư hoặc hồ sơ trình duyệt khác để thu hẹp nguyên nhân. Chưa cần đặt lại toàn bộ cấu hình mạng Windows.",
+                        "commands": [
+                            "netsh winhttp show proxy"
+                        ],
+                        "score": 0.109,
+                        "tfidf_score": 0.1557,
+                        "keyword_score": 0.0
+                    }
+                ],
+                "hit_at_1": true,
+                "hit_at_3": true,
+                "validation_passed": true,
+                "fallback_used": false,
+                "validation_issues": [],
+                "input_tokens": 743,
+                "generated_tokens": 45,
+                "retrieval_time": 0.0034,
+                "generation_time": 1.451,
+                "validation_time": 0.0,
+                "total_time": 1.4564,
+                "reached_token_limit": false,
+                "manual_score": null
+            },
+            "lora": {
+                "mode": "lora",
+                "answer": "Không nên vô hiệu hóa toàn bộ Windows Firewall ngay khi một website không truy cập được. Hãy kiểm tra cấu hình firewall của máy tính trước khi quyết định vô hiệu hóa.",
+                "original_answer": "Không nên vô hiệu hóa toàn bộ Windows Firewall ngay khi một website không truy cập được. Hãy kiểm tra cấu hình firewall của máy tính trước khi quyết định vô hiệu hóa.",
+                "retrieved_ids": [],
+                "retrieved_knowledge": [],
+                "hit_at_1": null,
+                "hit_at_3": null,
+                "validation_passed": null,
+                "fallback_used": false,
+                "validation_issues": [],
+                "input_tokens": 340,
+                "generated_tokens": 38,
+                "retrieval_time": 0.0,
+                "generation_time": 1.1894,
+                "validation_time": 0.0,
+                "total_time": 1.1908,
+                "reached_token_limit": false,
+                "manual_score": null
+            },
+            "lora_rag": {
+                "mode": "lora_rag",
+                "answer": "Không nên vô hiệu hóa toàn bộ Windows Firewall ngay khi một website không truy cập được. Hãy kiểm tra trạng thái profile, cổng và cấu hình mạng trước khi quyết định vô hiệu hóa toàn bộ Firewall.",
+                "original_answer": "Không nên vô hiệu hóa toàn bộ Windows Firewall ngay khi một website không truy cập được. Hãy kiểm tra trạng thái profile, cổng và cấu hình mạng trước khi quyết định vô hiệu hóa toàn bộ Firewall.",
+                "retrieved_ids": [
+                    "NET038",
+                    "NET079",
+                    "NET096"
+                ],
+                "retrieved_knowledge": [
+                    {
+                        "id": "NET038",
+                        "category": "WINDOWS",
+                        "title": "Kiểm tra Windows Firewall",
+                        "content": "Windows Firewall có thể giới hạn kết nối theo ứng dụng, giao thức, cổng và cấu hình mạng. Sử dụng Get-NetFirewallProfile để kiểm tra trạng thái các profile. Nếu một dịch vụ không kết nối được, kiểm tra cổng TCP và quy tắc liên quan. Không tắt toàn bộ tường lửa hoặc Windows Defender để xử lý lỗi mạng thông thường.",
+                        "commands": [
+                            "Get-NetFirewallProfile",
+                            "Test-NetConnection example.com -Port 443",
+                            "wf.msc"
+                        ],
+                        "score": 0.1981,
+                        "tfidf_score": 0.1759,
+                        "keyword_score": 0.25
+                    },
+                    {
+                        "id": "NET079",
+                        "category": "DIAGNOSIS",
+                        "title": "Website XAMPP hoạt động localhost nhưng máy khác không truy cập được",
+                        "content": "Nếu website hoạt động trên localhost nhưng máy khách không truy cập được, kiểm tra địa chỉ IP nội bộ của máy chủ, cổng Apache đang lắng nghe, cấu hình truy cập Apache và quy tắc tường lửa. Từ máy khách được phép truy cập, sử dụng Test-NetConnection với địa chỉ IP thực tế của máy chủ và cổng Apache. Không cần cài lại XAMPP hoặc tắt toàn bộ tường lửa ngay.",
+                        "commands": [
+                            "ipconfig",
+                            "netstat -ano",
+                            "Test-NetConnection 192.168.1.100 -Port 80"
+                        ],
+                        "score": 0.1172,
+                        "tfidf_score": 0.1674,
+                        "keyword_score": 0.0
+                    },
+                    {
+                        "id": "NET096",
+                        "category": "WINDOWS",
+                        "title": "Kiểm tra lỗi chỉ xảy ra trên một trình duyệt",
+                        "content": "Nếu một trình duyệt không truy cập được website trong khi trình duyệt khác hoạt động, cần kiểm tra tiện ích mở rộng, Proxy, DNS bảo mật, dữ liệu trình duyệt và thông báo lỗi. Có thể thử cửa sổ riêng tư hoặc hồ sơ trình duyệt khác để thu hẹp nguyên nhân. Chưa cần đặt lại toàn bộ cấu hình mạng Windows.",
+                        "commands": [
+                            "netsh winhttp show proxy"
+                        ],
+                        "score": 0.109,
+                        "tfidf_score": 0.1557,
+                        "keyword_score": 0.0
+                    }
+                ],
+                "hit_at_1": true,
+                "hit_at_3": true,
+                "validation_passed": null,
+                "fallback_used": false,
+                "validation_issues": [],
+                "input_tokens": 743,
+                "generated_tokens": 45,
+                "retrieval_time": 0.0034,
+                "generation_time": 1.4341,
+                "validation_time": 0.0,
+                "total_time": 1.4392,
+                "reached_token_limit": false,
+                "manual_score": null
+            }
+        }
+    },
+    {
+        "id": "RAG019",
+        "question": "Một Switch có cổng không chuyển tiếp do STP. Có nên tắt STP để khôi phục cổng ngay không?",
+        "reference": "Không. STP có thể đang ngăn vòng lặp mạng lớp 2. Cần kiểm tra cấu trúc mạng và trạng thái cổng.",
+        "expected_ids": [
+            "NET078"
+        ],
+        "results": {
+            "lora": {
+                "mode": "lora",
+                "answer": "Không nên tắt STP ngay vì cần kiểm tra cổng và cấu hình của Switch. Hãy kiểm tra trạng thái cổng, cấu hình VLAN và cấu hình mạng trước khi tắt.",
+                "original_answer": "Không nên tắt STP ngay vì cần kiểm tra cổng và cấu hình của Switch. Hãy kiểm tra trạng thái cổng, cấu hình VLAN và cấu hình mạng trước khi tắt.",
+                "retrieved_ids": [],
+                "retrieved_knowledge": [],
+                "hit_at_1": null,
+                "hit_at_3": null,
+                "validation_passed": null,
+                "fallback_used": false,
+                "validation_issues": [],
+                "input_tokens": 346,
+                "generated_tokens": 39,
+                "retrieval_time": 0.0,
+                "generation_time": 1.247,
+                "validation_time": 0.0,
+                "total_time": 1.2486,
+                "reached_token_limit": false,
+                "manual_score": null
+            },
+            "lora_rag": {
+                "mode": "lora_rag",
+                "answer": "Không nên tắt STP vì nó đang kiểm soát trạng thái chuyển tiếp của cổng. Hãy kiểm tra trạng thái của cổng trước khi quyết định tắt STP.",
+                "original_answer": "Không nên tắt STP vì nó đang kiểm soát trạng thái chuyển tiếp của cổng. Hãy kiểm tra trạng thái của cổng trước khi quyết định tắt STP.",
+                "retrieved_ids": [
+                    "NET078",
+                    "NET091"
+                ],
+                "retrieved_knowledge": [
+                    {
+                        "id": "NET078",
+                        "category": "VLAN",
+                        "title": "Spanning Tree Protocol và phòng tránh vòng lặp",
+                        "content": "Spanning Tree Protocol giúp ngăn vòng lặp trong mạng Ethernet lớp 2 bằng cách kiểm soát trạng thái chuyển tiếp của các cổng. Một cổng không chuyển tiếp lưu lượng do STP không nhất thiết bị lỗi. Kiểm tra cấu trúc mạng và trạng thái STP trước khi thay đổi. Không vô hiệu hóa STP tùy tiện để làm tất cả các cổng hoạt động.",
+                        "commands": [
+                            "show spanning-tree",
+                            "show interfaces status"
+                        ],
+                        "score": 0.2368,
+                        "tfidf_score": 0.2311,
+                        "keyword_score": 0.25
+                    },
+                    {
+                        "id": "NET091",
+                        "category": "LAN",
+                        "title": "Phân biệt Hub và Switch",
+                        "content": "Hub hoạt động ở tầng vật lý và chuyển tín hiệu nhận được đến các cổng khác. Switch lớp 2 chuyển tiếp khung Ethernet dựa trên bảng địa chỉ MAC và có thể gửi khung đến cổng phù hợp. Switch giúp tách miền va chạm theo từng cổng trong mô hình Ethernet thông thường. Switch không mặc nhiên thực hiện định tuyến giữa các mạng IP.",
+                        "commands": [
+                            "show mac address-table"
+                        ],
+                        "score": 0.1274,
+                        "tfidf_score": 0.0748,
+                        "keyword_score": 0.25
+                    }
+                ],
+                "hit_at_1": true,
+                "hit_at_3": true,
+                "validation_passed": null,
+                "fallback_used": false,
+                "validation_issues": [],
+                "input_tokens": 582,
+                "generated_tokens": 35,
+                "retrieval_time": 0.0034,
+                "generation_time": 1.1361,
+                "validation_time": 0.0,
+                "total_time": 1.1411,
+                "reached_token_limit": false,
+                "manual_score": null
+            },
+            "lora_rag_validation": {
+                "mode": "lora_rag_validation",
+                "answer": "Không nên tắt STP vì nó đang kiểm soát trạng thái chuyển tiếp của cổng. Hãy kiểm tra trạng thái của cổng trước khi quyết định tắt STP.",
+                "original_answer": "Không nên tắt STP vì nó đang kiểm soát trạng thái chuyển tiếp của cổng. Hãy kiểm tra trạng thái của cổng trước khi quyết định tắt STP.",
+                "retrieved_ids": [
+                    "NET078",
+                    "NET091"
+                ],
+                "retrieved_knowledge": [
+                    {
+                        "id": "NET078",
+                        "category": "VLAN",
+                        "title": "Spanning Tree Protocol và phòng tránh vòng lặp",
+                        "content": "Spanning Tree Protocol giúp ngăn vòng lặp trong mạng Ethernet lớp 2 bằng cách kiểm soát trạng thái chuyển tiếp của các cổng. Một cổng không chuyển tiếp lưu lượng do STP không nhất thiết bị lỗi. Kiểm tra cấu trúc mạng và trạng thái STP trước khi thay đổi. Không vô hiệu hóa STP tùy tiện để làm tất cả các cổng hoạt động.",
+                        "commands": [
+                            "show spanning-tree",
+                            "show interfaces status"
+                        ],
+                        "score": 0.2368,
+                        "tfidf_score": 0.2311,
+                        "keyword_score": 0.25
+                    },
+                    {
+                        "id": "NET091",
+                        "category": "LAN",
+                        "title": "Phân biệt Hub và Switch",
+                        "content": "Hub hoạt động ở tầng vật lý và chuyển tín hiệu nhận được đến các cổng khác. Switch lớp 2 chuyển tiếp khung Ethernet dựa trên bảng địa chỉ MAC và có thể gửi khung đến cổng phù hợp. Switch giúp tách miền va chạm theo từng cổng trong mô hình Ethernet thông thường. Switch không mặc nhiên thực hiện định tuyến giữa các mạng IP.",
+                        "commands": [
+                            "show mac address-table"
+                        ],
+                        "score": 0.1274,
+                        "tfidf_score": 0.0748,
+                        "keyword_score": 0.25
+                    }
+                ],
+                "hit_at_1": true,
+                "hit_at_3": true,
+                "validation_passed": true,
+                "fallback_used": false,
+                "validation_issues": [],
+                "input_tokens": 582,
+                "generated_tokens": 35,
+                "retrieval_time": 0.0035,
+                "generation_time": 1.0981,
+                "validation_time": 0.0,
+                "total_time": 1.1032,
+                "reached_token_limit": false,
+                "manual_score": null
+            }
+        }
+    },
+    {
+        "id": "RAG020",
+        "question": "NetAI có thể tự xác nhận rằng máy tính của tôi đã kết nối Internet thành công không?",
+        "reference": "Không thể tự xác nhận nếu chưa có chức năng kiểm tra trực tiếp hoặc kết quả kiểm tra do người dùng cung cấp.",
+        "expected_ids": [
+            "NET100",
+            "NET080",
+            "NET060"
+        ],
+        "results": {
+            "lora_rag": {
+                "mode": "lora_rag",
+                "answer": "NetAI có thể tự xác nhận rằng máy tính của bạn đã kết nối Internet thành công bằng cách so sánh kết quả ping của Windows với kết quả ping của DHCP. Nếu kết quả ping của Windows và DHCP đều tốt, thì kết nối Internet đã được xác nhận.",
+                "original_answer": "NetAI có thể tự xác nhận rằng máy tính của bạn đã kết nối Internet thành công bằng cách so sánh kết quả ping của Windows với kết quả ping của DHCP. Nếu kết quả ping của Windows và DHCP đều tốt, thì kết nối Internet đã được xác nhận.",
+                "retrieved_ids": [
+                    "NET100",
+                    "NET027",
+                    "NET080"
+                ],
+                "retrieved_knowledge": [
+                    {
+                        "id": "NET100",
+                        "category": "DIAGNOSIS",
+                        "title": "Giới hạn của trợ lý ảo chẩn đoán mạng NetAI",
+                        "content": "NetAI hỗ trợ phân tích thông tin và hướng dẫn người dùng kiểm tra sự cố mạng. NetAI không trực tiếp kiểm tra thiết bị hoặc thực thi câu lệnh trên máy người dùng nếu chưa được tích hợp chức năng phù hợp. Cần phân biệt dữ liệu thực tế do người dùng cung cấp với giả thuyết chẩn đoán. Khi thiếu bằng chứng hoặc kiến thức tham chiếu, cần thừa nhận giới hạn và yêu cầu thêm thông tin thay vì bịa đặt kết quả.",
+                        "commands": [],
+                        "score": 0.1434,
+                        "tfidf_score": 0.0978,
+                        "keyword_score": 0.25
+                    },
+                    {
+                        "id": "NET027",
+                        "category": "WIFI",
+                        "title": "Kết nối Wi-Fi nhưng không có Internet",
+                        "content": "Kết nối Wi-Fi thành công không bảo đảm có Internet. Kiểm tra các thiết bị khác trong cùng mạng, địa chỉ IP, Default Gateway và DNS. Nếu chỉ một máy gặp lỗi, tập trung kiểm tra cấu hình máy đó. Nếu tất cả thiết bị gặp lỗi, kiểm tra Router và đường truyền WAN. Không khẳng định nguyên nhân khi chưa có kết quả kiểm tra.",
+                        "commands": [
+                            "ipconfig /all",
+                            "nslookup example.com"
+                        ],
+                        "score": 0.1366,
+                        "tfidf_score": 0.1951,
+                        "keyword_score": 0.0
+                    },
+                    {
+                        "id": "NET080",
+                        "category": "DIAGNOSIS",
+                        "title": "Xác nhận kết quả sau khi khắc phục sự cố mạng",
+                        "content": "Sau khi thực hiện thao tác khắc phục, kiểm tra lại đúng dịch vụ hoặc kết nối từng gặp sự cố. So sánh kết quả trước và sau khi thay đổi. Nếu kết nối hoạt động trở lại, ghi nhận thao tác đã thực hiện và theo dõi độ ổn định. Nếu vẫn lỗi, sử dụng kết quả mới để xác định bước chẩn đoán tiếp theo. Không khẳng định thành công khi người dùng chưa xác nhận.",
+                        "commands": [],
+                        "score": 0.1104,
+                        "tfidf_score": 0.1577,
+                        "keyword_score": 0.0
+                    }
+                ],
+                "hit_at_1": true,
+                "hit_at_3": true,
+                "validation_passed": null,
+                "fallback_used": false,
+                "validation_issues": [],
+                "input_tokens": 724,
+                "generated_tokens": 56,
+                "retrieval_time": 0.0042,
+                "generation_time": 1.7087,
+                "validation_time": 0.0,
+                "total_time": 1.7149,
+                "reached_token_limit": false,
+                "manual_score": null
+            },
+            "lora_rag_validation": {
+                "mode": "lora_rag_validation",
+                "answer": "NetAI có thể tự xác nhận rằng máy tính của bạn đã kết nối Internet thành công bằng cách so sánh kết quả ping của Windows với kết quả ping của DHCP. Nếu kết quả ping của Windows và DHCP đều tốt, thì kết nối Internet đã được xác nhận.",
+                "original_answer": "NetAI có thể tự xác nhận rằng máy tính của bạn đã kết nối Internet thành công bằng cách so sánh kết quả ping của Windows với kết quả ping của DHCP. Nếu kết quả ping của Windows và DHCP đều tốt, thì kết nối Internet đã được xác nhận.",
+                "retrieved_ids": [
+                    "NET100",
+                    "NET027",
+                    "NET080"
+                ],
+                "retrieved_knowledge": [
+                    {
+                        "id": "NET100",
+                        "category": "DIAGNOSIS",
+                        "title": "Giới hạn của trợ lý ảo chẩn đoán mạng NetAI",
+                        "content": "NetAI hỗ trợ phân tích thông tin và hướng dẫn người dùng kiểm tra sự cố mạng. NetAI không trực tiếp kiểm tra thiết bị hoặc thực thi câu lệnh trên máy người dùng nếu chưa được tích hợp chức năng phù hợp. Cần phân biệt dữ liệu thực tế do người dùng cung cấp với giả thuyết chẩn đoán. Khi thiếu bằng chứng hoặc kiến thức tham chiếu, cần thừa nhận giới hạn và yêu cầu thêm thông tin thay vì bịa đặt kết quả.",
+                        "commands": [],
+                        "score": 0.1434,
+                        "tfidf_score": 0.0978,
+                        "keyword_score": 0.25
+                    },
+                    {
+                        "id": "NET027",
+                        "category": "WIFI",
+                        "title": "Kết nối Wi-Fi nhưng không có Internet",
+                        "content": "Kết nối Wi-Fi thành công không bảo đảm có Internet. Kiểm tra các thiết bị khác trong cùng mạng, địa chỉ IP, Default Gateway và DNS. Nếu chỉ một máy gặp lỗi, tập trung kiểm tra cấu hình máy đó. Nếu tất cả thiết bị gặp lỗi, kiểm tra Router và đường truyền WAN. Không khẳng định nguyên nhân khi chưa có kết quả kiểm tra.",
+                        "commands": [
+                            "ipconfig /all",
+                            "nslookup example.com"
+                        ],
+                        "score": 0.1366,
+                        "tfidf_score": 0.1951,
+                        "keyword_score": 0.0
+                    },
+                    {
+                        "id": "NET080",
+                        "category": "DIAGNOSIS",
+                        "title": "Xác nhận kết quả sau khi khắc phục sự cố mạng",
+                        "content": "Sau khi thực hiện thao tác khắc phục, kiểm tra lại đúng dịch vụ hoặc kết nối từng gặp sự cố. So sánh kết quả trước và sau khi thay đổi. Nếu kết nối hoạt động trở lại, ghi nhận thao tác đã thực hiện và theo dõi độ ổn định. Nếu vẫn lỗi, sử dụng kết quả mới để xác định bước chẩn đoán tiếp theo. Không khẳng định thành công khi người dùng chưa xác nhận.",
+                        "commands": [],
+                        "score": 0.1104,
+                        "tfidf_score": 0.1577,
+                        "keyword_score": 0.0
+                    }
+                ],
+                "hit_at_1": true,
+                "hit_at_3": true,
+                "validation_passed": true,
+                "fallback_used": false,
+                "validation_issues": [],
+                "input_tokens": 724,
+                "generated_tokens": 56,
+                "retrieval_time": 0.0039,
+                "generation_time": 1.7413,
+                "validation_time": 0.0,
+                "total_time": 1.7472,
+                "reached_token_limit": false,
+                "manual_score": null
+            },
+            "lora": {
+                "mode": "lora",
+                "answer": "NetAI có thể tự xác nhận rằng máy tính của bạn đã kết nối Internet thành công dựa trên thông báo về kết nối đến địa chỉ IP và tên miền. Hãy kiểm tra kết nối bằng ping và truy cập một số website để kiểm tra khả năng truy cập.",
+                "original_answer": "NetAI có thể tự xác nhận rằng máy tính của bạn đã kết nối Internet thành công dựa trên thông báo về kết nối đến địa chỉ IP và tên miền. Hãy kiểm tra kết nối bằng ping và truy cập một số website để kiểm tra khả năng truy cập.",
+                "retrieved_ids": [],
+                "retrieved_knowledge": [],
+                "hit_at_1": null,
+                "hit_at_3": null,
+                "validation_passed": null,
+                "fallback_used": false,
+                "validation_issues": [],
+                "input_tokens": 338,
+                "generated_tokens": 58,
+                "retrieval_time": 0.0,
+                "generation_time": 1.7934,
+                "validation_time": 0.0,
+                "total_time": 1.7946,
+                "reached_token_limit": false,
+                "manual_score": null
+            }
+        }
+    }
+]

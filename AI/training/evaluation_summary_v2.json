@@ -1,0 +1,81 @@
+{
+    "total_samples": 24,
+    "all_samples": {
+        "base": {
+            "samples": 24,
+            "average_time_seconds": 4.3813,
+            "average_generated_tokens": 213.79,
+            "overall_tokens_per_second": 48.7962,
+            "empty_answers": 0,
+            "token_limit_reached": 15
+        },
+        "v1": {
+            "samples": 24,
+            "average_time_seconds": 2.1444,
+            "average_generated_tokens": 69.71,
+            "overall_tokens_per_second": 32.5072,
+            "empty_answers": 0,
+            "token_limit_reached": 1
+        },
+        "v2": {
+            "samples": 24,
+            "average_time_seconds": 1.8936,
+            "average_generated_tokens": 61.42,
+            "overall_tokens_per_second": 32.4337,
+            "empty_answers": 0,
+            "token_limit_reached": 0
+        }
+    },
+    "test_v1": {
+        "base": {
+            "samples": 8,
+            "average_time_seconds": 5.6316,
+            "average_generated_tokens": 255.38,
+            "overall_tokens_per_second": 45.3465,
+            "empty_answers": 0,
+            "token_limit_reached": 7
+        },
+        "v1": {
+            "samples": 8,
+            "average_time_seconds": 1.903,
+            "average_generated_tokens": 62.5,
+            "overall_tokens_per_second": 32.8431,
+            "empty_answers": 0,
+            "token_limit_reached": 0
+        },
+        "v2": {
+            "samples": 8,
+            "average_time_seconds": 1.969,
+            "average_generated_tokens": 64.0,
+            "overall_tokens_per_second": 32.5044,
+            "empty_answers": 0,
+            "token_limit_reached": 0
+        }
+    },
+    "test_v2": {
+        "base": {
+            "samples": 16,
+            "average_time_seconds": 3.7562,
+            "average_generated_tokens": 193.0,
+            "overall_tokens_per_second": 51.3822,
+            "empty_answers": 0,
+            "token_limit_reached": 8
+        },
+        "v1": {
+            "samples": 16,
+            "average_time_seconds": 2.2651,
+            "average_generated_tokens": 73.31,
+            "overall_tokens_per_second": 32.366,
+            "empty_answers": 0,
+            "token_limit_reached": 1
+        },
+        "v2": {
+            "samples": 16,
+            "average_time_seconds": 1.8559,
+            "average_generated_tokens": 60.12,
+            "overall_tokens_per_second": 32.3961,
+            "empty_answers": 0,
+            "token_limit_reached": 0
+        }
+    }
+}

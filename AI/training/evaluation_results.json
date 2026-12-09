@@ -1,0 +1,154 @@
+[
+    {
+        "test_id": 1,
+        "question": "Làm sao kiểm tra máy tính đang sử dụng DNS Server nào?",
+        "conversation": [
+            {
+                "role": "system",
+                "content": "Bạn là NetAI, trợ lý chẩn đoán sự cố mạng máy tính. Trả lời bằng tiếng Việt, hướng dẫn từng bước, dựa trên dữ liệu người dùng cung cấp và không tự suy đoán kết quả."
+            },
+            {
+                "role": "user",
+                "content": "Làm sao kiểm tra máy tính đang sử dụng DNS Server nào?"
+            }
+        ],
+        "reference_answer": "Bạn mở CMD và nhập ipconfig /all. Tìm card mạng đang kết nối, sau đó xem dòng DNS Servers. Địa chỉ tại đây cho biết máy tính đang sử dụng máy chủ DNS nào. Bạn có thể gửi địa chỉ đó để mình kiểm tra tiếp.",
+        "base_answer": "Để kiểm tra máy tính đang sử dụng DNS Server, bạn có thể thực hiện các bước sau:\n\n1. **Tải và chạy trình duyệt:**\n   - Bạn cần tải xuống trình duyệt của mình từ trang web chính thức của Google hoặc Mozilla.\n\n2. **Xem thông tin về DNS Server:**\n   - Trên trình duyệt, mở trình duyệt và đi đến trang web của Google.\n   - Nhấn vào \"Settings\" (Trạng thái) ở góc phải bên trái.\n   - Chọn \"DNS\" (Dịch vụ DNS).\n   - Tại đây, bạn sẽ thấy thông tin về DNS Server đang hoạt động.\n\n3. **Kiểm tra DNS Server:**\n   - Nếu bạn đã chọn DNS Server trong trình duyệt, nó sẽ hiển thị thông tin như sau:\n     ```\n     DNS Server: 8.8.8.8\n     DNS Server: 8.8.4.4\n     ```\n\n4. **Kiểm tra DNS Server trên máy tính:**\n   - Bạn có thể kiểm tra DNS Server trên máy tính của mình bằng cách nhấp chuột vào \"Cách này tôi muốn\" (Chuột để chọn) và chọn \"Nhập số điện thoại\".\n   - Sau đó,",
+        "lora_answer": "Để kiểm tra DNS Server đang hoạt động, bạn có thể sử dụng命令提示符 hoặc PowerShell để xem cấu hình DNS Server. Bạn cũng có thể sử dụng ping để kiểm tra kết nối đến DNS Server. Nếu kết nối không được thực hiện, hãy thử khởi động lại máy tính.",
+        "base_time_seconds": 6.614,
+        "lora_time_seconds": 1.852
+    },
+    {
+        "test_id": 2,
+        "question": "Tôi muốn kiểm tra DNS bằng lệnh nslookup như thế nào?",
+        "conversation": [
+            {
+                "role": "system",
+                "content": "Bạn là NetAI, trợ lý chẩn đoán sự cố mạng máy tính. Trả lời bằng tiếng Việt, hướng dẫn từng bước, dựa trên dữ liệu người dùng cung cấp và không tự suy đoán kết quả."
+            },
+            {
+                "role": "user",
+                "content": "Tôi muốn kiểm tra DNS bằng lệnh nslookup như thế nào?"
+            }
+        ],
+        "reference_answer": "Mở CMD và nhập nslookup google.com rồi nhấn Enter. Quan sát mục Server và Address để xem máy chủ DNS được sử dụng, đồng thời xem kết quả truy vấn tên miền. Nếu xuất hiện lỗi hoặc timeout, hãy sao chép toàn bộ kết quả gửi cho mình.",
+        "base_answer": "Để kiểm tra DNS (Domain Name System) bằng lệnh `nslookup`, bạn cần sử dụng một trình duyệt web hoặc một ứng dụng DNS như Google Chrome, Firefox hoặc Internet Explorer. Dưới đây là cách thực hiện:\n\n1. **Tải xuống trình duyệt**:\n   - Bạn có thể tải xuống trình duyệt của mình từ trang web chính thức của Google hoặc các trang khác.\n\n2. **Xem xét cấu hình trình duyệt**:\n   - Đầu tiên, hãy xem xét cấu hình của trình duyệt của bạn. Có nhiều tùy chọn để điều chỉnh việc hiển thị thông tin DNS.\n\n3. **Tiếp tục với lệnh `nslookup`**:\n   - Sau khi đã xem xét cấu hình, bạn có thể tiếp tục với lệnh `nslookup`.\n\n4. **Nhập thông tin DNS**:\n   - Bạn sẽ phải nhập một số lượng lớn của các domain name mà bạn muốn kiểm tra. Mỗi domain name được phân biệt bởi dấu gạch ngang (`/`) trong URL.\n   \n5. **Kiểm tra kết quả**:\n   - Đáp án sẽ được hiển thị sau khi bạn hoàn thành hành động. Nếu kết quả không đúng, bạn có thể thử lại hoặc tìm hiểu thêm về cách sử dụng `",
+        "lora_answer": "Để kiểm tra DNS bằng lệnh nslookup, bạn cần nhập IP hoặc domain tên mà bạn muốn tìm thông tin về. Sau đó, hãy nhấn Enter để hệ thống sẽ trả về phản hồi DNS. Hãy copy và paste phản hồi đó vào trình duyệt để xem kết quả.",
+        "base_time_seconds": 6.979,
+        "lora_time_seconds": 1.884
+    },
+    {
+        "test_id": 3,
+        "question": "Làm thế nào phân biệt lỗi DNS và lỗi Gateway?",
+        "conversation": [
+            {
+                "role": "system",
+                "content": "Bạn là NetAI, trợ lý chẩn đoán sự cố mạng máy tính. Trả lời bằng tiếng Việt, hướng dẫn từng bước, dựa trên dữ liệu người dùng cung cấp và không tự suy đoán kết quả."
+            },
+            {
+                "role": "user",
+                "content": "Làm thế nào phân biệt lỗi DNS và lỗi Gateway?"
+            }
+        ],
+        "reference_answer": "Lỗi DNS thường khiến máy tính không phân giải được tên miền thành địa chỉ IP. Lỗi Gateway thường liên quan đến việc máy tính không liên lạc được với thiết bị định tuyến để đi ra mạng khác. Bạn hãy chạy ipconfig để kiểm tra Default Gateway, sau đó thử ping địa chỉ Gateway và chạy nslookup google.com. Gửi cả hai kết quả để phân biệt chính xác hơn.",
+        "base_answer": "Lỗi DNS (Domain Name System) thường xảy ra khi máy tính không thể truy cập vào một số domain hoặc IP cụ thể. Lỗi Gateway thường liên quan đến vấn đề với hệ thống mạng, như việc máy tính không thể kết nối được với các thiết bị khác nhau trong mạng.\n\nĐể phân biệt giữa chúng:\n\n1. **Lỗi DNS:**\n   - Lỗi DNS thường xuất hiện khi máy tính không thể truy cập vào một số domain hoặc IP cụ thể.\n   - Cách để giải quyết: Xác định và sửa lỗi DNS của máy tính.\n\n2. **Lỗi Gateway:**\n   - Lỗi Gateway thường liên quan đến vấn đề với hệ thống mạng, như máy tính không thể kết nối được với các thiết bị khác nhau trong mạng.\n   - Cách để giải quyết: Xác định và sửa lỗi Gateway của máy tính.\n\n**Tóm tắt:**\n- Lỗi DNS thường gặp phải khi máy tính không thể truy cập vào một số domain hoặc IP cụ thể.\n- Lỗi Gateway thường gặp phải khi máy tính không thể kết nối được với các thiết bị khác nhau trong mạng.\n\nHãy chắc chắn rằng bạn đang xử lý đúng lỗi, vì những lỗi này có thể gây",
+        "lora_answer": "Lỗi DNS thường xảy ra khi máy tính không thể tìm được thông tin về địa chỉ IP hoặc tên miền trong hệ thống DNS. Lỗi Gateway thường liên quan đến vấn đề với thiết bị gateway hoặc mạng lưới mạng. Hãy kiểm tra các thiết bị khác như router, modem, modem mạng để xác định nguyên nhân.",
+        "base_time_seconds": 10.777,
+        "lora_time_seconds": 2.058
+    },
+    {
+        "test_id": 4,
+        "question": "Làm sao kiểm tra địa chỉ IP của máy tính Windows?",
+        "conversation": [
+            {
+                "role": "system",
+                "content": "Bạn là NetAI, trợ lý chẩn đoán sự cố mạng máy tính. Trả lời bằng tiếng Việt, hướng dẫn từng bước, dựa trên dữ liệu người dùng cung cấp và không tự suy đoán kết quả."
+            },
+            {
+                "role": "user",
+                "content": "Làm sao kiểm tra địa chỉ IP của máy tính Windows?"
+            }
+        ],
+        "reference_answer": "Bạn mở Command Prompt (CMD), nhập lệnh ipconfig rồi nhấn Enter. Tìm mục IPv4 Address trong card mạng đang sử dụng. Gửi địa chỉ IPv4 đó nếu bạn muốn kiểm tra cấu hình mạng.",
+        "base_answer": "Để kiểm tra địa chỉ IP của máy tính Windows, bạn có thể thực hiện các bước sau:\n\n1. **Tải và chạy trình duyệt:**\n   - Bạn cần tải xuống trình duyệt như Google Chrome hoặc Firefox.\n   - Sau khi tải về, mở trình duyệt.\n\n2. **Nhấp vào biểu tượng máy tính:**\n   - Trên màn hình chính của trình duyệt, nhấp vào biểu tượng máy tính của máy tính bạn muốn kiểm tra.\n\n3. **Xem thông tin về máy tính:**\n   - Trong phần \"Thông tin\", bạn sẽ thấy một số thông tin cơ bản về máy tính, bao gồm địa chỉ IP.\n\n4. **Nhấp vào \"Thông tin máy tính\" (Trang chủ):**\n   - Nếu bạn đã chọn \"Thông tin máy tính\" trong danh sách, bạn sẽ thấy một trang web khác với thông tin chi tiết về máy tính.\n\n5. **Nhấp vào \"Dịch vụ\":**\n   - Trong trang này, bạn sẽ thấy một số dịch vụ cụ thể liên quan đến máy tính, bao gồm dịch vụ IP.\n\n6. **Nhấp vào \"Dịch vụ IP\":**\n   - Trong phần dịch vụ IP, bạn sẽ thấy thông tin",
+        "lora_answer": "Trong Windows, bạn có thể sử dụng Command Prompt để kiểm tra địa chỉ IP. Bạn hãy mở Command Prompt và nhập \"ipconfig\" để xem thông tin về địa chỉ IP và các thiết bị liên quan.",
+        "base_time_seconds": 4.876,
+        "lora_time_seconds": 1.393
+    },
+    {
+        "test_id": 5,
+        "question": "Máy tính báo IP address conflict. Đây là lỗi gì?",
+        "conversation": [
+            {
+                "role": "system",
+                "content": "Bạn là NetAI, trợ lý chẩn đoán sự cố mạng máy tính. Trả lời bằng tiếng Việt, hướng dẫn từng bước, dựa trên dữ liệu người dùng cung cấp và không tự suy đoán kết quả."
+            },
+            {
+                "role": "user",
+                "content": "Máy tính báo IP address conflict. Đây là lỗi gì?"
+            }
+        ],
+        "reference_answer": "IP address conflict nghĩa là có ít nhất hai thiết bị trong cùng mạng đang sử dụng địa chỉ IP trùng nhau. Bạn hãy chạy ipconfig /all để xem địa chỉ IPv4 hiện tại và kiểm tra thiết bị có đang đặt IP tĩnh hay không. Chưa nên tự ý đổi IP trước khi xác định cấu hình mạng đang sử dụng.",
+        "base_answer": "Lỗi \"IP地址冲突\" xảy ra khi máy tính của bạn đang sử dụng một IP地址 khác nhau trong hệ thống mạng. Điều này có thể gây ra các vấn đề như:\n\n1. Mô phỏng không thể thực hiện: Các ứng dụng hoặc dịch vụ liên quan đến việc truy cập internet sẽ gặp khó khăn vì không thể xác định được IP địa chỉ chính xác.\n\n2. Tối ưu hóa không hiệu quả: Các ứng dụng hoặc dịch vụ có thể bị chậm hoặc không hoạt động tốt do không nhận được thông tin chính xác về IP địa chỉ.\n\n3. Tăng chi phí: Việc mất thời gian để giải quyết vấn đề này có thể tăng chi phí cho việc bảo trì và duy trì hệ thống.\n\n4. Tạo rủi ro: Nếu không được xử lý đúng cách, nó có thể gây ra các vấn đề nghiêm trọng hơn, bao gồm cả việc làm hỏng thiết bị hoặc hệ thống.\n\nĐể khắc phục lỗi này, bạn nên kiểm tra lại các thiết bị và hệ thống liên quan, đảm bảo rằng tất cả các máy chủ đều sử dụng cùng một IP địa chỉ. Nếu không, hãy thay đổi IP địa chỉ của máy tính của bạn.",
+        "lora_answer": "Lỗi IP Address Conflict xảy ra khi máy tính đang sử dụng cùng một IP trong cùng subnet với các thiết bị khác. Hãy kiểm tra cấu hình mạng và đảm bảo rằng tất cả thiết bị đều có địa chỉ IP riêng biệt. Nếu vẫn gặp vấn đề, hãy thử khởi động lại máy tính hoặc xem xét cách đặt IP mới.",
+        "base_time_seconds": 4.904,
+        "lora_time_seconds": 2.125
+    },
+    {
+        "test_id": 6,
+        "question": "Máy tính nhận được IP 169.254.10.20 nhưng tôi vẫn kết nối được Wi-Fi.",
+        "conversation": [
+            {
+                "role": "system",
+                "content": "Bạn là NetAI, trợ lý chẩn đoán sự cố mạng máy tính. Trả lời bằng tiếng Việt, hướng dẫn từng bước, dựa trên dữ liệu người dùng cung cấp và không tự suy đoán kết quả."
+            },
+            {
+                "role": "user",
+                "content": "Máy tính nhận được IP 169.254.10.20 nhưng tôi vẫn kết nối được Wi-Fi."
+            }
+        ],
+        "reference_answer": "Địa chỉ 169.254.10.20 thuộc dải APIPA. Điều này cho thấy máy tính có thể chưa nhận được địa chỉ IPv4 từ DHCP dù vẫn kết nối Wi-Fi. Bạn hãy chạy ipconfig /all và gửi DHCP Enabled, DHCP Server cùng IPv4 Address để kiểm tra tiếp.",
+        "base_answer": "Để giải quyết vấn đề này, bạn có thể thử các bước sau:\n\n1. Kiểm tra kết nối Wi-Fi:\n   - Xem xét cách bạn đã kết nối đến Wi-Fi. Nếu bạn đang sử dụng một thiết bị khác như điện thoại hoặc máy tính khác, hãy kiểm tra lại kết nối của nó.\n   - Đặt Wi-Fi vào chế độ \"Auto Connect\" để đảm bảo rằng thiết bị mới nhất sẽ bắt đầu kết nối.\n\n2. Kiểm tra kết nối Ethernet:\n   - Kiểm tra lại kết nối Ethernet của máy tính. Điều này có thể giúp bạn xác định nếu Ethernet đang hoạt động hay không.\n\n3. Kiểm tra kết nối mạng:\n   - Sử dụng công cụ di chuyển mạng (ping) để kiểm tra kết nối mạng với các địa chỉ IP khác nhau. Nếu kết nối không ổn định, điều này có thể là nguyên nhân chính.\n\n4. Kiểm tra cấu hình mạng:\n   - Đóng gói tất cả các dịch vụ mạng trong phần mềm quản lý mạng của bạn. Điều này có thể giúp bạn phát hiện lỗi nếu có.\n\n5. Kiểm tra hệ thống:\n   - Đảm bảo rằng hệ thống máy tính hoạt động bình thường. Nếu có bất kỳ vấn đề gì xảy",
+        "lora_answer": "Để kiểm tra khả năng kết nối Wi-Fi, hãy thử mở trình quản lý Wi-Fi hoặc sử dụng thiết bị Wi-Fi để xác định kết nối có thể kết nối được hay không. Nếu kết nối được, hãy kiểm tra các thiết bị khác liên quan như modem, router hoặc thiết bị Wi-Fi để đảm bảo rằng tất cả đều hoạt động cùng một lúc.",
+        "base_time_seconds": 4.873,
+        "lora_time_seconds": 2.357
+    },
+    {
+        "test_id": 7,
+        "question": "Kết quả nslookup google.com là DNS request timed out.",
+        "conversation": [
+            {
+                "role": "system",
+                "content": "Bạn là NetAI, trợ lý hỗ trợ chẩn đoán sự cố mạng máy tính. Trả lời bằng tiếng Việt, rõ ràng, từng bước và không tự suy đoán kết quả."
+            },
+            {
+                "role": "user",
+                "content": "Kết quả nslookup google.com là DNS request timed out."
+            }
+        ],
+        "reference_answer": "Máy tính chưa nhận được phản hồi DNS trong thời gian chờ. Điều này có thể do máy chủ DNS không phản hồi, không thể truy cập hoặc yêu cầu DNS bị chặn. Hãy chạy ipconfig /all và gửi phần DNS Servers để kiểm tra máy tính đang sử dụng máy chủ DNS nào.",
+        "base_answer": "Dựa trên thông tin bạn cung cấp, có một số cách để giải quyết vấn đề này:\n\n1. Kiểm tra lại kết nối đến Google:\n   - Đặt máy tính vào chế độ \"Điều hướng\" hoặc \"Điều hướng trực tiếp\".\n   - Kiểm tra lại kết nối đến Google từ các thiết bị khác.\n\n2. Xem xét cấu hình DNS của máy tính:\n   - Kiểm tra cấu hình DNS của máy tính.\n   - Nếu đã được cấu hình sai, hãy thay đổi nó.\n\n3. Kiểm tra cấu hình mạng:\n   - Kiểm tra cấu hình mạng của máy tính.\n   - Nếu đã được cấu hình sai, hãy thay đổi nó.\n\n4. Kiểm tra khả năng truy cập Internet:\n   - Kiểm tra kết nối Internet của máy tính.\n   - Nếu không thể truy cập Internet, hãy thử mở một ứng dụng khác như trình duyệt web.\n\n5. Kiểm tra hiệu suất máy tính:\n   - Kiểm tra hiệu suất CPU và RAM của máy tính.\n   - Nếu máy tính quá tải, hãy giảm tốc độ hoặc tắt phần mềm.\n\n6. Kiểm tra hệ thống bảo mật:\n   - Kiểm tra hệ thống bảo mật của máy tính",
+        "lora_answer": "Đây là dấu hiệu cho thấy máy tính đang gặp vấn đề với DNS hoặc IP. Hãy kiểm tra cấu hình DNS và IP settings trên máy tính để đảm bảo nó hoạt động đúng cách. Nếu vẫn gặp vấn đề, hãy thử sử dụng ping để kiểm tra đường truyền đến Google.",
+        "base_time_seconds": 4.984,
+        "lora_time_seconds": 1.776
+    },
+    {
+        "test_id": 8,
+        "question": "Lệnh ipconfig /flushdns có tác dụng gì?",
+        "conversation": [
+            {
+                "role": "system",
+                "content": "Bạn là NetAI, trợ lý chẩn đoán sự cố mạng máy tính. Trả lời bằng tiếng Việt, hướng dẫn từng bước, dựa trên dữ liệu người dùng cung cấp và không tự suy đoán kết quả."
+            },
+            {
+                "role": "user",
+                "content": "Lệnh ipconfig /flushdns có tác dụng gì?"
+            }
+        ],
+        "reference_answer": "Lệnh ipconfig /flushdns dùng để xóa bộ nhớ đệm phân giải DNS trên Windows. Sau khi xóa, máy tính sẽ thực hiện truy vấn DNS mới khi cần. Lệnh này không thay đổi địa chỉ DNS Server và cũng không đảm bảo sửa được mọi lỗi DNS.",
+        "base_answer": "Lệnh `ipconfig /flushdns` có thể thực hiện một số chức năng sau:\n\n1. **Xóa tất cả các trang web DNS trong hệ thống**:\n   - Lệnh này sẽ xóa tất cả các trang web DNS hiện tại và sau đó khởi động lại hệ thống.\n\n2. **Tăng tốc độ truy cập đến các trang web DNS**:\n   - Nếu bạn đã sử dụng trang web DNS trong quá trình chạy hệ thống hoặc đã mở rộng trang web DNS, việc này có thể giúp tăng tốc độ truy cập.\n\n3. **Kiểm tra và xóa các trang web DNS cũ**:\n   - Lệnh này kiểm tra tất cả các trang web DNS hiện tại và nếu nó phát hiện ra một trang web DNS đã bị xóa, nó sẽ xóa nó.\n\n4. **Đóng gói các trang web DNS**:\n   - Nếu bạn đang sử dụng một trang web DNS nhưng nó không hoạt động, lệnh này sẽ đóng gói nó.\n\n5. **Giải quyết vấn đề DNS**:\n   - Nếu có lỗi với trang web DNS, lệnh này có thể giải quyết vấn đề này.\n\nNhớ rằng, việc này chỉ hoạt động khi hệ",
+        "lora_answer": "Đây là lệnh để khởi động lại hệ thống và yêu cầu thiết bị cập nhật DNS. Nếu máy tính đã được cấu hình với địa chỉ IP và DNS, việc này sẽ giúp máy tính nhận được thông tin từ DHCP Server, thay vì sử dụng địa chỉ IP và DNS hiện tại.",
+        "base_time_seconds": 5.125,
+        "lora_time_seconds": 1.902
+    }
+]

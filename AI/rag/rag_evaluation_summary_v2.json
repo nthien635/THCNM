@@ -1,0 +1,56 @@
+{
+    "total_questions": 20,
+    "completed_questions": 20,
+    "total_runs": 60,
+    "evaluation_time_seconds": 110.9323,
+    "summary": {
+        "lora": {
+            "total_questions": 20,
+            "average_total_time": 1.7975,
+            "average_retrieval_time": 0.0,
+            "average_generation_time": 1.7962,
+            "average_validation_time": 0.0,
+            "average_input_tokens": 340.95,
+            "average_generated_tokens": 54.5,
+            "fallback_count": 0,
+            "empty_original_answers": 0,
+            "token_limit_count": 0,
+            "hit_at_1": null,
+            "hit_at_3": null,
+            "fallback_rate": null,
+            "validator_pass_count": null
+        },
+        "lora_rag": {
+            "total_questions": 20,
+            "average_total_time": 1.7564,
+            "average_retrieval_time": 0.0038,
+            "average_generation_time": 1.7507,
+            "average_validation_time": 0.0,
+            "average_input_tokens": 659.35,
+            "average_generated_tokens": 55.15,
+            "fallback_count": 0,
+            "empty_original_answers": 0,
+            "token_limit_count": 0,
+            "hit_at_1": 100.0,
+            "hit_at_3": 100.0,
+            "fallback_rate": null,
+            "validator_pass_count": null
+        },
+        "lora_rag_validation": {
+            "total_questions": 20,
+            "average_total_time": 1.979,
+            "average_retrieval_time": 0.004,
+            "average_generation_time": 1.973,
+            "average_validation_time": 0.00011,
+            "average_input_tokens": 659.35,
+            "average_generated_tokens": 55.15,
+            "fallback_count": 5,
+            "empty_original_answers": 0,
+            "token_limit_count": 0,
+            "hit_at_1": 100.0,
+            "hit_at_3": 100.0,
+            "fallback_rate": 25.0,
+            "validator_pass_count": 15
+        }
+    }
+}

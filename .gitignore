@@ -1,0 +1,41 @@
+# Python environments
+.venv/
+.venv_qlora/
+venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Model weights
+model/
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.gguf
+checkpoint*/
+smoke*/
+
+# Private configuration
+.env
+.env.*
+!.env.example
+database.php
+*.pem
+*.key
+
+# Database
+*.sql
+!database/schema.sql
+
+# Archives and logs
+*.zip
+*.rar
+*.log
+
+# IDE
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store

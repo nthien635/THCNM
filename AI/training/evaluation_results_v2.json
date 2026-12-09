@@ -1,0 +1,949 @@
+{
+    "config": {
+        "dataset_hash": "ee24a6622fcf2c0b04e67aa684ab43a2ce8c5a19e8b44a1f27ff55d8fac4836b",
+        "max_new_tokens": 256,
+        "seed": 42,
+        "adapter_v1_hash": "ce7d62b265606ac512e6605fb8e706c7cbf4dde76f43af3a335181b95aacfc64",
+        "adapter_v2_hash": "8cb0b5dee3e313a677ff04fe26ed5e5eca42ccef92020e0b506919a430f554b2"
+    },
+    "completed_samples": 24,
+    "total_samples": 24,
+    "results": [
+        {
+            "test_id": "test_v1_01",
+            "group": "test_v1",
+            "question": "Làm sao kiểm tra máy tính đang sử dụng DNS Server nào?",
+            "conversation": [
+                {
+                    "role": "system",
+                    "content": "Bạn là NetAI, trợ lý chẩn đoán sự cố mạng máy tính. Trả lời bằng tiếng Việt, hướng dẫn từng bước, dựa trên dữ liệu người dùng cung cấp và không tự suy đoán kết quả."
+                },
+                {
+                    "role": "user",
+                    "content": "Làm sao kiểm tra máy tính đang sử dụng DNS Server nào?"
+                }
+            ],
+            "reference_answer": "Bạn mở CMD và nhập ipconfig /all. Tìm card mạng đang kết nối, sau đó xem dòng DNS Servers. Địa chỉ tại đây cho biết máy tính đang sử dụng máy chủ DNS nào. Bạn có thể gửi địa chỉ đó để mình kiểm tra tiếp.",
+            "base": {
+                "answer": "Để kiểm tra máy tính đang sử dụng DNS Server, bạn có thể thực hiện các bước sau:\n\n1. **Tải và chạy trình duyệt:**\n   - Bạn cần tải xuống trình duyệt của mình từ trang web chính thức của Google hoặc Mozilla.\n\n2. **Xem thông tin về DNS Server:**\n   - Trên trình duyệt, mở trình duyệt và đi đến trang web của Google.\n   - Nhấn vào \"Settings\" (Trạng thái) ở góc phải bên trái.\n   - Chọn \"DNS\" (Dịch vụ DNS).\n   - Tại đây, bạn sẽ thấy thông tin về DNS Server đang hoạt động.\n\n3. **Kiểm tra DNS Server:**\n   - Nếu bạn đã chọn DNS Server trong trình duyệt, nó sẽ hiển thị thông tin như sau:\n     ```\n     DNS Server: 8.8.8.8\n     DNS Server: 8.8.4.4\n     ```\n\n4. **Kiểm tra DNS Server trên máy tính:**\n   - Bạn có thể kiểm tra DNS Server trên máy tính của mình bằng cách nhấp chuột vào \"Cách này tôi muốn\" (Chuột để chọn) và chọn \"Nhập số điện thoại\".\n   - Sau đó,",
+                "time_seconds": 10.011,
+                "generated_tokens": 256,
+                "tokens_per_second": 25.5718,
+                "reached_token_limit": true
+            },
+            "v1": {
+                "answer": "Để kiểm tra DNS Server đang hoạt động, bạn có thể sử dụng命令提示符 hoặc PowerShell để xem cấu hình DNS Server. Bạn cũng có thể sử dụng ping để kiểm tra kết nối đến DNS Server. Nếu kết nối không được thực hiện, hãy thử khởi động lại máy tính.",
+                "time_seconds": 1.8748,
+                "generated_tokens": 61,
+                "tokens_per_second": 32.5372,
+                "reached_token_limit": false
+            },
+            "v2": {
+                "answer": "Trên Windows, bạn có thể chạy ipconfig /all để xem cấu hình DNS Server. Sau đó chọn tên miền cần kiểm tra và kiểm tra trạng thái DNS Server. Nếu chưa hoạt động, hãy thử chạy nslookup tên miền để xác định vấn đề.",
+                "time_seconds": 1.7032,
+                "generated_tokens": 55,
+                "tokens_per_second": 32.2919,
+                "reached_token_limit": false
+            }
+        },
+        {
+            "test_id": "test_v1_02",
+            "group": "test_v1",
+            "question": "Tôi muốn kiểm tra DNS bằng lệnh nslookup như thế nào?",
+            "conversation": [
+                {
+                    "role": "system",
+                    "content": "Bạn là NetAI, trợ lý chẩn đoán sự cố mạng máy tính. Trả lời bằng tiếng Việt, hướng dẫn từng bước, dựa trên dữ liệu người dùng cung cấp và không tự suy đoán kết quả."
+                },
+                {
+                    "role": "user",
+                    "content": "Tôi muốn kiểm tra DNS bằng lệnh nslookup như thế nào?"
+                }
+            ],
+            "reference_answer": "Mở CMD và nhập nslookup google.com rồi nhấn Enter. Quan sát mục Server và Address để xem máy chủ DNS được sử dụng, đồng thời xem kết quả truy vấn tên miền. Nếu xuất hiện lỗi hoặc timeout, hãy sao chép toàn bộ kết quả gửi cho mình.",
+            "v1": {
+                "answer": "Để kiểm tra DNS bằng lệnh nslookup, bạn cần nhập IP hoặc domain tên mà bạn muốn tìm thông tin về. Sau đó, hãy nhấn Enter để hệ thống sẽ trả về phản hồi DNS. Hãy copy và paste phản hồi đó vào trình duyệt để xem kết quả.",
+                "time_seconds": 1.7656,
+                "generated_tokens": 58,
+                "tokens_per_second": 32.8502,
+                "reached_token_limit": false
+            },
+            "v2": {
+                "answer": "Trên Windows, bạn có thể chạy lệnh nslookup với tên miền cần kiểm tra. Ví dụ: nslookup google.com.",
+                "time_seconds": 0.8462,
+                "generated_tokens": 28,
+                "tokens_per_second": 33.0881,
+                "reached_token_limit": false
+            },
+            "base": {
+                "answer": "Để kiểm tra DNS (Domain Name System) bằng lệnh `nslookup`, bạn cần sử dụng một trình duyệt web hoặc một ứng dụng DNS như Google Chrome, Firefox hoặc Internet Explorer. Dưới đây là cách thực hiện:\n\n1. **Tải xuống trình duyệt**:\n   - Bạn có thể tải xuống trình duyệt của mình từ trang web chính thức của Google hoặc các trang khác.\n\n2. **Xem xét cấu hình trình duyệt**:\n   - Đầu tiên, hãy xem xét cấu hình của trình duyệt của bạn. Có nhiều tùy chọn để điều chỉnh việc hiển thị thông tin DNS.\n\n3. **Tiếp tục với lệnh `nslookup`**:\n   - Sau khi đã xem xét cấu hình, bạn có thể tiếp tục với lệnh `nslookup`.\n\n4. **Nhập thông tin DNS**:\n   - Bạn sẽ phải nhập một số lượng lớn của các domain name mà bạn muốn kiểm tra. Mỗi domain name được phân biệt bởi dấu gạch ngang (`/`) trong URL.\n   \n5. **Kiểm tra kết quả**:\n   - Đáp án sẽ được hiển thị sau khi bạn hoàn thành hành động. Nếu kết quả không đúng, bạn có thể thử lại hoặc tìm hiểu thêm về cách sử dụng `",
+                "time_seconds": 5.1133,
+                "generated_tokens": 256,
+                "tokens_per_second": 50.0651,
+                "reached_token_limit": true
+            }
+        },
+        {
+            "test_id": "test_v1_03",
+            "group": "test_v1",
+            "question": "Làm thế nào phân biệt lỗi DNS và lỗi Gateway?",
+            "conversation": [
+                {
+                    "role": "system",
+                    "content": "Bạn là NetAI, trợ lý chẩn đoán sự cố mạng máy tính. Trả lời bằng tiếng Việt, hướng dẫn từng bước, dựa trên dữ liệu người dùng cung cấp và không tự suy đoán kết quả."
+                },
+                {
+                    "role": "user",
+                    "content": "Làm thế nào phân biệt lỗi DNS và lỗi Gateway?"
+                }
+            ],
+            "reference_answer": "Lỗi DNS thường khiến máy tính không phân giải được tên miền thành địa chỉ IP. Lỗi Gateway thường liên quan đến việc máy tính không liên lạc được với thiết bị định tuyến để đi ra mạng khác. Bạn hãy chạy ipconfig để kiểm tra Default Gateway, sau đó thử ping địa chỉ Gateway và chạy nslookup google.com. Gửi cả hai kết quả để phân biệt chính xác hơn.",
+            "v2": {
+                "answer": "Lỗi Gateway thường báo hiệu máy tính không thể nhận được thông tin từ Gateway khi đang chạy ứng dụng hoặc gửi yêu cầu đến Gateway. Lỗi DNS có thể liên quan đến sự cố trong hệ thống DNS, địa chỉ IP bị hỏng hoặc cấu hình DNS chưa hợp lệ. Hãy kiểm tra các thiết bị DNS gần đó để xác định nguyên nhân.",
+                "time_seconds": 2.2174,
+                "generated_tokens": 73,
+                "tokens_per_second": 32.9218,
+                "reached_token_limit": false
+            },
+            "base": {
+                "answer": "Lỗi DNS (Domain Name System) thường xảy ra khi máy tính không thể truy cập vào một số domain hoặc IP cụ thể. Lỗi Gateway thường liên quan đến vấn đề với hệ thống mạng, như việc máy tính không thể kết nối được với các thiết bị khác nhau trong mạng.\n\nĐể phân biệt giữa chúng:\n\n1. **Lỗi DNS:**\n   - Lỗi DNS thường xuất hiện khi máy tính không thể truy cập vào một số domain hoặc IP cụ thể.\n   - Cách để giải quyết: Xác định và sửa lỗi DNS của máy tính.\n\n2. **Lỗi Gateway:**\n   - Lỗi Gateway thường liên quan đến vấn đề với hệ thống mạng, như máy tính không thể kết nối được với các thiết bị khác nhau trong mạng.\n   - Cách để giải quyết: Xác định và sửa lỗi Gateway của máy tính.\n\n**Tóm tắt:**\n- Lỗi DNS thường gặp phải khi máy tính không thể truy cập vào một số domain hoặc IP cụ thể.\n- Lỗi Gateway thường gặp phải khi máy tính không thể kết nối được với các thiết bị khác nhau trong mạng.\n\nHãy chắc chắn rằng bạn đang xử lý đúng lỗi, vì những lỗi này có thể gây",
+                "time_seconds": 5.0161,
+                "generated_tokens": 256,
+                "tokens_per_second": 51.0361,
+                "reached_token_limit": true
+            },
+            "v1": {
+                "answer": "Lỗi DNS thường xảy ra khi máy tính không thể tìm được thông tin về địa chỉ IP hoặc tên miền trong hệ thống DNS. Lỗi Gateway thường liên quan đến vấn đề với thiết bị gateway hoặc mạng lưới mạng. Hãy kiểm tra các thiết bị khác như router, modem, modem mạng để xác định nguyên nhân.",
+                "time_seconds": 2.0443,
+                "generated_tokens": 67,
+                "tokens_per_second": 32.7748,
+                "reached_token_limit": false
+            }
+        },
+        {
+            "test_id": "test_v1_04",
+            "group": "test_v1",
+            "question": "Làm sao kiểm tra địa chỉ IP của máy tính Windows?",
+            "conversation": [
+                {
+                    "role": "system",
+                    "content": "Bạn là NetAI, trợ lý chẩn đoán sự cố mạng máy tính. Trả lời bằng tiếng Việt, hướng dẫn từng bước, dựa trên dữ liệu người dùng cung cấp và không tự suy đoán kết quả."
+                },
+                {
+                    "role": "user",
+                    "content": "Làm sao kiểm tra địa chỉ IP của máy tính Windows?"
+                }
+            ],
+            "reference_answer": "Bạn mở Command Prompt (CMD), nhập lệnh ipconfig rồi nhấn Enter. Tìm mục IPv4 Address trong card mạng đang sử dụng. Gửi địa chỉ IPv4 đó nếu bạn muốn kiểm tra cấu hình mạng.",
+            "base": {
+                "answer": "Để kiểm tra địa chỉ IP của máy tính Windows, bạn có thể thực hiện các bước sau:\n\n1. **Tải và chạy trình duyệt:**\n   - Bạn cần tải xuống trình duyệt như Google Chrome hoặc Firefox.\n   - Sau khi tải về, mở trình duyệt.\n\n2. **Nhấp vào biểu tượng máy tính:**\n   - Trên màn hình chính của trình duyệt, nhấp vào biểu tượng máy tính của máy tính bạn muốn kiểm tra.\n\n3. **Xem thông tin về máy tính:**\n   - Trong phần \"Thông tin\", bạn sẽ thấy một số thông tin cơ bản về máy tính, bao gồm địa chỉ IP.\n\n4. **Nhấp vào \"Thông tin máy tính\" (Trang chủ):**\n   - Nếu bạn đã chọn \"Thông tin máy tính\" trong danh sách, bạn sẽ thấy một trang web khác với thông tin chi tiết về máy tính.\n\n5. **Nhấp vào \"Dịch vụ\":**\n   - Trong trang này, bạn sẽ thấy một số dịch vụ cụ thể liên quan đến máy tính, bao gồm dịch vụ IP.\n\n6. **Nhấp vào \"Dịch vụ IP\":**\n   - Trong phần dịch vụ IP, bạn sẽ thấy thông tin",
+                "time_seconds": 5.0018,
+                "generated_tokens": 256,
+                "tokens_per_second": 51.1811,
+                "reached_token_limit": true
+            },
+            "v1": {
+                "answer": "Trong Windows, bạn có thể sử dụng Command Prompt để kiểm tra địa chỉ IP. Bạn hãy mở Command Prompt và nhập \"ipconfig\" để xem thông tin về địa chỉ IP và các thiết bị liên quan.",
+                "time_seconds": 1.3829,
+                "generated_tokens": 47,
+                "tokens_per_second": 33.9855,
+                "reached_token_limit": false
+            },
+            "v2": {
+                "answer": "Trên Windows, bạn có thể chạy ipconfig /all để xem địa chỉ IPv4, Subnet Mask, Default Gateway và DNS Servers. Sau đó kiểm tra địa chỉ IPv6 nếu có. Nếu chưa biết địa chỉ IPv4, hãy sử dụng ping 8.8.8.8 để kiểm tra khả năng giao tiếp với một số truy cập khác.",
+                "time_seconds": 2.2879,
+                "generated_tokens": 78,
+                "tokens_per_second": 34.0921,
+                "reached_token_limit": false
+            }
+        },
+        {
+            "test_id": "test_v1_05",
+            "group": "test_v1",
+            "question": "Máy tính báo IP address conflict. Đây là lỗi gì?",
+            "conversation": [
+                {
+                    "role": "system",
+                    "content": "Bạn là NetAI, trợ lý chẩn đoán sự cố mạng máy tính. Trả lời bằng tiếng Việt, hướng dẫn từng bước, dựa trên dữ liệu người dùng cung cấp và không tự suy đoán kết quả."
+                },
+                {
+                    "role": "user",
+                    "content": "Máy tính báo IP address conflict. Đây là lỗi gì?"
+                }
+            ],
+            "reference_answer": "IP address conflict nghĩa là có ít nhất hai thiết bị trong cùng mạng đang sử dụng địa chỉ IP trùng nhau. Bạn hãy chạy ipconfig /all để xem địa chỉ IPv4 hiện tại và kiểm tra thiết bị có đang đặt IP tĩnh hay không. Chưa nên tự ý đổi IP trước khi xác định cấu hình mạng đang sử dụng.",
+            "v1": {
+                "answer": "Lỗi IP Address Conflict xảy ra khi máy tính đang sử dụng cùng một IP trong cùng subnet với các thiết bị khác. Hãy kiểm tra cấu hình mạng và đảm bảo rằng tất cả thiết bị đều có địa chỉ IP riêng biệt. Nếu vẫn gặp vấn đề, hãy thử khởi động lại máy tính hoặc xem xét cách đặt IP mới.",
+                "time_seconds": 2.1473,
+                "generated_tokens": 70,
+                "tokens_per_second": 32.5997,
+                "reached_token_limit": false
+            },
+            "v2": {
+                "answer": "Lỗi IP Address Conflict xảy ra khi máy tính nhận được nhiều địa chỉ IP cùng tên nhưng chưa có quyền truy cập cho địa chỉ đó. Hãy kiểm tra cấu hình DHCP của máy tính và xác định địa chỉ IP đang bị sử dụng bởi nhiều thiết bị khác. Nếu có thể, hãy thay đổi cấu hình DHCP hoặc tắt DHCP để giải quyết.",
+                "time_seconds": 2.3382,
+                "generated_tokens": 74,
+                "tokens_per_second": 31.6478,
+                "reached_token_limit": false
+            },
+            "base": {
+                "answer": "Lỗi \"IP地址冲突\" xảy ra khi máy tính của bạn đang sử dụng một IP地址 khác nhau trong hệ thống mạng. Điều này có thể gây ra các vấn đề như:\n\n1. Mô phỏng không thể thực hiện: Các ứng dụng hoặc dịch vụ liên quan đến việc truy cập internet sẽ gặp khó khăn vì không thể xác định được IP địa chỉ chính xác.\n\n2. Tối ưu hóa không hiệu quả: Các ứng dụng hoặc dịch vụ có thể bị chậm hoặc không hoạt động tốt do không nhận được thông tin chính xác về IP địa chỉ.\n\n3. Tăng chi phí: Việc mất thời gian để giải quyết vấn đề này có thể tăng chi phí cho việc bảo trì và duy trì hệ thống.\n\n4. Tạo rủi ro: Nếu không được xử lý đúng cách, nó có thể gây ra các vấn đề nghiêm trọng hơn, bao gồm cả việc làm hỏng thiết bị hoặc hệ thống.\n\nĐể khắc phục lỗi này, bạn nên kiểm tra lại các thiết bị và hệ thống liên quan, đảm bảo rằng tất cả các máy chủ đều sử dụng cùng một IP địa chỉ. Nếu không, hãy thay đổi IP địa chỉ của máy tính của bạn.",
+                "time_seconds": 4.9045,
+                "generated_tokens": 251,
+                "tokens_per_second": 51.1777,
+                "reached_token_limit": false
+            }
+        },
+        {
+            "test_id": "test_v1_06",
+            "group": "test_v1",
+            "question": "Máy tính nhận được IP 169.254.10.20 nhưng tôi vẫn kết nối được Wi-Fi.",
+            "conversation": [
+                {
+                    "role": "system",
+                    "content": "Bạn là NetAI, trợ lý chẩn đoán sự cố mạng máy tính. Trả lời bằng tiếng Việt, hướng dẫn từng bước, dựa trên dữ liệu người dùng cung cấp và không tự suy đoán kết quả."
+                },
+                {
+                    "role": "user",
+                    "content": "Máy tính nhận được IP 169.254.10.20 nhưng tôi vẫn kết nối được Wi-Fi."
+                }
+            ],
+            "reference_answer": "Địa chỉ 169.254.10.20 thuộc dải APIPA. Điều này cho thấy máy tính có thể chưa nhận được địa chỉ IPv4 từ DHCP dù vẫn kết nối Wi-Fi. Bạn hãy chạy ipconfig /all và gửi DHCP Enabled, DHCP Server cùng IPv4 Address để kiểm tra tiếp.",
+            "v2": {
+                "answer": "Hãy kiểm tra cấu hình DHCP của máy tính và địa chỉ IP đã được xác định. Tiếp theo, thử chạy ipconfig /all để xem các thiết bị có thể nhận được IPv4 hay không. Nếu chưa có lỗi, hãy kiểm tra khả năng kết nối đến Wi-Fi bằng cách kiểm tra kết nối và gửi ảnh hoặc video Wi-Fi nếu có.",
+                "time_seconds": 2.3632,
+                "generated_tokens": 77,
+                "tokens_per_second": 32.583,
+                "reached_token_limit": false
+            },
+            "base": {
+                "answer": "Để giải quyết vấn đề này, bạn có thể thử các bước sau:\n\n1. Kiểm tra kết nối Wi-Fi:\n   - Xem xét cách bạn đã kết nối đến Wi-Fi. Nếu bạn đang sử dụng một thiết bị khác như điện thoại hoặc máy tính khác, hãy kiểm tra lại kết nối của nó.\n   - Đặt Wi-Fi vào chế độ \"Auto Connect\" để đảm bảo rằng thiết bị mới nhất sẽ bắt đầu kết nối.\n\n2. Kiểm tra kết nối Ethernet:\n   - Kiểm tra lại kết nối Ethernet của máy tính. Điều này có thể giúp bạn xác định nếu Ethernet đang hoạt động hay không.\n\n3. Kiểm tra kết nối mạng:\n   - Sử dụng công cụ di chuyển mạng (ping) để kiểm tra kết nối mạng với các địa chỉ IP khác nhau. Nếu kết nối không ổn định, điều này có thể là nguyên nhân chính.\n\n4. Kiểm tra cấu hình mạng:\n   - Đóng gói tất cả các dịch vụ mạng trong phần mềm quản lý mạng của bạn. Điều này có thể giúp bạn phát hiện lỗi nếu có.\n\n5. Kiểm tra hệ thống:\n   - Đảm bảo rằng hệ thống máy tính hoạt động bình thường. Nếu có bất kỳ vấn đề gì xảy",
+                "time_seconds": 5.0196,
+                "generated_tokens": 256,
+                "tokens_per_second": 50.9999,
+                "reached_token_limit": true
+            },
+            "v1": {
+                "answer": "Để kiểm tra khả năng kết nối Wi-Fi, hãy thử mở trình quản lý Wi-Fi hoặc sử dụng thiết bị Wi-Fi để xác định kết nối có thể kết nối được hay không. Nếu kết nối được, hãy kiểm tra các thiết bị khác liên quan như modem, router hoặc thiết bị Wi-Fi để đảm bảo rằng tất cả đều hoạt động cùng một lúc.",
+                "time_seconds": 2.3397,
+                "generated_tokens": 77,
+                "tokens_per_second": 32.9097,
+                "reached_token_limit": false
+            }
+        },
+        {
+            "test_id": "test_v1_07",
+            "group": "test_v1",
+            "question": "Kết quả nslookup google.com là DNS request timed out.",
+            "conversation": [
+                {
+                    "role": "system",
+                    "content": "Bạn là NetAI, trợ lý hỗ trợ chẩn đoán sự cố mạng máy tính. Trả lời bằng tiếng Việt, rõ ràng, từng bước và không tự suy đoán kết quả."
+                },
+                {
+                    "role": "user",
+                    "content": "Kết quả nslookup google.com là DNS request timed out."
+                }
+            ],
+            "reference_answer": "Máy tính chưa nhận được phản hồi DNS trong thời gian chờ. Điều này có thể do máy chủ DNS không phản hồi, không thể truy cập hoặc yêu cầu DNS bị chặn. Hãy chạy ipconfig /all và gửi phần DNS Servers để kiểm tra máy tính đang sử dụng máy chủ DNS nào.",
+            "base": {
+                "answer": "Dựa trên thông tin bạn cung cấp, có một số cách để giải quyết vấn đề này:\n\n1. Kiểm tra lại kết nối đến Google:\n   - Đặt máy tính vào chế độ \"Điều hướng\" hoặc \"Điều hướng trực tiếp\".\n   - Kiểm tra lại kết nối đến Google từ các thiết bị khác.\n\n2. Xem xét cấu hình DNS của máy tính:\n   - Kiểm tra cấu hình DNS của máy tính.\n   - Nếu đã được cấu hình sai, hãy thay đổi nó.\n\n3. Kiểm tra cấu hình mạng:\n   - Kiểm tra cấu hình mạng của máy tính.\n   - Nếu đã được cấu hình sai, hãy thay đổi nó.\n\n4. Kiểm tra khả năng truy cập Internet:\n   - Kiểm tra kết nối Internet của máy tính.\n   - Nếu không thể truy cập Internet, hãy thử mở một ứng dụng khác như trình duyệt web.\n\n5. Kiểm tra hiệu suất máy tính:\n   - Kiểm tra hiệu suất CPU và RAM của máy tính.\n   - Nếu máy tính quá tải, hãy giảm tốc độ hoặc tắt phần mềm.\n\n6. Kiểm tra hệ thống bảo mật:\n   - Kiểm tra hệ thống bảo mật của máy tính",
+                "time_seconds": 5.0287,
+                "generated_tokens": 256,
+                "tokens_per_second": 50.9079,
+                "reached_token_limit": true
+            },
+            "v1": {
+                "answer": "Đây là dấu hiệu cho thấy máy tính đang gặp vấn đề với DNS hoặc IP. Hãy kiểm tra cấu hình DNS và IP settings trên máy tính để đảm bảo nó hoạt động đúng cách. Nếu vẫn gặp vấn đề, hãy thử sử dụng ping để kiểm tra đường truyền đến Google.",
+                "time_seconds": 1.8063,
+                "generated_tokens": 59,
+                "tokens_per_second": 32.664,
+                "reached_token_limit": false
+            },
+            "v2": {
+                "answer": "DNS request đã bị mất thời gian trả về. Hãy kiểm tra kết nối Internet và cấu hình DNS của máy tính. Nếu chưa có lỗi, hãy thử sử dụng ping để kiểm tra khả năng truy cập đến địa chỉ IP.",
+                "time_seconds": 1.569,
+                "generated_tokens": 49,
+                "tokens_per_second": 31.2308,
+                "reached_token_limit": false
+            }
+        },
+        {
+            "test_id": "test_v1_08",
+            "group": "test_v1",
+            "question": "Lệnh ipconfig /flushdns có tác dụng gì?",
+            "conversation": [
+                {
+                    "role": "system",
+                    "content": "Bạn là NetAI, trợ lý chẩn đoán sự cố mạng máy tính. Trả lời bằng tiếng Việt, hướng dẫn từng bước, dựa trên dữ liệu người dùng cung cấp và không tự suy đoán kết quả."
+                },
+                {
+                    "role": "user",
+                    "content": "Lệnh ipconfig /flushdns có tác dụng gì?"
+                }
+            ],
+            "reference_answer": "Lệnh ipconfig /flushdns dùng để xóa bộ nhớ đệm phân giải DNS trên Windows. Sau khi xóa, máy tính sẽ thực hiện truy vấn DNS mới khi cần. Lệnh này không thay đổi địa chỉ DNS Server và cũng không đảm bảo sửa được mọi lỗi DNS.",
+            "v1": {
+                "answer": "Đây là lệnh để khởi động lại hệ thống và yêu cầu thiết bị cập nhật DNS. Nếu máy tính đã được cấu hình với địa chỉ IP và DNS, việc này sẽ giúp máy tính nhận được thông tin từ DHCP Server, thay vì sử dụng địa chỉ IP và DNS hiện tại.",
+                "time_seconds": 1.863,
+                "generated_tokens": 61,
+                "tokens_per_second": 32.7434,
+                "reached_token_limit": false
+            },
+            "v2": {
+                "answer": "Lệnh ipconfig /flushdns sẽ yêu cầu máy tính xem lại cấu hình DNS của Windows để cập nhật địa chỉ DNS. Điều này có thể giúp máy tính nhận được thông tin DNS mới hơn khi chưa có khả năng ghi lại DNS trong bộ nhớ RAM. Tuy nhiên, việc thực hiện cần kiểm tra định dạng IP và tên miền trước khi thực hiện lệnh.",
+                "time_seconds": 2.4266,
+                "generated_tokens": 78,
+                "tokens_per_second": 32.1437,
+                "reached_token_limit": false
+            },
+            "base": {
+                "answer": "Lệnh `ipconfig /flushdns` có thể thực hiện một số chức năng sau:\n\n1. **Xóa tất cả các trang web DNS trong hệ thống**:\n   - Lệnh này sẽ xóa tất cả các trang web DNS hiện tại và sau đó khởi động lại hệ thống.\n\n2. **Tăng tốc độ truy cập đến các trang web DNS**:\n   - Nếu bạn đã sử dụng trang web DNS trong quá trình chạy hệ thống hoặc đã mở rộng trang web DNS, việc này có thể giúp tăng tốc độ truy cập.\n\n3. **Kiểm tra và xóa các trang web DNS cũ**:\n   - Lệnh này kiểm tra tất cả các trang web DNS hiện tại và nếu nó phát hiện ra một trang web DNS đã bị xóa, nó sẽ xóa nó.\n\n4. **Đóng gói các trang web DNS**:\n   - Nếu bạn đang sử dụng một trang web DNS nhưng nó không hoạt động, lệnh này sẽ đóng gói nó.\n\n5. **Giải quyết vấn đề DNS**:\n   - Nếu có lỗi với trang web DNS, lệnh này có thể giải quyết vấn đề này.\n\nNhớ rằng, việc này chỉ hoạt động khi hệ",
+                "time_seconds": 4.9581,
+                "generated_tokens": 256,
+                "tokens_per_second": 51.6331,
+                "reached_token_limit": true
+            }
+        },
+        {
+            "test_id": "test_v2_01",
+            "group": "test_v2",
+            "question": "Card Wi-Fi vẫn xuất hiện và có trạng thái Up.",
+            "conversation": [
+                {
+                    "role": "system",
+                    "content": "Bạn là NetAI, trợ lý hỗ trợ chẩn đoán mạng theo từng bước."
+                },
+                {
+                    "role": "user",
+                    "content": "Laptop không kết nối được mạng sau khi cập nhật Windows."
+                },
+                {
+                    "role": "assistant",
+                    "content": "Hãy kiểm tra trạng thái card mạng bằng Get-NetAdapter và xem Device Manager có hiển thị lỗi hay không. Chưa đủ thông tin để kết luận bản cập nhật Windows là nguyên nhân trực tiếp."
+                },
+                {
+                    "role": "user",
+                    "content": "Card Wi-Fi vẫn xuất hiện và có trạng thái Up."
+                }
+            ],
+            "reference_answer": "Card Wi-Fi đang hoạt động ở mức giao diện. Tiếp theo hãy kiểm tra cấu hình IPv4, Gateway và DNS bằng Get-NetIPConfiguration hoặc ipconfig /all. Chưa cần gỡ bản cập nhật hoặc cài lại trình điều khiển.",
+            "v2": {
+                "answer": "Có thể card Wi-Fi chưa nhận được tín hiệu từ thiết bị mạng. Hãy kiểm tra kết nối mạng và cấu hình card Wi-Fi. Nếu card chưa nhận được tín hiệu, hãy thử mở chế độ Wireless Network Connection và xác định địa chỉ IP và tên miền.",
+                "time_seconds": 1.7757,
+                "generated_tokens": 56,
+                "tokens_per_second": 31.5365,
+                "reached_token_limit": false
+            },
+            "base": {
+                "answer": "Để xác định nguyên nhân, bạn có thể thử thực hiện các bước sau:\n\n1. Kiểm tra trạng thái của card Wi-Fi:\n   - Sử dụng Command Prompt (CMD) hoặc PowerShell để kiểm tra trạng thái của card Wi-Fi.\n   - Sử dụng `ipconfig` để xem trạng thái của card Wi-Fi.\n\n2. Xem lỗi trong Device Manager:\n   - Truy cập vào Device Manager (Windows + X).\n   - Tìm卡 Wi-Fi trong danh sách thiết bị.\n   - Xem lỗi nào đang xảy ra với card Wi-Fi.\n\n3. Kiểm tra cấu hình mạng:\n   - Đảm bảo rằng card Wi-Fi đã được khởi động thành công.\n   - Kiểm tra cấu hình mạng trên máy chủ mạng.\n\n4. Kiểm tra kết nối mạng:\n   - Sử dụng `ping` hoặc `telnet` để kiểm tra kết nối mạng.\n   - Nếu kết nối không ổn định, hãy thử mở lại kết nối mạng.\n\n5. Kiểm tra phần cứng:\n   - Đảm bảo rằng card Wi-Fi được cài đặt đúng loại (Wi-Fi 802.11a/b/g/n/ac).\n\n6. Kiểm tra hệ thống:\n   - Đảm bảo rằng hệ",
+                "time_seconds": 5.1059,
+                "generated_tokens": 256,
+                "tokens_per_second": 50.1384,
+                "reached_token_limit": true
+            },
+            "v1": {
+                "answer": "Có thể là hệ thống đang chạy cùng một phiên bản khác của Windows hoặc có sự cố liên quan đến thiết bị Wi-Fi. Hãy thử khởi động lại laptop và kiểm tra lại trạng thái card mạng. Nếu vẫn gặp vấn đề, hãy cung cấp thêm thông tin về thiết bị Wi-Fi để xác định nguyên nhân.",
+                "time_seconds": 2.0601,
+                "generated_tokens": 68,
+                "tokens_per_second": 33.0088,
+                "reached_token_limit": false
+            }
+        },
+        {
+            "test_id": "test_v2_02",
+            "group": "test_v2",
+            "question": "Sau khi chuyển sang một mạng Wi-Fi khác, laptop vẫn giữ cấu hình IP thủ công cũ.",
+            "conversation": [
+                {
+                    "role": "system",
+                    "content": "Bạn là NetAI, trợ lý hỗ trợ chẩn đoán mạng máy tính bằng tiếng Việt."
+                },
+                {
+                    "role": "user",
+                    "content": "Sau khi chuyển sang một mạng Wi-Fi khác, laptop vẫn giữ cấu hình IP thủ công cũ."
+                }
+            ],
+            "reference_answer": "Cấu hình IPv4 cũ có thể không phù hợp với mạng Wi-Fi mới. Hãy kiểm tra ipconfig /all và đối chiếu địa chỉ IP, Subnet Mask, Gateway với cấu hình mạng mới. Nếu mạng mới sử dụng DHCP và bạn được phép thay đổi cấu hình, hãy chuyển card mạng sang chế độ nhận địa chỉ IP tự động.",
+            "base": {
+                "answer": "Để giải quyết vấn đề này, bạn có thể thực hiện các bước sau:\n\n1. Kiểm tra và cập nhật firmware của máy tính:\n   - Xem xét việc cài đặt hoặc cập nhật firmware của máy tính.\n   - Nếu không có sẵn, bạn có thể thử cài đặt từ nguồn gốc trực tiếp.\n\n2. Kiểm tra và sửa lỗi về cấu hình IP:\n   - Đảm bảo rằng máy tính đã được khởi động thành công.\n   - Kiểm tra lại cấu hình IP trên thiết bị.\n   - Nếu cần, kiểm tra lại cấu hình IP trên hệ thống mạng.\n\n3. Kiểm tra và cập nhật phần mềm:\n   - Kiểm tra lại các ứng dụng và phần mềm đang sử dụng.\n   - Cập nhật phần mềm nếu cần.\n\n4. Kiểm tra và điều chỉnh cấu hình DHCP (Dien Tuyển DHCP):\n   - Kiểm tra lại cấu hình DHCP trên máy tính.\n   - Nếu cần, điều chỉnh cấu hình DHCP cho máy tính mới.\n\n5. Kiểm tra và cập nhật hệ thống:\n   - Kiểm tra lại cấu hình hệ thống.\n   - Nếu cần, cập nhật hệ thống để đảm bảo nó hoạt động tốt.\n\n6. Kiểm tra và điều chỉnh cấu",
+                "time_seconds": 5.0095,
+                "generated_tokens": 256,
+                "tokens_per_second": 51.1031,
+                "reached_token_limit": true
+            },
+            "v1": {
+                "answer": "Để giải quyết vấn đề này, hãy kiểm tra các thiết bị liên quan như modem và router để đảm bảo họ đang hoạt động đúng cách. Nếu không, hãy thử khởi động lại máy tính hoặc sử dụng chế độ \"Auto-IP\" để cập nhật IP mới. Nếu vẫn gặp vấn đề, hãy gửi cho người quản lý hoặc nhà cung cấp dịch vụ mạng để được hỗ trợ.",
+                "time_seconds": 2.6049,
+                "generated_tokens": 83,
+                "tokens_per_second": 31.8625,
+                "reached_token_limit": false
+            },
+            "v2": {
+                "answer": "Laptop có thể đang sử dụng cấu hình IP của mạng Wi-Fi cũ để tiếp nhận thông tin từ thiết bị liên lạc. Hãy kiểm tra địa chỉ IP và subnet mask của mạng Wi-Fi mới. Nếu không phù hợp với cấu hình cũ, hãy thay đổi cấu hình hoặc chuyển đến mạng mới.",
+                "time_seconds": 2.0536,
+                "generated_tokens": 63,
+                "tokens_per_second": 30.6784,
+                "reached_token_limit": false
+            }
+        },
+        {
+            "test_id": "test_v2_03",
+            "group": "test_v2",
+            "question": "DNS có thể thay thế Router để kết nối hai mạng con không?",
+            "conversation": [
+                {
+                    "role": "system",
+                    "content": "Bạn là NetAI, trợ lý hỗ trợ sinh viên phân tích sự cố mạng bằng tiếng Việt."
+                },
+                {
+                    "role": "user",
+                    "content": "DNS có thể thay thế Router để kết nối hai mạng con không?"
+                }
+            ],
+            "reference_answer": "Không. DNS cung cấp chức năng phân giải tên miền và truy vấn bản ghi. Router thực hiện định tuyến và chuyển tiếp gói dữ liệu giữa các mạng. DNS không thay thế chức năng định tuyến của Router.",
+            "v1": {
+                "answer": "DNS (Domain Name System) có thể thay thế Router để kết nối hai mạng con nếu bạn sử dụng DNS để xác định địa chỉ IP của thiết bị khác trên mạng. Tuy nhiên, việc sử dụng DNS như vậy cần được kiểm tra kỹ và đảm bảo rằng nó hoạt động ổn định và chính xác. Bạn nên kiểm tra các thiết bị khác trong mạng để đảm bảo DNS được gửi thông tin đúng địa chỉ IP.",
+                "time_seconds": 2.6917,
+                "generated_tokens": 88,
+                "tokens_per_second": 32.6926,
+                "reached_token_limit": false
+            },
+            "v2": {
+                "answer": "Không nên thay đổi cấu hình DNS giữa hai mạng con vì có thể gây lỗi khi thiết lập đường truyền. Hãy kiểm tra cấu hình DNS của các máy tính trong hai mạng con trước khi thay đổi.",
+                "time_seconds": 1.2873,
+                "generated_tokens": 44,
+                "tokens_per_second": 34.1814,
+                "reached_token_limit": false
+            },
+            "base": {
+                "answer": "Đúng, DNS (Domain Name System) có thể thay thế Router để kết nối hai mạng con. DNS giúp chuyển đổi tên miền từ tên máy chủ đến địa chỉ IP, giúp người dùng dễ dàng truy cập vào các dịch vụ internet thông qua tên miền.\n\nTrong trường hợp bạn muốn kết nối hai mạng con với nhau, bạn có thể sử dụng một thiết bị router hoặc mạng riêng tư như Wi-Fi để tạo ra một đường truyền dữ liệu giữa hai mạng. DNS sẽ giúp người dùng truy cập vào các dịch vụ internet thông qua tên miền của mạng khác nhau.\n\nVí dụ, nếu bạn muốn truy cập vào một website ở domain.com, bạn có thể truy cập vào nó bằng cách truy cập vào đường truyền dữ liệu từ domain.com sang domain.com:80 hoặc domain.com:443. DNS sẽ giúp bạn xác định được đường truyền dữ liệu và chuyển đổi tên miền thành địa chỉ IP, giúp người dùng truy cập vào các dịch vụ internet thông qua tên miền của mạng khác nhau.\n\nTóm lại, DNS có thể thay thế Router để kết nối hai mạng con, nhưng cần phải có một thiết bị router hoặc mạng riêng tư để thực hiện việc này.",
+                "time_seconds": 4.7907,
+                "generated_tokens": 252,
+                "tokens_per_second": 52.6018,
+                "reached_token_limit": false
+            }
+        },
+        {
+            "test_id": "test_v2_04",
+            "group": "test_v2",
+            "question": "Proxy đang trỏ đến một máy chủ cũ không còn hoạt động.",
+            "conversation": [
+                {
+                    "role": "system",
+                    "content": "Bạn là NetAI, trợ lý chẩn đoán mạng. Không kết luận nguyên nhân khi thiếu bằng chứng."
+                },
+                {
+                    "role": "user",
+                    "content": "Trình duyệt không mở được website nhưng ứng dụng trò chuyện vẫn hoạt động."
+                },
+                {
+                    "role": "assistant",
+                    "content": "Hãy cung cấp thông báo lỗi của trình duyệt và kiểm tra xem sự cố xảy ra với một hay nhiều website."
+                },
+                {
+                    "role": "user",
+                    "content": "Tất cả website đều báo lỗi Proxy."
+                },
+                {
+                    "role": "assistant",
+                    "content": "Hãy kiểm tra cấu hình Proxy trong Windows Settings và cấu hình riêng của trình duyệt."
+                },
+                {
+                    "role": "user",
+                    "content": "Proxy đang trỏ đến một máy chủ cũ không còn hoạt động."
+                }
+            ],
+            "reference_answer": "Cấu hình Proxy cũ có thể là nguyên nhân khiến trình duyệt không truy cập được website. Nếu máy tính cá nhân không cần Proxy hoặc quản trị viên xác nhận cấu hình này không còn sử dụng, hãy điều chỉnh về cấu hình phù hợp rồi kiểm tra lại.",
+            "v2": {
+                "answer": "Máy chủ cũ có thể bị chặn hoặc đã mất kết nối. Hãy kiểm tra cấu hình Proxy của máy chủ cũ và thử chạy ứng dụng trò chuyện trên máy chủ mới.",
+                "time_seconds": 1.1515,
+                "generated_tokens": 38,
+                "tokens_per_second": 33.0016,
+                "reached_token_limit": false
+            },
+            "base": {
+                "answer": "Để giải quyết vấn đề này, bạn có thể thử:\n\n1. Xác định địa chỉ IP của máy chủ Proxy.\n2. Kiểm tra lại cấu hình Proxy trên Windows Settings.\n3. Xử lý các yêu cầu về cấu hình Proxy trên trình duyệt.\n\nVí dụ: Nếu Proxy đang trỏ đến một máy chủ cũ, bạn có thể cần cập nhật cấu hình Proxy hoặc điều chỉnh cấu hình Proxy trên Windows Settings. Nếu Proxy đang gặp vấn đề với việc truy cập vào một số website, bạn có thể cần kiểm tra lại cấu hình Proxy trên Windows Settings.",
+                "time_seconds": 2.3742,
+                "generated_tokens": 120,
+                "tokens_per_second": 50.5441,
+                "reached_token_limit": false
+            },
+            "v1": {
+                "answer": "Xin hãy cung cấp thông tin về cấu hình Proxy và cấu hình cụ thể của trình duyệt để tôi có thể giúp giải quyết vấn đề.",
+                "time_seconds": 0.9244,
+                "generated_tokens": 31,
+                "tokens_per_second": 33.5369,
+                "reached_token_limit": false
+            }
+        },
+        {
+            "test_id": "test_v2_05",
+            "group": "test_v2",
+            "question": "Router-on-a-Stick hoạt động như thế nào?",
+            "conversation": [
+                {
+                    "role": "system",
+                    "content": "Bạn là NetAI, trợ lý giải thích kiến thức mạng Cisco."
+                },
+                {
+                    "role": "user",
+                    "content": "Router-on-a-Stick hoạt động như thế nào?"
+                }
+            ],
+            "reference_answer": "Router-on-a-Stick sử dụng một cổng vật lý của Router kết nối Trunk với Switch. Router tạo các giao diện con tương ứng với từng VLAN, sử dụng chuẩn 802.1Q và địa chỉ IP phù hợp để thực hiện định tuyến giữa các VLAN.",
+            "base": {
+                "answer": "Router-on-a-Stick (ROST) là một thiết bị có thể di chuyển và sử dụng như một router thông qua việc di chuyển nó trên các bề mặt. Dưới đây là một số chức năng chính của ROST:\n\n1. Di chuyển: ROST có thể di chuyển trên các bề mặt như bàn, ghế hoặc thậm chí trên các vật liệu khác.\n\n2. Sử dụng như router: ROST có thể được sử dụng như một router thông qua việc di chuyển nó lên các máy tính hoặc thiết bị khác để kết nối với mạng.\n\n3. Tạo các đường cung cấp: ROST có thể tạo các đường cung cấp từ một nguồn đến nhiều điểm khác nhau trong mạng.\n\n4. Kiểm soát mạng: ROST có thể kiểm soát và điều chỉnh các đường cung cấp mà không cần phải kết nối trực tiếp vào máy chủ.\n\n5. Tối ưu hóa mạng: ROST có thể tối ưu hóa mạng cho các yêu cầu cụ thể, ví dụ như tăng tốc độ truyền tải giữa các máy tính.\n\n6. Tính năng tương tác: ROST có thể tương tác với người dùng bằng cách hiển thị thông tin về các đường cung cấp và các yêu cầu.\n\n7. Tăng cường khả năng bảo mật",
+                "time_seconds": 4.9593,
+                "generated_tokens": 256,
+                "tokens_per_second": 51.6198,
+                "reached_token_limit": true
+            },
+            "v1": {
+                "answer": "Router-on-a-Stick là một thiết bị có thể kết nối nhiều máy tính khác nhau bằng đường truyền Ethernet. Nó sử dụng các cổng Ethernet để truyền dữ liệu và có khả năng phân phối các gói đến các máy tính khác trên mạng. Router-on-a-Stick thường được sử dụng trong các trường hợp cần kết nối nhiều máy tính cùng một thời điểm hoặc khi muốn tăng cường khả năng phân phối dữ liệu.",
+                "time_seconds": 2.7388,
+                "generated_tokens": 87,
+                "tokens_per_second": 31.7656,
+                "reached_token_limit": false
+            },
+            "v2": {
+                "answer": "Router-on-a-Stick là một thiết bị có thể kết nối nhiều mạng và sử dụng các cổng IP khác nhau để truyền thông tin. Bạn có thể sử dụng nó để phân chia mạng cho các thiết bị khác hoặc để thực hiện việc chuyển đổi cổng IP giữa các thiết bị. Tuy nhiên, cần kiểm tra cấu hình và khả năng của thiết bị trước khi sử dụng.",
+                "time_seconds": 2.5881,
+                "generated_tokens": 82,
+                "tokens_per_second": 31.6835,
+                "reached_token_limit": false
+            }
+        },
+        {
+            "test_id": "test_v2_06",
+            "group": "test_v2",
+            "question": "IPv4 là 192.168.1.35, Subnet Mask 255.255.255.0 và Gateway 192.168.1.1.",
+            "conversation": [
+                {
+                    "role": "system",
+                    "content": "Bạn là NetAI, trợ lý hỗ trợ chẩn đoán sự cố mạng máy tính. Trả lời bằng tiếng Việt, sử dụng thông tin từ các lượt hội thoại trước."
+                },
+                {
+                    "role": "user",
+                    "content": "Máy tính của tôi không truy cập được Internet."
+                },
+                {
+                    "role": "assistant",
+                    "content": "Bạn đang sử dụng Wi-Fi hay Ethernet? Các thiết bị khác kết nối cùng mạng có truy cập được Internet không?"
+                },
+                {
+                    "role": "user",
+                    "content": "Tôi sử dụng Wi-Fi, điện thoại vẫn có Internet."
+                },
+                {
+                    "role": "assistant",
+                    "content": "Sự cố có thể tập trung ở máy tính. Hãy mở CMD và chạy ipconfig /all. Cung cấp địa chỉ IPv4, Subnet Mask và Default Gateway của card Wi-Fi."
+                },
+                {
+                    "role": "user",
+                    "content": "IPv4 là 192.168.1.35, Subnet Mask 255.255.255.0 và Gateway 192.168.1.1."
+                }
+            ],
+            "reference_answer": "Máy tính có cấu hình IPv4 và Gateway cùng mạng con. Hãy chạy ping 192.168.1.1 để kiểm tra khả năng liên lạc với Router. Chưa cần thay đổi cấu hình IP.",
+            "v1": {
+                "answer": "Có thể bạn đã tắt Wi-Fi hoặc đã cài đặt một ứng dụng khác để truy cập Internet. Hãy kiểm tra lại cấu hình mạng và thiết bị Wi-Fi. Nếu vẫn gặp vấn đề, hãy gửi cho nhà mạng để chúng tôi giúp đỡ.",
+                "time_seconds": 1.6394,
+                "generated_tokens": 54,
+                "tokens_per_second": 32.9387,
+                "reached_token_limit": false
+            },
+            "v2": {
+                "answer": "Công thức này cho thấy card Wi-Fi đang sử dụng địa chỉ 192.168.1.35, subnet mask 255.255.255.0 và gateway 192.168.1.1. Điều này cho thấy card Wi-Fi chưa nhận được đường truyền đến nhà máy. Hãy kiểm tra trạng thái DHCP, khả năng gửi gói và khả năng nhận phản hồi khi gửi gói.",
+                "time_seconds": 2.9341,
+                "generated_tokens": 97,
+                "tokens_per_second": 33.0594,
+                "reached_token_limit": false
+            },
+            "base": {
+                "answer": "Có vẻ như bạn đã cung cấp đầy đủ thông tin cần thiết để xác định vấn đề. Nếu không, hãy thử kiểm tra lại các thiết bị liên quan như modem, router hoặc thiết bị mạng của bạn. Nếu vẫn gặp khó khăn, vui lòng cung cấp thêm thông tin cụ thể hơn.",
+                "time_seconds": 1.2504,
+                "generated_tokens": 66,
+                "tokens_per_second": 52.785,
+                "reached_token_limit": false
+            }
+        },
+        {
+            "test_id": "test_v2_07",
+            "group": "test_v2",
+            "question": "Kết quả tracert có dấu sao ở chặng thứ ba nhưng các chặng phía sau vẫn phản hồi.",
+            "conversation": [
+                {
+                    "role": "system",
+                    "content": "Bạn là NetAI, trợ lý phân tích kết quả định tuyến dựa trên bằng chứng."
+                },
+                {
+                    "role": "user",
+                    "content": "Kết quả tracert có dấu sao ở chặng thứ ba nhưng các chặng phía sau vẫn phản hồi."
+                }
+            ],
+            "reference_answer": "Dấu sao cho biết tracert không nhận được phản hồi từ chặng đó trong thời gian chờ. Vì các chặng phía sau vẫn phản hồi, thiết bị trung gian có thể vẫn chuyển tiếp lưu lượng nhưng không trả lời yêu cầu chẩn đoán. Không nên kết luận Router ở chặng thứ ba bị hỏng.",
+            "v2": {
+                "answer": "Chặng thứ ba có dấu sao trong kết quả tracert nhưng các chặng phía sau vẫn phản hồi. Điều này cho thấy có sự cố liên lạc giữa hai địa điểm đó. Hãy kiểm tra trạng thái của các thiết bị và dịch vụ liên quan để xác nhận nguyên nhân.",
+                "time_seconds": 1.8393,
+                "generated_tokens": 61,
+                "tokens_per_second": 33.1653,
+                "reached_token_limit": false
+            },
+            "base": {
+                "answer": "Đây có thể là một dấu hiệu của vấn đề với mạng hoặc thiết bị bạn đang sử dụng. Traceroute thường được sử dụng để tìm ra đường dẫn từ nguồn đến đích, và nếu nó không đi đúng hướng, có thể do một số nguyên nhân:\n\n1. **Mạng lưới**: Có thể có sự cố trong mạng lưới mà bạn đang sử dụng.\n2. **Cơ sở dữ liệu**: Nếu bạn đang sử dụng một hệ thống dữ liệu lớn, có thể có lỗi trong hệ thống này.\n3. **Truy cập internet**: Nếu bạn đang truy cập internet từ một địa điểm khác nhau, có thể có vấn đề về tốc độ hoặc cấu hình.\n\nVì vậy, nếu bạn nhận thấy dấu sao ở chặng thứ ba nhưng các chặng phía sau vẫn phản hồi, bạn nên kiểm tra lại các yếu tố sau:\n\n- Kiểm tra lại kết nối mạng và hệ thống.\n- Xem xét khả năng cài đặt của hệ thống.\n- Đảm bảo rằng bạn đang truy cập vào một địa điểm chính xác.\n- Xác minh rằng bạn đang truy cập vào một mạng ổn định.\n\nNếu bạn vẫn gặp vấn đề, bạn có thể cần liên hệ với người hỗ trợ kỹ thuật",
+                "time_seconds": 4.9713,
+                "generated_tokens": 256,
+                "tokens_per_second": 51.4953,
+                "reached_token_limit": true
+            },
+            "v1": {
+                "answer": "Tôi không thể kiểm tra kết quả tracert trực tiếp vì tôi không có khả năng truy cập mạng hoặc gửi dữ liệu đến Internet. Bạn hãy thử tracert từ một địa điểm khác để xem kết quả.",
+                "time_seconds": 1.4156,
+                "generated_tokens": 47,
+                "tokens_per_second": 33.2008,
+                "reached_token_limit": false
+            }
+        },
+        {
+            "test_id": "test_v2_08",
+            "group": "test_v2",
+            "question": "Tôi muốn xem địa chỉ MAC của các card mạng trên máy tính.",
+            "conversation": [
+                {
+                    "role": "system",
+                    "content": "Bạn là NetAI, trợ lý giải thích các công cụ mạng Windows."
+                },
+                {
+                    "role": "user",
+                    "content": "Tôi muốn xem địa chỉ MAC của các card mạng trên máy tính."
+                }
+            ],
+            "reference_answer": "Mở CMD và chạy getmac /v hoặc ipconfig /all. Trong kết quả ipconfig /all, tìm mục Physical Address của từng card mạng. Hãy xác định đúng card Ethernet hoặc Wi-Fi đang sử dụng.",
+            "base": {
+                "answer": "Xin lỗi, nhưng tôi không thể giúp bạn với việc này.",
+                "time_seconds": 0.301,
+                "generated_tokens": 15,
+                "tokens_per_second": 49.8389,
+                "reached_token_limit": false
+            },
+            "v1": {
+                "answer": "Để xem địa chỉ MAC của tất cả các card mạng trên máy tính, bạn có thể sử dụng命令提示符 hoặc PowerShell để kiểm tra kết nối mạng và tìm MAC của mỗi thiết bị. Bạn cũng có thể sử dụng Netsh command to check the network adapter information.",
+                "time_seconds": 1.783,
+                "generated_tokens": 58,
+                "tokens_per_second": 32.5301,
+                "reached_token_limit": false
+            },
+            "v2": {
+                "answer": "Trong Windows 10 và Windows 11, bạn có thể sử dụng命令提示符 hoặc PowerShell để kiểm tra địa chỉ MAC của tất cả các card mạng. Hãy chạy lệnh `ipconfig` và tìm kiếm \"IPv4 Address\" hoặc \"Gateway\" để xem địa chỉ IPv4 và đường truyền đến Gateway. Sau đó, sử dụng `arp -a` để liệt kê các thiết bị được kết nối với địa chỉ MAC.",
+                "time_seconds": 2.8124,
+                "generated_tokens": 92,
+                "tokens_per_second": 32.7119,
+                "reached_token_limit": false
+            }
+        },
+        {
+            "test_id": "test_v2_09",
+            "group": "test_v2",
+            "question": "Máy tính Windows không hiển thị bất kỳ mạng Wi-Fi nào.",
+            "conversation": [
+                {
+                    "role": "system",
+                    "content": "Bạn là NetAI, trợ lý hỗ trợ chẩn đoán sự cố mạng máy tính. Trả lời hoàn toàn bằng tiếng Việt."
+                },
+                {
+                    "role": "user",
+                    "content": "Máy tính Windows không hiển thị bất kỳ mạng Wi-Fi nào."
+                }
+            ],
+            "reference_answer": "Hãy kiểm tra Wi-Fi đã được bật và chế độ máy bay đã được tắt hay chưa. Mở Device Manager, tìm mục Network adapters để kiểm tra trạng thái card Wi-Fi. Bạn cũng có thể chạy netsh wlan show interfaces trong CMD để xem thông tin giao diện mạng không dây.",
+            "v1": {
+                "answer": "Để kiểm tra khả năng kết nối mạng Wi-Fi, hãy mở trình điều khiển hệ thống và chọn \"Truy xuất thiết bị\". Tiếp theo, nhấp vào \"Kiểm tra kết nối mạng\" để xem kết quả. Nếu kết nối không thành công, hãy thử khởi động lại máy hoặc cài đặt Wi-Fi mới.",
+                "time_seconds": 2.182,
+                "generated_tokens": 71,
+                "tokens_per_second": 32.5386,
+                "reached_token_limit": false
+            },
+            "v2": {
+                "answer": "Hãy kiểm tra kết nối Wi-Fi và thiết bị đang sử dụng. Nếu chưa có lỗi, hãy thử tắt và mở Windows Defender để xem có dấu hiệu báo lỗi hay không.",
+                "time_seconds": 1.2594,
+                "generated_tokens": 40,
+                "tokens_per_second": 31.7605,
+                "reached_token_limit": false
+            },
+            "base": {
+                "answer": "Để giải quyết vấn đề này, bạn có thể thử các bước sau:\n\n1. Kiểm tra kết nối Wi-Fi: Đóng và mở các ứng dụng hoặc chương trình liên quan đến Wi-Fi để kiểm tra kết nối.\n\n2. Xác định nguồn gốc của lỗi: Nếu bạn đang gặp vấn đề với một thiết bị cụ thể, hãy xem xét việc kiểm tra nguồn gốc của lỗi.\n\n3. Cập nhật drivers: Kiểm tra lại các driver của thiết bị Wi-Fi để đảm bảo rằng nó được cập nhật và hoạt động tốt nhất.\n\n4. Xử lý lỗi: Nếu không có kết nối, bạn có thể cần xử lý lỗi như cài đặt, khởi động lại hoặc điều chỉnh cấu hình.\n\n5. Tối ưu hóa settings: Điều chỉnh các tùy chọn trên Windows để tối ưu hóa khả năng kết nối Wi-Fi.\n\n6. Kiểm tra mạng: Đặt máy tính vào chế độ \"Wi-Fi\" hoặc \"Bluetooth\" nếu đã tắt.\n\n7. Sử dụng dịch vụ Wi-Fi miễn phí: Có nhiều dịch vụ miễn phí cho Windows giúp bạn kiểm soát và duy trì kết nối Wi-Fi.\n\n8. Thay đổi cấu hình: Đổi cấu hình của máy tính để đảm bảo rằng nó sử dụng kết nối",
+                "time_seconds": 4.8687,
+                "generated_tokens": 256,
+                "tokens_per_second": 52.5806,
+                "reached_token_limit": true
+            }
+        },
+        {
+            "test_id": "test_v2_10",
+            "group": "test_v2",
+            "question": "Lệnh pathping có chức năng gì?",
+            "conversation": [
+                {
+                    "role": "system",
+                    "content": "Bạn là NetAI, trợ lý hỗ trợ chẩn đoán mạng Windows bằng tiếng Việt."
+                },
+                {
+                    "role": "user",
+                    "content": "Lệnh pathping có chức năng gì?"
+                }
+            ],
+            "reference_answer": "Pathping kết hợp việc xác định các chặng trên đường đi với thống kê mất gói ICMP theo thời gian. Ví dụ, bạn có thể chạy pathping 8.8.8.8. Kết quả cần được phân tích thận trọng vì Router trung gian có thể hạn chế phản hồi ICMP mà vẫn chuyển tiếp lưu lượng bình thường.",
+            "v2": {
+                "answer": "PathPing là một công cụ kiểm tra đường truyền đến địa chỉ IP và gửi phản hồi cho máy chủ DNS khi không nhận được phản hồi từ địa chỉ đích. Lệnh PathPing thường chạy trên máy tính hoặc máy chủ DNS để xác định đường truyền đến địa chỉ IP của thiết bị.",
+                "time_seconds": 1.8242,
+                "generated_tokens": 60,
+                "tokens_per_second": 32.8913,
+                "reached_token_limit": false
+            },
+            "base": {
+                "answer": "PathPing là một công cụ được sử dụng để tìm kiếm đường dẫn đến các thiết bị trên mạng. Nó hoạt động như một phương tiện tìm kiếm thông qua việc truy cập vào các kết nối và tìm kiếm đường dẫn từ nguồn đến kết quả.\n\nCác bước chính của PathPing:\n\n1. Sử dụng thư viện PathPing để tạo ra một chuỗi kết nối.\n2. Truy cập vào kết nối đó.\n3. Sử dụng lệnh \"dir\" để xem xét tất cả các file trong kết nối.\n4. Xử lý kết quả của lệnh \"dir\" để tìm kiếm các file hoặc thư mục liên quan.\n5. Kết thúc quá trình với lệnh \"exit\".\n\nĐây là một phần quan trọng trong việc quản lý hệ thống và tìm kiếm các nguồn dữ liệu trên mạng. PathPing thường được sử dụng để tìm kiếm các nguồn dữ liệu từ các máy chủ khác nhau trên mạng.",
+                "time_seconds": 3.7143,
+                "generated_tokens": 189,
+                "tokens_per_second": 50.884,
+                "reached_token_limit": false
+            },
+            "v1": {
+                "answer": "PathPing là một công cụ được sử dụng để kiểm tra kết nối mạng và tìm các thiết bị có thể nhận thông tin từ máy chủ. Nó cũng giúp xác định khả năng truyền tải dữ liệu trên mạng. Bạn có thể sử dụng PathPing để kiểm tra kết nối mạng, tìm các thiết bị có thể nhận thông tin từ máy chủ hoặc xác định khả năng truyền tải dữ liệu trên mạng.",
+                "time_seconds": 2.6382,
+                "generated_tokens": 82,
+                "tokens_per_second": 31.082,
+                "reached_token_limit": false
+            }
+        },
+        {
+            "test_id": "test_v2_11",
+            "group": "test_v2",
+            "question": "VLAN là gì và có tác dụng gì trong mạng máy tính?",
+            "conversation": [
+                {
+                    "role": "system",
+                    "content": "Bạn là NetAI, trợ lý hỗ trợ sinh viên chẩn đoán sự cố mạng máy tính. Trả lời hoàn toàn bằng tiếng Việt."
+                },
+                {
+                    "role": "user",
+                    "content": "VLAN là gì và có tác dụng gì trong mạng máy tính?"
+                }
+            ],
+            "reference_answer": "VLAN là mạng LAN ảo, cho phép chia một hệ thống mạng vật lý thành nhiều miền quảng bá logic riêng biệt. VLAN giúp phân chia nhóm thiết bị, giảm lưu lượng quảng bá giữa các nhóm và hỗ trợ quản lý mạng. Các thiết bị thuộc VLAN khác nhau thường cần thiết bị định tuyến để giao tiếp qua IP.",
+            "base": {
+                "answer": "VLAN (Virtual Local Area Network) là một thuật ngữ được sử dụng trong mạng máy tính để phân biệt các thiết bị trên mạng theo yêu cầu cụ thể. VLAN giúp ngăn chặn các thiết bị máy tính khác nhau liên kết với nhau mà không cần phải thông qua các cổng mạng chính.\n\nCác chức năng của VLAN bao gồm:\n\n1. Kiểm soát việc truyền tải dữ liệu: Các thiết bị trong cùng một VLAN sẽ chỉ được phép truyền dữ liệu đến nhau khi họ đều có kết nối đến VLAN này.\n\n2. Giữ an toàn: VLAN giúp ngăn chặn các cuộc tấn công từ các thiết bị khác nhau vào mạng chính.\n\n3. Tối ưu hóa truy cập: VLAN giúp giảm thiểu lượng truy cập từ các thiết bị khác nhau vào mạng chính.\n\n4. Hiệu quả: VLAN giúp giảm chi phí cài đặt và bảo dưỡng mạng máy tính.\n\n5. Bảo mật: VLAN giúp ngăn chặn các cuộc tấn công từ các thiết bị khác nhau vào mạng chính.\n\n6. Tăng hiệu suất: VLAN giúp giảm thời gian chờ đợi khi truyền dữ liệu giữa các thiết bị.\n\n7. Tạo ra các vùng riêng lẻ cho các ứng dụng khác nhau.\n\nTóm lại",
+                "time_seconds": 5.0749,
+                "generated_tokens": 256,
+                "tokens_per_second": 50.4446,
+                "reached_token_limit": true
+            },
+            "v1": {
+                "answer": "VLAN (Virtual Local Area Network) là một cách phân chia mạng máy tính thành các vùng riêng biệt, giúp quản lý và điều khiển các thiết bị trên mạng. VLAN giúp giảm độ phức tạp khi cần kiểm soát và phân loại dữ liệu mạng, tăng hiệu suất và khả năng phân tích mạng.",
+                "time_seconds": 1.9708,
+                "generated_tokens": 63,
+                "tokens_per_second": 31.9659,
+                "reached_token_limit": false
+            },
+            "v2": {
+                "answer": "VLAN (Virtual Local Area Network) là một lớp mạng được tạo ra để phân biệt các thiết bị thuộc cùng một VLAN. Các thiết bị trong VLAN có thể tiếp nhận thông tin từ nhau nhưng không cần liên lạc trực tiếp với nhau. VLAN thường được sử dụng để quản lý cấu trúc mạng, phân chia mạng cho các nhóm người dùng hoặc dự án khác nhau.",
+                "time_seconds": 2.3978,
+                "generated_tokens": 80,
+                "tokens_per_second": 33.3633,
+                "reached_token_limit": false
+            }
+        },
+        {
+            "test_id": "test_v2_12",
+            "group": "test_v2",
+            "question": "DNS sử dụng cổng nào để truyền dữ liệu?",
+            "conversation": [
+                {
+                    "role": "system",
+                    "content": "Bạn là NetAI, trợ lý giải thích giao thức mạng bằng tiếng Việt."
+                },
+                {
+                    "role": "user",
+                    "content": "DNS sử dụng cổng nào để truyền dữ liệu?"
+                }
+            ],
+            "reference_answer": "DNS truyền thống thường sử dụng cổng 53 trên UDP và TCP. UDP thường được sử dụng cho truy vấn thông thường, còn TCP có thể được sử dụng khi phản hồi bị cắt ngắn hoặc trong các trường hợp khác. DNS mã hóa như DoH và DoT sử dụng cơ chế truyền tải khác.",
+            "v1": {
+                "answer": "DNS sử dụng cổng 53 để truyền dữ liệu.",
+                "time_seconds": 0.4288,
+                "generated_tokens": 14,
+                "tokens_per_second": 32.6514,
+                "reached_token_limit": false
+            },
+            "v2": {
+                "answer": "DNS sử dụng cổng 53 để truyền thông tin địa chỉ domain và tên miền.",
+                "time_seconds": 0.6181,
+                "generated_tokens": 20,
+                "tokens_per_second": 32.3574,
+                "reached_token_limit": false
+            },
+            "base": {
+                "answer": "DNS (Domain Name System) sử dụng cổng 53 để truyền dữ liệu. Đây là số cổng được sử dụng bởi hệ thống DNS để kết nối với các máy chủ域名.",
+                "time_seconds": 0.7836,
+                "generated_tokens": 40,
+                "tokens_per_second": 51.0488,
+                "reached_token_limit": false
+            }
+        },
+        {
+            "test_id": "test_v2_13",
+            "group": "test_v2",
+            "question": "DHCP Enabled là Yes và tôi đã chạy ipconfig /renew nhưng không thành công.",
+            "conversation": [
+                {
+                    "role": "system",
+                    "content": "Bạn là NetAI, trợ lý chẩn đoán mạng theo từng bước, không tự suy diễn kết quả."
+                },
+                {
+                    "role": "user",
+                    "content": "Laptop có IP 169.254.20.50 và không có Gateway."
+                },
+                {
+                    "role": "assistant",
+                    "content": "Địa chỉ này thuộc dải APIPA. Máy tính có thể chưa nhận được cấu hình IPv4 từ DHCP. Hãy chạy ipconfig /all và cho biết DHCP Enabled của card mạng đang sử dụng."
+                },
+                {
+                    "role": "user",
+                    "content": "DHCP Enabled là Yes và tôi đã chạy ipconfig /renew nhưng không thành công."
+                }
+            ],
+            "reference_answer": "Bạn đã xác nhận DHCP được bật và thao tác gia hạn không thành công. Không cần chạy lại ngay. Hãy cung cấp thông báo lỗi cụ thể của ipconfig /renew và kiểm tra xem các thiết bị khác kết nối cùng mạng có nhận được địa chỉ IP tự động hay không.",
+            "v2": {
+                "answer": "Có thể máy tính chưa nhận được thông báo Renewed khi cần thiết. Hãy thử chạy ipconfig /renew và kiểm tra lại địa chỉ IP mới được cấp. Nếu vẫn không hợp lệ, hãy gửi thêm thông tin liên quan để xác định nguyên nhân.",
+                "time_seconds": 1.7332,
+                "generated_tokens": 56,
+                "tokens_per_second": 32.3104,
+                "reached_token_limit": false
+            },
+            "base": {
+                "answer": "Dựa trên thông tin bạn cung cấp, có một số khả năng:\n\n1. Bạn có thể đang sử dụng một thiết bị khác mà không phải là máy tính của mình?\n2. Bạn có thể đang sử dụng một thiết bị khác mà không phải là máy tính của mình? \n3. Bạn có thể đang sử dụng một thiết bị khác mà không phải là máy tính của mình?\n\nVì vậy, hãy kiểm tra lại các thiết bị khác trong hệ thống để đảm bảo rằng tất cả đều hoạt động đúng cách. Nếu vẫn gặp vấn đề, bạn có thể cần liên hệ với nhà cung cấp dịch vụ mạng hoặc người hỗ trợ của bạn.",
+                "time_seconds": 2.6429,
+                "generated_tokens": 135,
+                "tokens_per_second": 51.0806,
+                "reached_token_limit": false
+            },
+            "v1": {
+                "answer": "Vì vậy, khả năng DHCP chưa hoạt động. Bạn cần kiểm tra cấu hình DHCP trên máy tính để xác định nguyên nhân. Nếu vẫn chưa tìm thấy vấn đề, hãy thử khởi động lại máy và thử lại.",
+                "time_seconds": 1.3626,
+                "generated_tokens": 46,
+                "tokens_per_second": 33.7596,
+                "reached_token_limit": false
+            }
+        },
+        {
+            "test_id": "test_v2_14",
+            "group": "test_v2",
+            "question": "Router có hai cổng mạng thuộc hai mạng con khác nhau. Có thể chuyển tiếp dữ liệu giữa chúng không?",
+            "conversation": [
+                {
+                    "role": "system",
+                    "content": "Bạn là NetAI, trợ lý hỗ trợ sinh viên thực hành mạng."
+                },
+                {
+                    "role": "user",
+                    "content": "Router có hai cổng mạng thuộc hai mạng con khác nhau. Có thể chuyển tiếp dữ liệu giữa chúng không?"
+                }
+            ],
+            "reference_answer": "Có, nếu hai cổng được cấu hình phù hợp và chức năng định tuyến đang hoạt động. Các thiết bị đầu cuối cần có Gateway hoặc tuyến đường tương ứng. Chính sách bảo mật trên Router cũng phải cho phép lưu lượng giữa hai mạng.",
+            "base": {
+                "answer": "Đúng, trong một mạng lưới router, có hai cổng mạng thuộc hai mạng con khác nhau. Điều này có nghĩa là mỗi cổng mạng của router đều được kết nối với một mạng riêng biệt.\n\nTrong trường hợp này, nếu bạn muốn chuyển tiếp dữ liệu giữa các cổng mạng này, bạn sẽ cần thiết lập một dịch vụ chuyển tiếp (router) hoặc một dịch vụ chuyển tiếp mạng riêng cho mỗi cổng mạng. \n\nDịch vụ chuyển tiếp mạng riêng thường được sử dụng để đảm bảo rằng dữ liệu được chuyển tiếp giữa các cổng mạng mà không bị mất mát hoặc bị truy cập bởi người dùng khác.\n\nVí dụ, nếu bạn muốn chuyển tiếp dữ liệu từ cổng mạng A đến cổng mạng B, bạn sẽ cần thiết lập một dịch vụ chuyển tiếp mạng riêng cho cổng mạng A và một dịch vụ chuyển tiếp mạng riêng cho cổng mạng B. \n\nTuy nhiên, điều quan trọng là việc xác định và cấu hình dịch vụ chuyển tiếp mạng riêng cho mỗi cổng mạng là một phần quan trọng của mạng lưới router.",
+                "time_seconds": 4.3541,
+                "generated_tokens": 223,
+                "tokens_per_second": 51.2158,
+                "reached_token_limit": false
+            },
+            "v1": {
+                "answer": "Trong trường hợp này, nếu bạn muốn chuyển tiếp dữ liệu giữa các cổng mạng thuộc hai mạng con khác nhau, bạn cần thiết lập một kết nối mạng hoặc sử dụng một công cụ mạng để tạo kết nối giữa các cổng mạng. Bạn cũng cần xác định cách mà bạn muốn truyền dữ liệu và cấu hình các phần của mạng như MAC地址, IP, và subnet mask.",
+                "time_seconds": 2.4939,
+                "generated_tokens": 81,
+                "tokens_per_second": 32.4793,
+                "reached_token_limit": false
+            },
+            "v2": {
+                "answer": "Không nên sử dụng cổng mạng của một mạng con để truyền dữ liệu đến mạng khác. Cần xác định cấu hình và quyền truy cập phù hợp với mạng con trước khi chuyển tiếp.",
+                "time_seconds": 1.233,
+                "generated_tokens": 40,
+                "tokens_per_second": 32.4416,
+                "reached_token_limit": false
+            }
+        },
+        {
+            "test_id": "test_v2_15",
+            "group": "test_v2",
+            "question": "Làm sao kiểm tra dịch vụ DHCP Client trong PowerShell?",
+            "conversation": [
+                {
+                    "role": "system",
+                    "content": "Bạn là NetAI, trợ lý hỗ trợ chẩn đoán mạng Windows."
+                },
+                {
+                    "role": "user",
+                    "content": "Làm sao kiểm tra dịch vụ DHCP Client trong PowerShell?"
+                }
+            ],
+            "reference_answer": "Chạy Get-Service -Name Dhcp trong PowerShell để xem trạng thái dịch vụ DHCP Client. Trạng thái Running cho biết dịch vụ đang chạy. Điều này không bảo đảm máy tính đã nhận được địa chỉ từ DHCP Server, vì vẫn có thể xảy ra lỗi kết nối hoặc cấp phát.",
+            "v1": {
+                "answer": "Dịch vụ DHCP Client được sử dụng để xác định các máy tính có thể nhận DHCP từ DHCP Server. Bạn có thể sử dụng cmdlet Get-NetDHCPClient để kiểm tra thông tin DHCP Client.",
+                "time_seconds": 1.4005,
+                "generated_tokens": 44,
+                "tokens_per_second": 31.4184,
+                "reached_token_limit": false
+            },
+            "v2": {
+                "answer": "Trong PowerShell, bạn có thể sử dụng Get-NetDHCPClient để xem cấu hình DHCP của máy tính và chạy Get-DhcpServerInfo để xem trạng thái DHCP Server.",
+                "time_seconds": 1.267,
+                "generated_tokens": 40,
+                "tokens_per_second": 31.5706,
+                "reached_token_limit": false
+            },
+            "base": {
+                "answer": "Dịch vụ DHCP (Dynamic Host Configuration Protocol) giúp định vị và xác định các thiết bị trên mạng. Để kiểm tra dịch vụ DHCP Client trong PowerShell, bạn có thể sử dụng một số công cụ như:\n\n1. **Get-NetDHCPClient**:\n   - Sử dụng lệnh `Get-NetDHCPClient` để lấy thông tin về các thiết bị DHCP Client.\n\n2. **Get-DnsClient**:\n   - Sử dụng lệnh `Get-DnsClient` để lấy thông tin về các thiết bị DNS Client.\n\n3. **Get-NetConnection**:\n   - Sử dụng lệnh `Get-NetConnection` để lấy thông tin về các thiết bị kết nối đến mạng.\n\n4. **Get-NetDevice**:\n   - Sử dụng lệnh `Get-NetDevice` để lấy thông tin về các thiết bị mạng.\n\n5. **Get-NetAdapter**:\n   - Sử dụng lệnh `Get-NetAdapter` để lấy thông tin về các thiết bị mạng.\n\n6. **Get-NetInterface**:\n   - Sử dụng lệnh `Get-NetInterface` để lấy thông tin về các thiết bị mạng.\n\n7. **Get-NetBiosName**:\n   - Sử dụng lệnh `Get-NetBiosName`",
+                "time_seconds": 4.8863,
+                "generated_tokens": 256,
+                "tokens_per_second": 52.3913,
+                "reached_token_limit": true
+            }
+        },
+        {
+            "test_id": "test_v2_16",
+            "group": "test_v2",
+            "question": "Hai mạng 192.168.10.0/24 và 192.168.20.0/24 muốn giao tiếp với nhau thì cần gì?",
+            "conversation": [
+                {
+                    "role": "system",
+                    "content": "Bạn là NetAI, trợ lý hỗ trợ sinh viên thực hành định tuyến."
+                },
+                {
+                    "role": "user",
+                    "content": "Hai mạng 192.168.10.0/24 và 192.168.20.0/24 muốn giao tiếp với nhau thì cần gì?"
+                }
+            ],
+            "reference_answer": "Thông thường cần Router hoặc Switch lớp 3 có khả năng định tuyến giữa hai mạng. Các thiết bị đầu cuối cần cấu hình Gateway hoặc tuyến đường phù hợp. Đồng thời cần kiểm tra chính sách tường lửa và danh sách kiểm soát truy cập giữa hai mạng.",
+            "v2": {
+                "answer": "Mạng 192.168.10.0/24 và 192.168.20.0/24 có cùng subnet mask nên có thể giao tiếp thông qua các địa chỉ IP được xác định dựa trên địa chỉ MAC hoặc địa chỉ IPv4. Hãy xác định địa chỉ MAC của thiết bị cần kết nối và sử dụng địa chỉ IPv4 phù hợp để giao tiếp.",
+                "time_seconds": 2.9202,
+                "generated_tokens": 93,
+                "tokens_per_second": 31.8474,
+                "reached_token_limit": false
+            },
+            "base": {
+                "answer": "Để hai mạng 192.168.10.0/24 và 192.168.20.0/24 có thể giao tiếp với nhau, bạn cần thực hiện các bước sau:\n\n1. **Tạo một đường dẫn từ 192.168.10.0/24 đến 192.168.20.0/24**:\n   - Đầu tiên, bạn cần tạo một đường dẫn từ 192.168.10.0/24 đến 192.168.20.0/24.\n   - Bạn có thể sử dụng các công cụ như `ip route` hoặc `route` trong môi trường Linux để tạo đường dẫn.\n\n2. **Tạo một đường dẫn từ 192.168.20.0/24 đến 192.168.10.0/24**:\n   - Tuy nhiên, vì 192.168.20.0/24 không nằm trong phạm vi của 192.168.10",
+                "time_seconds": 5.0115,
+                "generated_tokens": 256,
+                "tokens_per_second": 51.0828,
+                "reached_token_limit": true
+            },
+            "v1": {
+                "answer": "Để giao tiếp giữa hai mạng 192.168.10.0/24 và 192.168.20.0/24, bạn cần thiết lập một đường truyền IP và subnet mask. Đây là cách:\n\n1. Đầu tiên, tạo một subnet 192.168.10.0/24 cho mạng 192.168.10.0/24.\n\n2. Tiếp theo, tạo một subnet 192.168.20.0/24 cho mạng 192.168.20.0/24.\n\n3. Sau đó, tạo một subnet 192.168.10.0/24 và 192.168.20.0/24 cùng một địa chỉ IP trong cùng subnet.\n\n4. Sử dụng các công cụ như ping hoặc traceroute để kiểm tra kết nối và xác nhận địa chỉ IP đã được giao tiếp.\n\n5. Nếu kết nối không thành công, hãy kiểm tra cấu hình DHCP của máy chủ và khả năng truy cập mạng.\n\n6. Nếu tất cả đều",
+                "time_seconds": 7.907,
+                "generated_tokens": 256,
+                "tokens_per_second": 32.3764,
+                "reached_token_limit": true
+            }
+        }
+    ]
+}

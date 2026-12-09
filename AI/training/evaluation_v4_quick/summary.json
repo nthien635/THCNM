@@ -1,0 +1,70 @@
+{
+  "test_sha256": "bd2962d1a14401e9e447f94f36a27b97894f9a942b9b84b8c1942378d26b3a0d",
+  "conversations": 20,
+  "history_mode": "generated assistant history",
+  "precision": "torch.bfloat16",
+  "max_new_tokens": 256,
+  "system": "Bạn là NetAI, trợ lý học tập và chẩn đoán mạng máy tính dành cho sinh viên. Trả lời bằng tiếng Việt, chính xác, rõ ràng và không suy đoán khi thiếu dữ liệu.",
+  "models": {
+    "base": {
+      "turns": 20,
+      "mean_seconds": 3.275,
+      "mean_tokens": 168.3,
+      "token_limit_count": 10,
+      "repetition_flag_count": 11,
+      "base_model": "Qwen2.5-0.5B-Instruct",
+      "adapter": null,
+      "quantization": "none",
+      "peak_allocated_gib": 0.942,
+      "peak_reserved_gib": 0.996
+    },
+    "v2": {
+      "turns": 20,
+      "mean_seconds": 1.791,
+      "mean_tokens": 60.15,
+      "token_limit_count": 1,
+      "repetition_flag_count": 1,
+      "base_model": "Qwen2.5-0.5B-Instruct",
+      "adapter": "NetAI-LoRA-v2",
+      "quantization": "none",
+      "peak_allocated_gib": 0.945,
+      "peak_reserved_gib": 1.0
+    },
+    "v3": {
+      "turns": 20,
+      "mean_seconds": 1.182,
+      "mean_tokens": 39.35,
+      "token_limit_count": 0,
+      "repetition_flag_count": 0,
+      "base_model": "Qwen2.5-0.5B-Instruct",
+      "adapter": "NetAI-LoRA-v3",
+      "quantization": "none",
+      "peak_allocated_gib": 0.949,
+      "peak_reserved_gib": 1.004
+    },
+    "base15_nf4": {
+      "turns": 20,
+      "mean_seconds": 5.586,
+      "mean_tokens": 152.8,
+      "token_limit_count": 3,
+      "repetition_flag_count": 3,
+      "base_model": "Qwen2.5-1.5B-Instruct",
+      "adapter": null,
+      "quantization": "nf4_double_quant",
+      "peak_allocated_gib": 1.115,
+      "peak_reserved_gib": 1.133
+    },
+    "v4": {
+      "turns": 20,
+      "mean_seconds": 2.118,
+      "mean_tokens": 38.25,
+      "token_limit_count": 0,
+      "repetition_flag_count": 0,
+      "base_model": "Qwen2.5-1.5B-Instruct",
+      "adapter": "NetAI-QLoRA-1.5B-v4",
+      "quantization": "nf4_double_quant",
+      "peak_allocated_gib": 1.131,
+      "peak_reserved_gib": 1.152
+    }
+  }
+}

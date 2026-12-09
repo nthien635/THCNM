@@ -1,0 +1,166 @@
+
+/* =========================================
+   NETAI REGISTER UI VERSION 3.1
+   CENTERED COMPACT LAYOUT
+========================================= */
+
+
+/* REGISTER LAYOUT */
+
+.register-page .auth-layout {
+    max-width: 940px;
+
+    min-height: 660px;
+
+    grid-template-columns: 36% 64%;
+}
+
+.register-page .form-panel {
+    padding: 28px 55px;
+}
+
+.register-box {
+    width: 100%;
+    max-width: 380px;
+}
+
+
+/* REGISTER HEADING */
+
+.register-box .auth-heading {
+    margin-bottom: 20px;
+}
+
+.register-box .auth-heading h2 {
+    font-size: 29px;
+}
+
+.register-box .auth-heading p {
+    font-size: 12px;
+}
+
+
+/* FORM SPACING */
+
+.register-box .auth-form {
+    gap: 12px;
+}
+
+.register-box .form-group {
+    gap: 6px;
+}
+
+.register-box .form-group label {
+    font-size: 12px;
+}
+
+.register-box .input-wrapper input {
+    height: 43px;
+
+    font-size: 13px;
+}
+
+
+/* FIELD HINTS */
+
+.field-hint {
+    display: block;
+
+    color: #94a3b8;
+
+    font-size: 10px;
+    line-height: 1.5;
+
+    padding-left: 2px;
+}
+
+.field-hint:empty {
+    display: none;
+}
+
+.match-success {
+    color: #86efac;
+}
+
+.match-error {
+    color: #fca5a5;
+}
+
+
+/* REGISTER BUTTON */
+
+.register-box .submit-button {
+    margin-top: 5px;
+
+    min-height: 46px;
+}
+
+
+/* AUTH LINKS */
+
+.register-box .auth-link {
+    margin-top: 18px;
+}
+
+.register-box .auth-footer {
+    margin-top: 19px;
+
+    padding-top: 14px;
+}
+
+
+/* TABLET */
+
+@media (max-width: 1000px) {
+
+    .register-page .form-panel {
+        padding: 28px 35px;
+    }
+
+}
+
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+
+    .register-page .auth-layout {
+        max-width: 460px;
+
+        min-height: auto;
+    }
+
+    .register-page .form-panel {
+        padding: 28px 24px;
+    }
+
+    .register-box .auth-heading h2 {
+        font-size: 27px;
+    }
+
+    .register-box .mobile-brand {
+        margin-bottom: 22px;
+    }
+
+    .register-box .input-wrapper input {
+        font-size: 16px;
+
+        height: 46px;
+    }
+
+}
+
+
+/* SMALL SCREENS */
+
+@media (max-width: 380px) {
+
+    .register-page .form-panel {
+        padding: 24px 18px;
+    }
+
+    .register-box .auth-heading h2 {
+        font-size: 25px;
+    }
+
+}
